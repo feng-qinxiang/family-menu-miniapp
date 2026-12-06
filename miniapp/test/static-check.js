@@ -43,6 +43,7 @@
  *  30. 每个 .js 是否能通过语法解析（前面所有检查都是正则读源码，没人真的解析过）
  *  33. 大字档位只经 utils/font-scale.js 读写；页面 JS 不许直接给 this.data.x 赋值（不经 setData 界面不变）
  *  34. 刻度上已有 token 的字号必须写 var(--fs-*)，不许再写 calc(Nrpx * var(--fs-mul, 1))；token 不许再乘 --fs-mul
+ *  35. app.wxss 定义的 token 必须有人用（第 11 项的反方向：没人引用的 token 会被下一个人当成"规范"照抄）
  *
  * 退出码：有问题返回 1（可直接用于 CI）
  */
@@ -1276,6 +1277,21 @@ for (const file of files) {
     const at = `${rel(file)}:${src.slice(0, m.index).split('\n').length}`;
     if (m[2]) problems.push(`字号被放大两次 ${at} -> calc(var(${m[2]}) * var(--fs-mul))（token 在大字档已有自己的值，直接写 var(${m[2]})）`);
     else if (FS_TOKEN_OF[m[1]] && !/(^|[\s,>])\.wish-/.test(sel)) problems.push(`字号有 token 却写了裸值 ${at} -> ${m[1]}rpx（改成 var(--fs-${FS_TOKEN_OF[m[1]]})）`);
+  }
+}
+
+// ---- 35. 没人用的 token 不许留着 ----
+// 清理时 app.wxss 204 个 token 里有 57 个全站没有一处引用（旧 --c-* 兼容层、分类色板、三档动画时长……），
+// 其中 --hero-h 还写在设计规范里、值却和实际在用的 --photo-hero-h 不同：照着规范写就是错的。
+// 同一 token 在深色 / 大字块里的覆盖也算定义；引用包括 WXSS 的 var()、WXML/JS 里拼出来的 style 字符串。
+{
+  const appSrc = blankComments(fs.readFileSync(path.join(ROOT, 'app.wxss'), 'utf8'));
+  const defined = new Set([...appSrc.matchAll(/^\s*(--[\w-]+)\s*:/gm)].map((m) => m[1]));
+  const usage = files.filter((x) => /\.(wxss|wxml|js|wxs)$/.test(x) && !rel(x).startsWith('test/'))
+    .map((x) => (x.endsWith('.wxss') ? blankComments(fs.readFileSync(x, 'utf8')) : fs.readFileSync(x, 'utf8')))
+    .join('\n').replace(/(^|[;{\s])--[\w-]+\s*:/gm, '$1');
+  for (const tok of defined) {
+    if (!new RegExp(tok.replace(/-/g, '\\-') + '(?![\\w-])').test(usage)) problems.push(`token 没人用 app.wxss -> ${tok}（删掉定义，连同深色 / 大字块里的覆盖）`);
   }
 }
 

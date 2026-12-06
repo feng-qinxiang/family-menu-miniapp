@@ -73,7 +73,7 @@
 
 | 项 | 值 |
 |----|-----|
-| 照片 hero 高度 | `--hero-h: 862rpx`（小 hero `--hero-h-sm: 620rpx`） |
+| 照片 hero 高度 | `--photo-hero-h: 720rpx`（大字档 800rpx；原 `--hero-h` / `--hero-h-sm` 没有页面在用，已删） |
 | 返回键 | 统一 `nav-bar` 组件或 88rpx 圆形浮钮 |
 | 按钮 | 最小高度 88rpx，圆角 `--r-card`，字号 `--fs-btn` |
 | 触达目标 | 可点元素 ≥ 88rpx；图片角标类删除钮 ≥ 56rpx。新写的命中区用 `var(--tap-min)`：宽度 < 375px 的屏上 88rpx 不足 44px，app.wxss 用媒体查询把它兜到 44px |

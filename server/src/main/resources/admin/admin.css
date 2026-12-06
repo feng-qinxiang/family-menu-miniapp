@@ -47,7 +47,6 @@
   --r-lg:       10px;
 
   /* ---- 只给浮层与登录框少量深度 ---- */
-  --shadow-sm: 0 1px 4px rgba(60, 40, 20, .05);
   --shadow-md: 0 4px 16px rgba(60, 40, 20, .07);
   --shadow-lg: 0 12px 36px rgba(60, 40, 20, .15);
 
@@ -69,7 +68,6 @@
   --sp-2: 8px;
   --sp-3: 12px;
   --sp-4: 16px;
-  --sp-5: 20px;
   --sp-6: 24px;
   --sp-8: 32px;
 

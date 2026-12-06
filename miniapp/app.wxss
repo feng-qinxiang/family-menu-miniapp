@@ -35,8 +35,6 @@ page {
   --fs-hero-lg: 72rpx;  /* Hero 大标题（次 hero） */
   --fs-hero-sm: 56rpx;  /* Hero 大标题（小 hero/合规页） */
   --photo-hero-h: 720rpx; /* 照片头：装得下状态栏 + 返回 + 大标题，勿再用 360rpx */
-  --hero-body-above-sheet: 96rpx; /* 白卡上推约 50rpx 时，头图正文距底；小于此会贴边 */
-  --fs-hero: 64rpx;      /* 兼容旧引用 */
   --fs-h1: 50rpx;        /* 页面主标题（对齐 .page-title / .shead-title） */
   --fs-h2: 36rpx;        /* 区块标题（对齐 .section-title） */
   --fs-lg: 32rpx;        /* 卡片名/强调正文/图标字符 */
@@ -48,10 +46,6 @@ page {
   /* 统计卡的大数字：实测同一个角色写了 46/50/56/64/72 五种，
      并排看就是"长得一样的卡，数字忽大忽小"。统一一档。 */
   --fs-stat: 56rpx;
-  /* hero 右下角那枚装饰大数字：实测 366/384/404/408/410/420 都出现过，
-     同一角色六种尺寸（且 right 偏移 18/20/26/30 各写一套）。统一一档一个偏移。 */
-  --fs-hero-bignum: 420rpx;
-  --hero-bignum-right: 26rpx;
   --fs-tiny: 19rpx;      /* 极弱提示（尽量不用） */
 
   /* —— 新 token：圆角（下厨房式小圆角）—— */
@@ -69,7 +63,6 @@ page {
      所以这里把**角色**钉住：新页面要放图块，先在这张表里挑角色，别再写裸数值。 */
   --tile-row-sm: 104rpx;  /* 紧凑行图块（周菜单日卡里的两道菜） */
   --tile-chip: 88rpx;     /* 行内小标记（买菜清单条目左侧的料图） */
-  --tile-cover: 168rpx;   /* 卡片主图（厨房总控的灶台卡） */
   --tile-grid: 177rpx;    /* 两列封面格（收藏页的帖子封面） */
   --tile-pick: 148rpx;    /* 图片选择网格的一格（菜谱编辑/导入） */
   --tile-img-pick: 132rpx;/* 发帖弹层的选图格（弹层宽度下 3 列的密度，与 --tile-pick 不同角色） */
@@ -80,7 +73,6 @@ page {
   --tap-min: 88rpx;       /* 全站最小命中区（::after 扩热区用） */
   /* 头像两档：同一个作者在社区列表是 84rpx、点进详情是 92rpx——同一个人换了个头。
      两档各有密度理由，但必须**有名字**，否则下一个页面会写第三个数。 */
-  --ava-row: 84rpx;       /* 行内头像（社区列表、我的页成员堆叠） */
   --ava-head: 92rpx;      /* 页头头像（帖子详情、成员详情） */
   --ava-cmt: 72rpx;       /* 评论行小头像 / 成员头像堆叠 */
   --ava-hero: 208rpx;     /* 个人资料里那张大头像（上传位） */
@@ -91,10 +83,6 @@ page {
      字号 = 框宽 × 0.4（≥72rpx 的头像都够用；再小的头像堆叠另有 --fs-mini 保底，不套这条）。 */
   --r-ava: 0.31;
   --ava-glyph: 0.4;
-
-  /* —— 新 token：hero 规格（照片 hero 统一高度）—— */
-  --hero-h: 862rpx;      /* 照片 hero 统一高度 */
-  --hero-h-sm: 620rpx;   /* 小 hero（vip/family 类） */
 
   /* —— 新 token：大图角色（aspectFill 裁多少由这组数决定）—— */
   /* 实拍菜图以方图为主（assets/dishes 19 张里 16 张是 600×600），
@@ -145,8 +133,6 @@ page {
   --cook-ink: #f1ece2;        /* 暗底主前景（正文、菜名、按钮文字）*/
   --cook-ink-mut: #b3a795;    /* 暗底次级前景（小标签、说明）*/
   --cook-surface: #2c241b;    /* 暗底上的卡底/药丸底 */
-  --cook-line: #d5c9b8;       /* 暗底上的描边图标 */
-  --cook-mark: #ffffff;       /* 亮底图标上的指针（时钟针）*/
   --cook-pop: #c8381f;      /* 暗底上的品牌红填充（承载浅色文字，深色档不再提亮）*/
   /* 自定义 tabBar 占位高度：数值来源是 custom-tab-bar/index.wxss 的 8rpx 上内边距 + 96rpx 高 + 24rpx 下内边距，
      改那里必须同步这里（tab 页上的弹层/悬浮按钮要靠它抬到栏上方）*/
@@ -154,81 +140,34 @@ page {
   --line: var(--themeLine, #e8e0d0);          /* 浅分隔线 */
   --line-deep: var(--themeLineDeep, #d5c9b8); /* 深分隔线/描边 */
   --skeleton: var(--themeSkeleton, #efe4d7);  /* 骨架屏统一底色（全站一致） */
-  --surface-pressed: #efe9df; /* 按压态底色 */
-  --banner-grad-a: #fff7ec;   /* 引导条渐变浅端 */
   --banner-grad-b: #ffe9d9;   /* 引导条渐变深端 */
-  --banner-bd: #f5dcbf;       /* 引导条描边 */
 
   /* —— 扩展 token：分类色板（头像/标签等装饰色）—— */
-  --cat-brown: #c9763e;
   --cat-gold: #d4a857;
-  --cat-brown-deep: #5a4326;
-  --cat-green: #577a5f;
-  --cat-green-light: #7aa888;
-  --cat-slate: #6b7b8c;
-  --cat-purple: #8a6cae;
-  --cat-purple-deep: #5a4a8a;
-  --cat-purple-light: #9a7fc4;
-  --cat-plum: #9a5b8c;
-  --cat-plum-deep: #7a5fa0;
 
   /* —— 兼容层：旧 --c-* 重映射到新配色（未重做页面继续可用且自动套新色）—— */
   --c-primary: #c8381f;
-  --c-primary-dark: #c23618;
-  --c-primary-soft: #fdece6;
-  --c-primary-light: #f7c9bd;
-  --c-accent: #2f4a3a;
   --c-accent-soft: var(--themePineSoft, #e7efe9);
-  --c-accent-dark: #233a2c;
-  --c-gold: #b08949;
   --c-gold-soft: var(--themeGoldSoft, #f9efda);
   --c-gold-dark: #8d6517;
   --c-ink: #2c241b;
-  --c-text: #2c241b;
-  --c-text-secondary: #716555;
   --c-text-muted: #9a8e7d;
-  --c-bg: #fbf8f3;
-  --c-bg-warm: #f0ebe2;
   --c-surface: var(--themeSurface, #ffffff);
-  --c-surface-soft: var(--themeSurfaceSoft, #fbf8f3);
   --c-border: var(--themeBorder, #e6dccb);
   --c-border-light: var(--themeBorderLight, #f1ece2);
   --c-success: var(--themeSuccess, #2f8f6b);
   --c-success-soft: var(--themeSuccessSoft, #eaf7f1);
-  --c-warning: #b08949;
-  --c-warning-soft: var(--themeGoldSoft, #f9efda);
-  --c-info: var(--themeInfo, #366d9f);
   --c-info-soft: var(--themeInfoSoft, #edf5fc);
-  --c-danger: #c8381f;
-  --c-danger-soft: #fdece6;
-  --c-food-red: #c8381f;
-  --c-food-orange: #d4863a;
-  --c-food-yellow: #c9a83e;
-  --c-food-green: #2f4a3a;
-  --c-food-brown: #826044;
 
   /* 兼容层：旧圆角/阴影/字重/间距 token */
-  --r-lg: 24rpx;
-  --r-xl: 42rpx;
-  --sh-card-hover: 0 14rpx 36rpx rgba(43, 30, 23, 0.12);
-  --sh-float: 0 36rpx 80rpx rgba(120, 70, 30, 0.16);
-  --sh-primary: 0 16rpx 36rpx rgba(200, 56, 31, 0.4);
-  --sh-gold: 0 8rpx 22rpx rgba(176, 137, 73, 0.18);
   --w-bold: 800;
   --w-semi: 700;
-  --w-medium: 600;
-  --w-regular: 400;
   --sp-xs: 8rpx;
   --sp-sm: 16rpx;
   --sp-md: 24rpx;
   --sp-lg: 32rpx;
   --sp-xl: 44rpx;
   --sp-2xl: 60rpx;
-  --anim-fast: 0.15s;
-  --anim-normal: 0.25s;
-  --anim-slow: 0.4s;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   min-height: 100%;
   background: var(--paper);
@@ -255,7 +194,6 @@ page {
     --themeMut2: #757570;
     --themeMutStrong: #c4c0b8;
     --themeSurface: #242424;
-    --themeSurfaceSoft: #2a2a2a;
     --themeLine: #333333;
     --themeLineDeep: #3a3a3a;
     --themeBorder: #3a3a3a;
@@ -271,7 +209,6 @@ page {
     --themePineSoft: #22302a;
     --themeSuccess: #4eae8c;
     --themeSuccessSoft: #1f2f29;
-    --themeInfo: #6fa6d6;
     --themeInfoSoft: #1e2a36;
     --themeGlass: rgba(36, 36, 36, 0.92);
     --themeGlassSoft: rgba(36, 36, 36, 0.82);
@@ -287,32 +224,16 @@ page {
     --pine-ink: #4eae8c;      /* 松绿文字：卡面 5.7:1（与 --themeSuccess 同值） */
     --shimmer-hi: rgba(255, 255, 255, 0.06);   /* 白 .5 扫在 #2a2a2a 骨架上是一道刺眼亮条 */
     --pop-mist: #5a2a1e;
-    --surface-pressed: #2e2e2e;
-    --banner-grad-a: #2a241c;
     --banner-grad-b: #332a1e;
-    --banner-bd: #3a3226;
     --sh-card: none;
     --sh-soft: 0 4rpx 12rpx rgba(0, 0, 0, 0.32);
     --sh-pop: none;
-    --sh-card-hover: 0 14rpx 36rpx rgba(0, 0, 0, 0.5);
-    --sh-float: 0 36rpx 80rpx rgba(0, 0, 0, 0.55);
-    --sh-primary: 0 16rpx 36rpx rgba(0, 0, 0, 0.5);
-    --sh-gold: 0 8rpx 22rpx rgba(0, 0, 0, 0.4);
 
     /* —— 旧 --c-* 兼容层里直写浅色 hex 的部分 —— */
-    --c-primary-soft: #3a2218;
-    --c-primary-light: #5a2a1e;
     --c-ink: #efefef;
-    --c-text: #efefef;
-    --c-text-secondary: #9a9a96;
     --c-text-muted: #757570;
-    --c-bg: #1c1c1c;
-    --c-bg-warm: #2e2e2e;   /* 同 --themePaper2 */
     --c-gold-soft: #332a1c;
     --c-gold-dark: #c9a35c;
-    --c-warning: #c9a35c;
-    --c-warning-soft: #332a1c;
-    --c-danger-soft: #3a2218;
   }
 }
 
