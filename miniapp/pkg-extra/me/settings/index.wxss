@@ -83,8 +83,9 @@
   flex: none;
   transition: background 0.2s ease;
 }
+/* 打开态与菜谱库的原生 switch 同为完成绿（--c-success），不用番茄红 */
 .set-sw.on {
-  background: var(--pop-fill);
+  background: var(--c-success);
 }
 .set-sw-knob {
   position: absolute;

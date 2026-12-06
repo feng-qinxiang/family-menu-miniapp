@@ -2077,14 +2077,15 @@
         '<span class="spacer"></span><button class="btn small" id="exportOrders">导出 Excel</button>');
     var body = rows.length ? rows.map(function (o) {
       var pill = o.status === 'PAID' ? 'ok' : (o.status === 'PENDING' ? 'pending' : 'bad');
+      // 列序：金额、状态紧跟订单 ID，窄屏横滑前就能看到；商户单号长，放到后面
       return '<tr><td class="num">' + escapeHtml(String(o.orderId)) + '</td>' +
-        '<td class="clamp" title="' + escapeHtml(o.outTradeNo || '') + '">' + escapeHtml(o.outTradeNo) + '</td>' +
+        '<td class="num">' + fmtMoney(o.amountFen) + '</td>' +
+        '<td><span class="pill ' + pill + '">' + escapeHtml(ORDER_STATUS[o.status] || o.status) + '</span></td>' +
         '<td><div class="cell-user">' + avatarHtml(o.payerNickname) +
           '<div><div class="name">' + escapeHtml(o.payerNickname || ('用户 #' + o.payerUserId)) + '</div>' +
           '<div class="sub">#' + escapeHtml(String(o.payerUserId)) + '</div></div></div></td>' +
         '<td>' + escapeHtml(o.planName || o.planCode) + '</td>' +
-        '<td class="num">' + fmtMoney(o.amountFen) + '</td>' +
-        '<td><span class="pill ' + pill + '">' + escapeHtml(ORDER_STATUS[o.status] || o.status) + '</span></td>' +
+        '<td class="clamp" title="' + escapeHtml(o.outTradeNo || '') + '">' + escapeHtml(o.outTradeNo) + '</td>' +
         '<td>' + escapeHtml(o.paymentMethod ? (PAY_METHOD[o.paymentMethod] || o.paymentMethod) : '—') + '</td>' +
         '<td class="nowrap" title="下单 ' + escapeHtml(o.createdAt || '') + (o.paidAt ? ' / 支付 ' + escapeHtml(o.paidAt) : '') + '">' +
         fmtTime(o.paidAt || o.createdAt) + '</td>' +
@@ -2099,8 +2100,8 @@
     }).join('') : tableEmpty(9, { icon: 'card', title: '暂无订单', desc: '用户下单支付后会出现在这里。可切换状态标签或调整日期区间。' });
     setPageHeader('共 ' + fmtNum(state.orderTotal) + ' 笔');
     $('panelRoot').innerHTML = '<div class="card">' + head +
-      '<table><thead><tr>' + thSort('订单 ID', 'id', 'order', 'num') + '<th>商户单号</th><th>用户</th><th>套餐</th>' +
-      thSort('金额', 'amount', 'order', 'num') + '<th>状态</th><th>方式</th>' +
+      '<table><thead><tr>' + thSort('订单 ID', 'id', 'order', 'num') + thSort('金额', 'amount', 'order', 'num') +
+      '<th>状态</th><th>用户</th><th>套餐</th><th>商户单号</th><th>方式</th>' +
       thSort('时间', 'createdAt', 'order') + '<th class="actions">操作</th></tr></thead><tbody>' + body + '</tbody></table>' +
       pagerHtml('orders', state.orderPage, state.orderSize, state.orderTotal) + '</div>';
   }

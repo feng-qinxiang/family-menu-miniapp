@@ -135,10 +135,12 @@
 .rx-qf-row { display: flex; align-items: center; gap: 12rpx; min-height: var(--tap-min); }
 .rx-qf-row:first-child { border-top: var(--bd-card); }
 .rx-qf-label { flex: none; width: 64rpx; padding-left: 8rpx; box-sizing: border-box; font-size: var(--fs-cap); font-weight: 500; color: var(--mut-strong); }
-.rx-qf-chips { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4rpx; }
+/* 每行按自己的项数等分：来源最多 5 项（社区关掉时 3 项），写死 4 列会把「收藏」挤到第二行；
+   统一成 5 列又会让大字窄屏下「2人以上」顶满格子。耗时、人份仍是 4 等分 */
+.rx-qf-chips { flex: 1; min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4rpx; }
 .rx-qf-chip, .rx-qf-reset { display: flex; align-items: center; justify-content: center; min-height: var(--tap-min); min-width: 88rpx; color: var(--mut-strong); font-size: var(--fs-cap); font-weight: 500; }
 .rx-qf-text { display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 52rpx; padding: 0 10rpx; border-radius: var(--r-xs); white-space: nowrap; }
-.rx-qf-chip.on .rx-qf-text { background: var(--pop-soft); color: var(--pop-deep); font-weight: 700; }
+.rx-qf-chip.on .rx-qf-text { background: var(--anchor); color: var(--anchor-contrast); font-weight: 700; }   /* 选中同菜系 chip：深棕，红色只给主操作 */
 .rx-qf-reset .rx-qf-text { color: var(--mut); }
 .rx-qf-more { display: flex; align-items: center; min-height: var(--tap-min); padding-left: 8rpx; font-size: var(--fs-sub); color: var(--pine-ink); }
 

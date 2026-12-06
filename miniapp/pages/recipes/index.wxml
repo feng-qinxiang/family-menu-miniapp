@@ -44,8 +44,8 @@
           <view class="rx-qf-reset tap-scale" bindtap="clearFilter" aria-role="button" aria-label="重置所有筛选条件"><text class="rx-qf-text">重置</text></view>
         </view>
       </view>
-      <view class="rx-stock-toggle" wx:if="{{avoidTags.length}}"><view><text>避开家人忌口</text><text class="rx-filter-hint">{{avoidTagsText}}</text></view><switch class="tap-scale" checked="{{avoidActive}}" color="#436b55" bindchange="toggleAvoidFilter" aria-label="家人忌口过滤" /></view>
-      <view class="rx-stock-toggle"><view><text>显示冰箱用料</text><text class="rx-filter-hint">在菜卡上核对现有食材</text></view><switch class="tap-scale" checked="{{showPantryDetails}}" color="#436b55" bindchange="togglePantryDetails" aria-label="显示冰箱用料状态" /></view>
+      <view class="rx-stock-toggle" wx:if="{{avoidTags.length}}"><view><text>避开家人忌口</text><text class="rx-filter-hint">{{avoidTagsText}}</text></view><switch class="tap-scale" checked="{{avoidActive}}" color="#2f8f6b" bindchange="toggleAvoidFilter" aria-label="家人忌口过滤" /></view>
+      <view class="rx-stock-toggle"><view><text>显示冰箱用料</text><text class="rx-filter-hint">在菜卡上核对现有食材</text></view><switch class="tap-scale" checked="{{showPantryDetails}}" color="#2f8f6b" bindchange="togglePantryDetails" aria-label="显示冰箱用料状态" /></view>
       <view class="rx-qf-more tap-scale" bindtap="openMealRequest" aria-role="button" aria-label="输入人数、耗时和口味，按需挑菜">说说想怎么吃，帮我挑 ›</view>
     </view>
 
