@@ -335,11 +335,12 @@ page.font-lg, .font-lg {
   color: var(--mut-strong);
   line-height: 1.4;
 }
+/* 页名用 hero 小一档（72rpx，接近 iOS 大标题）：原来 50rpx 和卡片标题差不多大，整屏没有一个压得住的字 */
 .cpt-title {
   margin-top: 4rpx;
-  font-size: var(--fs-h1);
+  font-size: var(--fs-hero-lg);
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.2;
   color: var(--ink);
   overflow-wrap: break-word;
 }
