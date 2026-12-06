@@ -37,7 +37,7 @@
 .fam-emoji { display: flex; align-items: center; justify-content: center; }
 .fam-emoji-ic { width: 52rpx; height: 52rpx; }
 .fam-name {
-  font-size: calc(50rpx * var(--fs-mul, 1));
+  font-size: var(--fs-h1);
   font-weight: 900;
   letter-spacing: -1rpx;
   color: var(--anchor-contrast);
@@ -113,7 +113,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(36rpx * var(--fs-mul, 1));
+  font-size: var(--fs-h2);
   font-weight: 800;
   font-family: var(--sans);
 }
@@ -129,7 +129,7 @@
 }
 .mname-txt {
   max-width: 280rpx;
-  font-size: calc(32rpx * var(--fs-mul, 1));
+  font-size: var(--fs-lg);
   font-weight: 800;
   color: var(--ink);
   letter-spacing: -0.5rpx;
@@ -283,7 +283,7 @@
 .mem-invbtn {
   height: 108rpx;
   gap: 17rpx;
-  font-size: calc(32rpx * var(--fs-mul, 1));
+  font-size: var(--fs-lg);
 }
 .mem-invbtn-icon {
   flex: none;

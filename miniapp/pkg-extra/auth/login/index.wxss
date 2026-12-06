@@ -65,7 +65,7 @@
 }
 .brandbar .logo-glyph {
   color: var(--anchor-contrast);
-  font-size: calc(36rpx * var(--fs-mul, 1));
+  font-size: var(--fs-h2);
   font-weight: 900;
 }
 .brandbar .bt { color: var(--anchor-contrast); display: flex; flex-direction: column; }
@@ -76,7 +76,7 @@
   opacity: 0.85;
 }
 .brandbar .bt .cn {
-  font-size: calc(29rpx * var(--fs-mul, 1));
+  font-size: var(--fs-btn);
   font-weight: 800;
   letter-spacing: -0.6rpx;
   margin-top: 2rpx;
@@ -154,7 +154,7 @@
   color: var(--ink);
   border: 2rpx solid var(--c-border);
 }
-.phone-glyph { font-size: calc(32rpx * var(--fs-mul, 1)); color: var(--ink-deep); }
+.phone-glyph { font-size: var(--fs-lg); color: var(--ink-deep); }
 
 /* 游客 */
 .guest { text-align: center; margin-top: 15rpx; }
@@ -200,7 +200,7 @@
 @media (prefers-color-scheme: dark) { .trust .tic-ic { filter: brightness(0) invert(1); } }
 .trust .ttx { display: flex; flex-direction: column; }
 .trust .ttx .th {
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   font-weight: 800;
   color: var(--ink);
   letter-spacing: -0.6rpx;
@@ -236,9 +236,9 @@
   background: var(--pop-fill);
   border-color: var(--pop-fill);
 }
-.agree .box .check { color: var(--anchor-contrast); font-size: calc(25rpx * var(--fs-mul, 1)); font-weight: 900; }
+.agree .box .check { color: var(--anchor-contrast); font-size: var(--fs-sub); font-weight: 900; }
 .agree .tx {
-  font-size: calc(23rpx * var(--fs-mul, 1));
+  font-size: var(--fs-cap);
   color: var(--mut-strong);
   line-height: 1.6;
 }

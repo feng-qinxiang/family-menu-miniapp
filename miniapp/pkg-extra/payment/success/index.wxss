@@ -44,7 +44,7 @@
   margin-top: 20rpx;
   max-width: 540rpx;
   text-align: center;
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   line-height: 1.55;
   color: var(--mut-strong);
 }
@@ -60,7 +60,7 @@
   background: var(--anchor);
   color: var(--anchor-contrast);
   font-family: var(--serif);
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   font-weight: 700;
   letter-spacing: 1rpx;
 }
@@ -100,13 +100,13 @@
 }
 .ps-perk-ck-tx {
   color: var(--pine-ink);
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   font-weight: 900;
   line-height: 1;
 }
 .ps-perk-tx {
   flex: 1;
-  font-size: calc(29rpx * var(--fs-mul, 1));
+  font-size: var(--fs-btn);
   font-weight: 600;
   color: var(--ink);
 }
@@ -124,7 +124,7 @@
   gap: 24rpx;
   padding: 24rpx 0;
   border-bottom: var(--bd-card);
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
 }
 .ps-orow:last-child {
   border-bottom: none;
@@ -144,7 +144,7 @@
 }
 .ps-ov-pay {
   color: var(--pop);
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
 }
 
 /* —— 操作区 —— */
@@ -154,7 +154,7 @@
 }
 .ps-actions .btn-pop {
   height: 104rpx;
-  font-size: calc(32rpx * var(--fs-mul, 1));
+  font-size: var(--fs-lg);
 }
 .ps-link {
   /* 两条文字链上下紧挨，用 hit-88 会互抢点击：让行本身撑满最小命中区 */

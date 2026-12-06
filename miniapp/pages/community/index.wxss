@@ -69,9 +69,9 @@
   font-weight: 700;
 }
 .pmeta { flex: 1; min-width: 0; }
-.pname { font-size: calc(28rpx * var(--fs-mul, 1)); font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pname { font-size: var(--fs-body); font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ptitle { font-size: var(--fs-lg); font-weight: 800; color: var(--ink); margin: var(--sp-sm) 0 var(--sp-xs); line-height: 1.35; }
-.pcontent { font-size: calc(28rpx * var(--fs-mul, 1)); color: var(--mut-strong); line-height: 1.6; }
+.pcontent { font-size: var(--fs-body); color: var(--mut-strong); line-height: 1.6; }
 /* 内层圆角不大于外层 .pcard（--r-card） */
 .pphoto { display: block; width: 100%; height: var(--photo-feed-h); border-radius: var(--r-sm); margin-top: 16rpx; background: var(--paper-2); }
 
@@ -110,7 +110,7 @@
   align-items: center;
   justify-content: center;
   gap: 10rpx;
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   font-weight: 700;
   color: var(--mut);
   /* 触控高度 88rpx：原上下内边距只有 8rpx，实际可点高度约 53rpx */
@@ -118,7 +118,7 @@
   padding: 0 10rpx;
 }
 .pa-btn.on { color: var(--pop); }
-.pa-ico { font-size: calc(28rpx * var(--fs-mul, 1)); line-height: 1; }
+.pa-ico { font-size: var(--fs-body); line-height: 1; }
 .pa-ico.on { animation: gPop var(--g-dur-fast) var(--g-back-out); }   /* 点了赞 / 收藏，图标弹一下 */
 /* 图标一律要求「单色、可被 CSS color 着色」。CSS 里追加的 FE0E 是
    variation selector-15（文字呈现）：不追加时 ☆★♡⚠ 在 iOS/Android 上常被渲染成彩色 emoji，
@@ -188,7 +188,7 @@
 /* ===================== 流末 ===================== */
 .feed-end { display: flex; align-items: center; justify-content: center; gap: 22rpx; margin: 40rpx 0 8rpx; }
 .feed-end::before, .feed-end::after { content: ""; height: 2rpx; width: 88rpx; background: var(--c-border); }
-.feed-end text { font-size: calc(23rpx * var(--fs-mul, 1)); color: var(--mut-strong); letter-spacing: 2rpx; font-weight: 600; }
+.feed-end text { font-size: var(--fs-cap); color: var(--mut-strong); letter-spacing: 2rpx; font-weight: 600; }
 /* 翻页失败的重试行：整行是热区，最小命中高度走 token；字色换成可点的强调色 */
 .feed-end--retry { min-height: var(--tap-min); margin-top: 20rpx; }
 .feed-end--retry text { color: var(--pop); }
@@ -204,7 +204,7 @@
   border-radius: var(--r-card);
   background: var(--c-surface);
   color: var(--ink);
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
 }
 .pf-textarea {
   box-sizing: border-box;
@@ -216,7 +216,7 @@
   border-radius: var(--r-card);
   background: var(--c-surface);
   color: var(--ink);
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   line-height: 1.5;
 }
 .pf-ph { color: var(--mut); }   /* --mut-2 在白底上约 2.4:1，三格没有标签，占位字就是标签 */
@@ -241,20 +241,20 @@
   border-radius: var(--r-pill);
   background: var(--pop-soft);
   color: var(--pop);
-  font-size: calc(21rpx * var(--fs-mul, 1));
+  font-size: var(--fs-mini);
   font-weight: 700;
 }
 .pf-dish-name {
   flex: 1;
   color: var(--ink);
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
 }
 .pf-dish-x {
   flex-shrink: 0;
   width: 88rpx;   /* 触控热区按 88rpx 标准走：这是「取消关联」，误点代价小但也不能点不中 */
   text-align: right;
   color: var(--mut);   /* 这一行唯一的可点标记，--mut-2 在白底上只有约 2.4:1 */
-  font-size: calc(32rpx * var(--fs-mul, 1));
+  font-size: var(--fs-lg);
 }
 
 .pf-actions { display: flex; gap: 20rpx; margin-top: 8rpx; }
@@ -283,7 +283,7 @@
   border-radius: var(--r-pill);
   background: var(--paper-2);
   color: var(--mut-strong);
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   border: 1rpx solid transparent;
 }
 .rp-reason--on {
@@ -339,7 +339,7 @@
      原先用 --ink，深色档它翻成 #efefef，白底白字等于看不见删除按钮 */
   background: var(--anchor);
   color: var(--anchor-contrast);
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   display: flex;
   align-items: center;
   justify-content: center;

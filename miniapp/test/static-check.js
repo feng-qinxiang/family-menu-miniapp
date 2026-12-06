@@ -42,6 +42,7 @@
  *  29. 头像位的圆角/字号是否由框宽推出（--r-ava / --ava-glyph），而不是各写一个数
  *  30. 每个 .js 是否能通过语法解析（前面所有检查都是正则读源码，没人真的解析过）
  *  33. 大字档位只经 utils/font-scale.js 读写；页面 JS 不许直接给 this.data.x 赋值（不经 setData 界面不变）
+ *  34. 刻度上已有 token 的字号必须写 var(--fs-*)，不许再写 calc(Nrpx * var(--fs-mul, 1))；token 不许再乘 --fs-mul
  *
  * 退出码：有问题返回 1（可直接用于 CI）
  */
@@ -284,7 +285,7 @@ function wxssCodeLines(file) {
 }
 
 // ---- 8. 字号必须能随「大字模式」放大 ----
-// 全站 776 处 font-size 已统一成 var(--fs-*) 或 calc(Xrpx * var(--fs-mul, 1))。
+// 全站 font-size 已统一成 var(--fs-*)，刻度外的展示级尺寸写 calc(Xrpx * var(--fs-mul, 1))。
 // 再裸写一个 rpx/px 字号，就是在这一行悄悄放弃无障碍缩放——编译不报错、走查也难发现，所以钉成检查项。
 const FONT_SIZE_DECL = /font-size\s*:\s*([^;{}]+)/;
 // 描边/文字用了裸黑：深色档 = 深底上加一点更黑，直接看不见（厨房总控幽灵按钮、社区加图虚线都中过）
@@ -1259,6 +1260,23 @@ for (const file of files) {
     if (/['"`]font_scale['"`]/.test(code)) problems.push(`大字档位绕过了 utils/font-scale.js ${rel(file)}:${i + 1}（读用 getFontScale / syncFontScale，写用 setFontScale）`);
     if (DATA_ASSIGN.test(code)) problems.push(`直接给 this.data 赋值不会刷新界面 ${rel(file)}:${i + 1} -> ${code.trim().slice(0, 70)}（改用 setData）`);
   });
+}
+
+// ---- 34. 有 token 的字号只许写 token ----
+// 同一个 28rpx 原来有两种写法：var(--fs-body) 在大字档走手调的 31rpx，calc(28rpx * var(--fs-mul, 1)) 走 ×1.15 = 32.2rpx，
+// 并排的两行正文大字档下差 1rpx 多，而且改刻度时只改得到一半。261 处已换成 token；
+// calc(var(--fs-*) * var(--fs-mul)) 更糟：token 自己已经放大过，再乘一次就是双重放大。
+// 唯一例外是首页许愿弹窗（.wish-*）：它在 root-portal 里拿不到 page 上的 token，只能写裸值。
+const FS_TOKEN_OF = { 21: 'mini', 23: 'cap', 25: 'sub', 28: 'body', 29: 'btn', 32: 'lg', 36: 'h2', 50: 'h1', 56: 'hero-sm', 72: 'hero-lg', 96: 'hero-xl' };
+for (const file of files) {
+  if (!file.endsWith('.wxss')) continue;
+  const src = blankComments(fs.readFileSync(file, 'utf8'));
+  for (const m of src.matchAll(/font-size\s*:\s*calc\(\s*(?:(\d+)rpx|var\((--fs-[\w-]+)\))\s*\*\s*var\(\s*--fs-mul/g)) {
+    const open = src.lastIndexOf('{', m.index), sel = src.slice(src.lastIndexOf('}', open) + 1, open).trim();
+    const at = `${rel(file)}:${src.slice(0, m.index).split('\n').length}`;
+    if (m[2]) problems.push(`字号被放大两次 ${at} -> calc(var(${m[2]}) * var(--fs-mul))（token 在大字档已有自己的值，直接写 var(${m[2]})）`);
+    else if (FS_TOKEN_OF[m[1]] && !/(^|[\s,>])\.wish-/.test(sel)) problems.push(`字号有 token 却写了裸值 ${at} -> ${m[1]}rpx（改成 var(--fs-${FS_TOKEN_OF[m[1]]})）`);
+  }
 }
 
 console.log(`检查了 ${files.length} 个文件（其中 ${jsChecked} 个 .js 过了语法解析）`);

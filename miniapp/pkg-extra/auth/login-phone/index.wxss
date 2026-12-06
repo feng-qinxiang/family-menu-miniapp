@@ -202,7 +202,7 @@
   transform: rotate(-45deg) translateY(-2rpx);
 }
 .lp-agree-tx {
-  font-size: calc(23rpx * var(--fs-mul, 1));
+  font-size: var(--fs-cap);
   line-height: 1.6;
   color: var(--mut-strong);
 }

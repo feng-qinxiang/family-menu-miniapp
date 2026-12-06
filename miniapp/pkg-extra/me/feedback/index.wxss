@@ -51,7 +51,7 @@
   position: absolute;
   right: var(--pad-card);   /* 与输入文字同一条右边 */
   bottom: 24rpx;
-  font-size: calc(23rpx * var(--fs-mul, 1));
+  font-size: var(--fs-cap);
   font-weight: 600;
   color: var(--mut);
 }
@@ -167,7 +167,7 @@
   border-top: 3rpx solid var(--gold-deep);
   border-radius: 0 0 var(--r-xs) var(--r-xs);
 }
-.contact-input { flex: 1; font-size: calc(28rpx * var(--fs-mul, 1)); color: var(--ink); }
+.contact-input { flex: 1; font-size: var(--fs-body); color: var(--ink); }
 .contact-ph { color: var(--mut); }
 
 /* —— 提交 —— */
@@ -176,7 +176,7 @@
 .submit-area .btn-pop {
   gap: 14rpx;
   min-height: 104rpx;
-  font-size: calc(32rpx * var(--fs-mul, 1));
+  font-size: var(--fs-lg);
   letter-spacing: 1rpx;
 }
 .submit-area .btn-pop.is-busy { opacity: 0.7; }
@@ -191,7 +191,7 @@
 .hint {
   margin-top: 26rpx;
   text-align: center;
-  font-size: calc(23rpx * var(--fs-mul, 1));
+  font-size: var(--fs-cap);
   color: var(--mut-strong);
 }
 
@@ -199,7 +199,7 @@
 /* 左右不再内缩 30rpx：上面的输入卡、按钮都贴页边距，这一块原先缩进一截、边缘对不齐 */
 .fh { margin: 26rpx 0 60rpx; }
 .fh-head {
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   font-weight: 800;
   color: var(--ink);
   margin-bottom: 18rpx;
@@ -233,7 +233,7 @@
 .fh-time { font-size: var(--fs-mini); color: var(--mut); }
 .fh-content {
   margin-top: 12rpx;
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   line-height: 1.6;
   color: var(--mut-strong);
 }

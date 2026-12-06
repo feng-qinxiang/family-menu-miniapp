@@ -95,7 +95,7 @@
 /* 左右 24rpx 与本页搜索条、挑菜栏、列表同一条边（原 --page-gutter 46rpx 让这张卡比上下都窄一圈） */
 .rx-picker { margin: 0 24rpx 16rpx; padding: 0 var(--pad-card-sm) 24rpx; border-radius: var(--r-card); background: var(--c-surface); border: var(--bd-card); box-shadow: none; }
 .rx-picker-head { display: flex; align-items: center; gap: 12rpx; }
-.rx-picker-label { flex: 1; min-width: 0; font-size: calc(32rpx * var(--fs-mul, 1)); font-weight: 800; color: var(--ink); }
+.rx-picker-label { flex: 1; min-width: 0; font-size: var(--fs-lg); font-weight: 800; color: var(--ink); }
 .rx-picker-close { min-width: 88rpx; min-height: var(--tap-min); display: flex; align-items: center; justify-content: center; color: var(--mut); font-size: var(--fs-h2); }
 .rx-picker-stock { display: flex; flex-wrap: wrap; gap: 8rpx 20rpx; font-size: var(--fs-cap); color: var(--pop-deep); margin-top: 16rpx; line-height: 1.5; }
 .rx-stock-summary { padding: 0 20rpx 20rpx; margin-bottom: 24rpx; border-radius: var(--r-sm); /* 内层圆角不大于外层 .rx-picker */ background: var(--paper-2); }
@@ -215,7 +215,7 @@
 .rx-loadmore {
   display: flex; align-items: center; justify-content: center; gap: 14rpx;
   margin: 12rpx 0 0; min-height: var(--tap-min); padding: 16rpx 0;
-  font-size: calc(25rpx * var(--fs-mul, 1)); font-weight: 700; color: var(--mut);
+  font-size: var(--fs-sub); font-weight: 700; color: var(--mut);
   border-top: 2rpx solid var(--paper-2);
 }
 .rx-loadmore-chev {
@@ -243,14 +243,14 @@
   flex: none; width: 88rpx; height: 88rpx; border-radius: 26rpx;
   background: rgba(255,255,255,.12);
   display: flex; align-items: center; justify-content: center;
-  font-size: calc(36rpx * var(--fs-mul, 1)); font-weight: 900; color: var(--anchor-contrast);
+  font-size: var(--fs-h2); font-weight: 900; color: var(--anchor-contrast);
 }
 .rx-tray-copy { flex: 1; min-width: 0; }
 .rx-tray-t { font-size: var(--fs-cap); font-weight: 800; }
-.rx-tray-s { font-size: calc(23rpx * var(--fs-mul, 1)); color: rgba(255,255,255,.62); margin-top: 4rpx; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.rx-tray-s { font-size: var(--fs-cap); color: rgba(255,255,255,.62); margin-top: 4rpx; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .rx-tray-mini {
   flex: none; display: flex; align-items: center; min-height: var(--tap-min); box-sizing: border-box; padding: 0 20rpx;
-  font-size: calc(23rpx * var(--fs-mul, 1)); font-weight: 800; color: var(--gold-on-dark);
+  font-size: var(--fs-cap); font-weight: 800; color: var(--gold-on-dark);
 }
 .rx-tray-go {
   flex: none; display: flex; align-items: center; gap: 10rpx;

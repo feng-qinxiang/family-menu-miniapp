@@ -31,18 +31,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   font-weight: 800;
   color: var(--pop);
 }
 .vip-bc-title {
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   font-weight: 800;
   color: var(--ink);
   margin-bottom: 8rpx;
 }
 .vip-bc-desc {
-  font-size: calc(23rpx * var(--fs-mul, 1));
+  font-size: var(--fs-cap);
   line-height: 1.45;
   color: var(--mut-strong);
 }
@@ -82,10 +82,10 @@
 }
 .vip-col-on { color: var(--pop); }
 /* 免费版那一列的 ✓：--mut-2 压在白卡上只有 2.4:1，看着像一格空白；--mut 与旁边 ✕ 同一档可读 */
-.vip-tick { color: var(--mut); font-size: calc(32rpx * var(--fs-mul, 1)); font-weight: 900; }
+.vip-tick { color: var(--mut); font-size: var(--fs-lg); font-weight: 900; }
 .vip-tick.on { color: var(--pop); }
-.vip-cross { color: var(--mut-strong); font-size: calc(25rpx * var(--fs-mul, 1)); }
-.vip-cell-txt { font-size: calc(23rpx * var(--fs-mul, 1)); font-weight: 700; color: var(--mut); }
+.vip-cross { color: var(--mut-strong); font-size: var(--fs-sub); }
+.vip-cell-txt { font-size: var(--fs-cap); font-weight: 700; color: var(--mut); }
 
 /* ===== 套餐 ===== */
 .vip-plans {
@@ -111,24 +111,24 @@
   right: 0;
   background: var(--pop-fill);
   color: var(--anchor-contrast);
-  font-size: calc(21rpx * var(--fs-mul, 1));
+  font-size: var(--fs-mini);
   font-weight: 800;
   padding: 6rpx 18rpx;
   border-bottom-left-radius: 16rpx;
 }
-.vip-pname { font-size: calc(25rpx * var(--fs-mul, 1)); font-weight: 700; color: var(--ink); }
+.vip-pname { font-size: var(--fs-sub); font-weight: 700; color: var(--ink); }
 .vip-price {
-  font-size: calc(50rpx * var(--fs-mul, 1));
+  font-size: var(--fs-h1);
   font-weight: 900;
   color: var(--ink);
   margin-top: 10rpx;
 }
-.vip-price-u { font-size: calc(25rpx * var(--fs-mul, 1)); font-weight: 700; color: var(--mut); }
-.vip-per { font-size: calc(23rpx * var(--fs-mul, 1)); color: var(--mut); margin-top: 6rpx; }
+.vip-price-u { font-size: var(--fs-sub); font-weight: 700; color: var(--mut); }
+.vip-per { font-size: var(--fs-cap); color: var(--mut); margin-top: 6rpx; }
 .vip-save {
   display: inline-block;
   margin-top: 12rpx;
-  font-size: calc(21rpx * var(--fs-mul, 1));
+  font-size: var(--fs-mini);
   font-weight: 800;
   color: var(--pine-ink);
   background: var(--c-accent-soft);
@@ -148,7 +148,7 @@
   justify-content: center;
 }
 .vip-radio.on { background: var(--pop-fill); border-color: var(--pop-fill); }
-.vip-radio-tick { color: var(--anchor-contrast); font-size: calc(25rpx * var(--fs-mul, 1)); font-weight: 900; }
+.vip-radio-tick { color: var(--anchor-contrast); font-size: var(--fs-sub); font-weight: 900; }
 
 /* ===== 成员 ===== */
 .vip-members {
@@ -169,7 +169,7 @@
   border-radius: 22rpx;
   border: 3rpx solid var(--c-surface);
   color: var(--anchor-contrast);
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   font-weight: 800;
   display: flex;
   align-items: center;
@@ -181,7 +181,7 @@
   display: flex;
   align-items: center;
   gap: 10rpx;
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   font-weight: 700;
   /* --success(#3a9d5d) 是恒定值、不随主题翻转：直接写在浅色档只有 3.22:1，低于 AA。
      --pine 才是随主题走的那一个（浅 #2f4a3a / 深 #4e6b58），所以默认用它，
@@ -201,10 +201,10 @@
 
 /* ===== CTA ===== */
 .vip-cta { margin-top: 40rpx; }
-.vip-cta .btn { min-height: 96rpx; font-size: calc(29rpx * var(--fs-mul, 1)); }
+.vip-cta .btn { min-height: 96rpx; font-size: var(--fs-btn); }
 .vip-note {
   margin-top: 16rpx;
   text-align: center;
-  font-size: calc(23rpx * var(--fs-mul, 1));
+  font-size: var(--fs-cap);
   color: var(--mut);
 }

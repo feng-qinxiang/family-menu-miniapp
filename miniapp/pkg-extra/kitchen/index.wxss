@@ -91,7 +91,7 @@
    26rpx 的灯泡用 CSS 画出来在截图里读作"气球"，而彩色 emoji 吃不到 color、
    不跟深色档翻——标签既是单色可着色，又比小图标更好认。 */
 .k-order-tag {
-  font-size: calc(23rpx * var(--fs-mul, 1));
+  font-size: var(--fs-cap);
   line-height: 1.55;
   font-weight: 800;
   letter-spacing: 1rpx;
@@ -99,7 +99,7 @@
   flex: none;
 }
 .k-order-tx {
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   line-height: 1.55;
   color: var(--mut-strong);
   font-weight: 600;
@@ -160,7 +160,7 @@
 .k-title {
   flex: 1;
   min-width: 0;
-  font-size: calc(32rpx * var(--fs-mul, 1));
+  font-size: var(--fs-lg);
   font-weight: 800;
   color: var(--ink);
   line-height: 1.4;
@@ -267,7 +267,7 @@
   min-height: 88rpx;
   /* 实心主按钮统一 --r-card（项目约定：只有小 chip/标签保留胶囊） */
   border-radius: var(--r-card);
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   font-weight: 800;
   box-sizing: border-box;
 }
@@ -298,7 +298,7 @@
   background: var(--anchor);
   color: var(--anchor-contrast);
   text-align: center;
-  font-size: calc(29rpx * var(--fs-mul, 1));
+  font-size: var(--fs-btn);
   font-weight: 800;
 }
 

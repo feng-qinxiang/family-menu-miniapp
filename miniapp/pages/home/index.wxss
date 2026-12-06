@@ -57,7 +57,7 @@
 }
 .mh-greet { flex: 1; min-width: 0; }
 .mh-name {
-  font-size: calc(32rpx * var(--fs-mul, 1));
+  font-size: var(--fs-lg);
   font-weight: 600;
   margin-top: 6rpx;
   color: var(--anchor-contrast);
@@ -121,9 +121,9 @@
 /* 长菜名分档缩字号（titleClass 由 dish-logic.decorateHero 输出），随基准 84rpx 等比降档 */
 .mh-hero-title.t6 { font-size: calc(62rpx * var(--fs-mul, 1)); }
 .mh-hero-title.t7 { font-size: calc(60rpx * var(--fs-mul, 1)); }
-.mh-hero-title.t9 { font-size: calc(56rpx * var(--fs-mul, 1)); }
+.mh-hero-title.t9 { font-size: var(--fs-hero-sm); }
 .mh-hero-title.t11 {
-  font-size: calc(50rpx * var(--fs-mul, 1));
+  font-size: var(--fs-h1);
   line-height: 1.12;
   white-space: normal;
   word-break: break-all;
@@ -195,7 +195,7 @@
   border: 2rpx solid rgba(255, 255, 255, 0.4);
 }
 .mh-shuffle-tx {
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   font-weight: 700;
   color: var(--anchor-contrast);
   letter-spacing: 1rpx;
@@ -348,7 +348,7 @@
   flex: none;
   padding: 5rpx 12rpx;
   border-radius: var(--r-pill);
-  font-size: calc(21rpx * var(--fs-mul, 1));
+  font-size: var(--fs-mini);
   font-weight: 700;
   line-height: 1.3;
   white-space: nowrap;
@@ -407,7 +407,7 @@
   border-radius: var(--r-card);
   background: var(--paper-2);
   color: var(--mut-strong);
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   font-weight: 700;
 }
 .hm-menu-shopping-count {
@@ -593,7 +593,7 @@
 }
 .fp-wish-preview-copy { flex: 1; min-width: 0; }
 .fp-wish-preview-by { margin-top: 6rpx; font-size: var(--fs-cap); }
-.fp-wish-preview-dish { color: var(--ink); font-size: calc(32rpx * var(--fs-mul, 1)); font-weight: 700; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-all; }
+.fp-wish-preview-dish { color: var(--ink); font-size: var(--fs-lg); font-weight: 700; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-all; }
 .fp-wish-preview-rest { flex: none; font-size: var(--fs-cap); color: var(--gold-deep); }
 .fp-wish-list { display: flex; flex-direction: column; }
 .fp-wish-item {
@@ -609,7 +609,7 @@
 .fp-wish-text {
   flex: 1;
   min-width: 0;
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   font-weight: 700;
   line-height: 1.45;
   color: var(--ink);
@@ -640,7 +640,7 @@
   min-height: 44px;
   border-radius: var(--r-card);
   display: flex; align-items: center; justify-content: center;
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   font-weight: 700;
   color: var(--mut-strong);
 }
@@ -652,7 +652,7 @@
   border-radius: var(--r-card);   /* 实心主按钮统一走 --r-card */
   background: var(--anchor);
   color: var(--anchor-contrast);
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   font-weight: 800;
   line-height: 1.4;
   text-align: center;
@@ -694,11 +694,11 @@
 }
 .mh-hero--empty .mh-greet .mh-name {
   color: var(--anchor-contrast);
-  font-size: calc(32rpx * var(--fs-mul, 1));
+  font-size: var(--fs-lg);
   font-weight: 700;
 }
 .mh-empty-headline {
-  font-size: calc(56rpx * var(--fs-mul, 1));
+  font-size: var(--fs-hero-sm);
   font-weight: 900;
   color: var(--anchor-contrast);
   line-height: 1.15;
@@ -707,7 +707,7 @@
 }
 .mh-empty-headline .pop { color: var(--pop); }
 .mh-empty-sub {
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   color: rgba(255,255,255,0.55);
   line-height: 1.55;
   margin-bottom: 36rpx;
@@ -725,7 +725,7 @@
   border-radius: var(--r-card);   /* 实心主按钮统一走 --r-card */
   background: var(--pop-fill);
   color: var(--anchor-contrast);
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   font-weight: 800;
   box-shadow: var(--sh-pop);
 }
@@ -973,7 +973,7 @@
   background: var(--pop-fill);
 }
 .mh-load-error-title {
-  font-size: calc(36rpx * var(--fs-mul, 1));
+  font-size: var(--fs-h2);
   font-weight: 800;
   color: var(--ink-deep);
   letter-spacing: -0.5rpx;
@@ -981,7 +981,7 @@
 .mh-load-error-desc {
   margin-top: 14rpx;
   max-width: 480rpx;
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   line-height: 1.5;
   color: var(--mut-strong);
 }

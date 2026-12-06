@@ -42,7 +42,7 @@
   clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
 }
 .mag-vip-mid { flex: 1; min-width: 0; }
-.mag-vip-t { font-size: calc(28rpx * var(--fs-mul, 1)); font-weight: 800; color: var(--anchor-contrast); }
+.mag-vip-t { font-size: var(--fs-body); font-weight: 800; color: var(--anchor-contrast); }
 .mag-vip-t .hl { color: var(--gold-on-dark); }
 .mag-vip-s { margin-top: 6rpx; font-size: var(--fs-mini); color: rgba(255, 255, 255, 0.7); }
 .mag-vip-go {
@@ -100,7 +100,7 @@
   background: var(--paper-2);
 }
 .mag-hmid { flex: 1; min-width: 0; }
-.mag-hname { font-size: calc(32rpx * var(--fs-mul, 1)); font-weight: 800; color: var(--ink); line-height: 1.45; word-break: break-all; }
+.mag-hname { font-size: var(--fs-lg); font-weight: 800; color: var(--ink); line-height: 1.45; word-break: break-all; }
 .mag-hsub { margin-top: 9rpx; font-size: var(--fs-cap); color: var(--mut); }
 .mag-stars { display: flex; gap: 4rpx; margin-top: 8rpx; }
 .mag-star { font-size: var(--fs-cap); color: var(--line-deep); }
@@ -153,13 +153,13 @@
   border-bottom: 2rpx solid var(--paper-2);
 }
 .mag-srow.last { border-bottom: none; }
-.mag-sname { font-size: calc(32rpx * var(--fs-mul, 1)); font-weight: 600; color: var(--ink); }
-.mag-sarrow { font-size: calc(36rpx * var(--fs-mul, 1)); color: var(--mut-2); }
+.mag-sname { font-size: var(--fs-lg); font-weight: 600; color: var(--ink); }
+.mag-sarrow { font-size: var(--fs-h2); color: var(--mut-2); }
 
 /* ---------- 页脚版本号 ---------- */
 .mag-footer {
   text-align: center;
-  font-size: calc(23rpx * var(--fs-mul, 1));
+  font-size: var(--fs-cap);
   color: var(--mut);   /* --mut-2 在米白底上对比度不足 */
   padding: 40rpx 0 60rpx;
 }
@@ -188,8 +188,8 @@
 }
 .mag-phone-ic image { width: 34rpx; height: 34rpx; }
 .mag-phone-mid { flex: 1; min-width: 0; }
-.mag-phone-t { font-size: calc(28rpx * var(--fs-mul, 1)); font-weight: 700; color: var(--ink); }
-.mag-phone-s { margin-top: 6rpx; font-size: calc(23rpx * var(--fs-mul, 1)); color: var(--mut); }
+.mag-phone-t { font-size: var(--fs-body); font-weight: 700; color: var(--ink); }
+.mag-phone-s { margin-top: 6rpx; font-size: var(--fs-cap); color: var(--mut); }
 .mag-phone-go { font-size: var(--fs-sub); color: var(--pop); font-weight: 800; flex-shrink: 0; }
 
 /* ---------- 加载失败态 ---------- */
@@ -202,13 +202,13 @@
   text-align: center;
 }
 .mag-load-error-title {
-  font-size: calc(32rpx * var(--fs-mul, 1));
+  font-size: var(--fs-lg);
   font-weight: 800;
   color: var(--ink-deep);
 }
 .mag-load-error-desc {
   margin-top: 12rpx;
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   color: var(--mut-strong);
   word-break: break-all;
 }
@@ -222,7 +222,7 @@
   border-radius: var(--r-card);
   background: var(--anchor);
   color: var(--anchor-contrast);
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   font-weight: 700;
 }
 

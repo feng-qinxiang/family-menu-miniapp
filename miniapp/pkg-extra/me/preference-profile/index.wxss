@@ -60,7 +60,7 @@
 }
 .ov-stat:not(:last-child) { padding-right: 26rpx; }
 .ov-n {
-  font-size: calc(56rpx * var(--fs-mul, 1));
+  font-size: var(--fs-hero-sm);
   font-weight: 900;
   color: var(--anchor-contrast);
   letter-spacing: -2rpx;
@@ -69,7 +69,7 @@
 .ov-n.red { color: var(--gold-on-dark); }
 .ov-u { font-size: var(--fs-sub); font-weight: 700; margin-left: 4rpx; }
 .ov-c {
-  font-size: calc(23rpx * var(--fs-mul, 1));
+  font-size: var(--fs-cap);
   color: rgba(255, 255, 255, 0.78);
   margin-top: 6rpx;
   font-weight: 600;
@@ -95,7 +95,7 @@
   align-items: baseline;
   margin-bottom: 14rpx;
 }
-.bar-nm { font-size: calc(28rpx * var(--fs-mul, 1)); font-weight: 800; color: var(--ink); }
+.bar-nm { font-size: var(--fs-body); font-weight: 800; color: var(--ink); }
 .bar-pc {
   font-size: var(--fs-cap);
   font-weight: 900;
@@ -185,7 +185,7 @@
 }
 .mid { flex: 1; min-width: 0; }
 .mid-h {
-  font-size: calc(32rpx * var(--fs-mul, 1));
+  font-size: var(--fs-lg);
   font-weight: 800;
   color: var(--ink);
   letter-spacing: -0.5rpx;
@@ -193,7 +193,7 @@
 .mid-sb { font-size: var(--fs-cap); color: var(--mut-strong); margin-top: 8rpx; }
 .cnt { flex: none; text-align: right; }
 .cnt-v {
-  font-size: calc(36rpx * var(--fs-mul, 1));
+  font-size: var(--fs-h2);
   font-weight: 900;
   color: var(--ink-deep);
   font-family: var(--serif);

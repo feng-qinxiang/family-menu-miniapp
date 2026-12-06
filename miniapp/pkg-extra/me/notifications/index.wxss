@@ -186,7 +186,7 @@
 .nt-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4rpx 12rpx; color: var(--mut-strong); font-size: var(--fs-mini); line-height: 1.5; margin-top: 4rpx; }
 .nt-h3 {
   display: block;
-  font-size: calc(29rpx * var(--fs-mul, 1));
+  font-size: var(--fs-btn);
   font-weight: 800;
   color: var(--ink);
   letter-spacing: -0.5rpx;

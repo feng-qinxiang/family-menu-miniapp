@@ -57,7 +57,7 @@
 }
 .sd-desc {
   margin-top: 18rpx;
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   color: var(--mut-strong);
   line-height: 1.55;
 }

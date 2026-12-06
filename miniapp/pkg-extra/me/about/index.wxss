@@ -36,7 +36,7 @@
   position: relative;
   z-index: 1;
   color: var(--anchor-contrast);
-  font-size: calc(96rpx * var(--fs-mul, 1));
+  font-size: var(--fs-hero-xl);
   font-weight: 900;
   font-family: var(--serif);
   line-height: 1;
@@ -93,7 +93,7 @@
 }
 .st-v {
   color: var(--anchor-contrast);
-  font-size: calc(50rpx * var(--fs-mul, 1));
+  font-size: var(--fs-h1);
   font-weight: 900;
   letter-spacing: -2rpx;
 }
@@ -103,7 +103,7 @@
 .st-l {
   margin-top: 10rpx;
   color: rgba(255, 255, 255, 0.62);
-  font-size: calc(21rpx * var(--fs-mul, 1));
+  font-size: var(--fs-mini);
   font-weight: 700;
   letter-spacing: 1rpx;
 }
@@ -127,7 +127,7 @@
 .story-h {
   margin: 8rpx 0 22rpx;
   color: var(--ink);
-  font-size: calc(36rpx * var(--fs-mul, 1));
+  font-size: var(--fs-h2);
   font-weight: 900;
   letter-spacing: -1rpx;
 }
@@ -184,7 +184,7 @@
 .team-s {
   margin-top: 8rpx;
   color: var(--mut-strong);
-  font-size: calc(23rpx * var(--fs-mul, 1));
+  font-size: var(--fs-cap);
   line-height: 1.5;
 }
 
@@ -228,7 +228,7 @@
 }
 .item-nm {
   color: var(--ink);
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   font-weight: 700;
   letter-spacing: -0.4rpx;
 }

@@ -64,13 +64,13 @@
   flex: none;
   width: 46rpx;
   font-family: var(--serif);
-  font-size: calc(36rpx * var(--fs-mul, 1));
+  font-size: var(--fs-h2);
   font-weight: 700;
   color: var(--gold-deep);
 }
 .q-title {
   flex: 1;
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   font-weight: 800;
   color: var(--ink);
   letter-spacing: -0.5rpx;
@@ -154,12 +154,12 @@
   text-align: center;
 }
 .nr-emoji {
-  font-size: calc(72rpx * var(--fs-mul, 1));
+  font-size: var(--fs-hero-lg);
   color: var(--mut);
 }
 .nr-txt {
   margin-top: 20rpx;
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   font-weight: 800;
   color: var(--ink);
 }
@@ -194,7 +194,7 @@
 .contact-p {
   display: block;
   margin-top: 12rpx;
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   line-height: 1.55;
   color: rgba(255, 255, 255, 0.62);
 }

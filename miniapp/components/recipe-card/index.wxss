@@ -183,7 +183,7 @@
   overflow: hidden;
   word-break: break-all;
   color: var(--ink);
-  font-size: calc(32rpx * var(--fs-mul, 1));
+  font-size: var(--fs-lg);
   font-weight: 800;
   letter-spacing: 0;
   line-height: 1.25;
@@ -222,7 +222,7 @@
 
 .rc-add-mark {
   color: var(--anchor-contrast);
-  font-size: calc(36rpx * var(--fs-mul, 1));
+  font-size: var(--fs-h2);
   font-weight: 700;
   line-height: 1;
 }
@@ -260,7 +260,7 @@
 
 .rc-row-title {
   color: var(--ink);
-  font-size: calc(32rpx * var(--fs-mul, 1));
+  font-size: var(--fs-lg);
   font-weight: 800;
   letter-spacing: -0.6rpx;
   line-height: 1.25;
@@ -275,7 +275,7 @@
 
 .rc-row-sub-i {
   color: var(--mut);
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   line-height: 1.3;
 }
 

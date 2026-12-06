@@ -180,14 +180,14 @@
   padding-top: 4rpx;
 }
 .ocard-name {
-  font-size: calc(32rpx * var(--fs-mul, 1));
+  font-size: var(--fs-lg);
   font-weight: 800;
   color: var(--ink);
   letter-spacing: -0.6rpx;
 }
 .ocard-tag {
   margin-top: 8rpx;
-  font-size: calc(23rpx * var(--fs-mul, 1));
+  font-size: var(--fs-cap);
   color: var(--mut-strong);
 }
 .ocard-price {
@@ -221,7 +221,7 @@
   border-left: 2rpx solid var(--paper-2);
 }
 .dlab {
-  font-size: calc(21rpx * var(--fs-mul, 1));
+  font-size: var(--fs-mini);
   letter-spacing: 1.4rpx;
   font-weight: 800;
   text-transform: uppercase;

@@ -62,7 +62,7 @@
   box-shadow: var(--sh-pop);
 }
 .fc-ava-copy { flex: 1; min-width: 0; }
-.fc-ava-title { font-size: calc(32rpx * var(--fs-mul, 1)); font-weight: 800; color: var(--ink); line-height: 1.4; }
+.fc-ava-title { font-size: var(--fs-lg); font-weight: 800; color: var(--ink); line-height: 1.4; }
 .fc-ava-hint {
   margin-top: 8rpx;
   line-height: 1.6;

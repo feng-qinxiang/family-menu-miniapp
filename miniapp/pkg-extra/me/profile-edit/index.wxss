@@ -149,7 +149,7 @@
   border-bottom: none;
 }
 .pe-flabel {
-  font-size: calc(29rpx * var(--fs-mul, 1));
+  font-size: var(--fs-btn);
   font-weight: 700;
   color: var(--ink);
   flex: none;
@@ -161,14 +161,14 @@
 .pe-finput {
   flex: 1;
   text-align: right;
-  font-size: calc(29rpx * var(--fs-mul, 1));
+  font-size: var(--fs-btn);
   font-weight: 600;
   color: var(--ink-deep);
 }
 .pe-fval {
   flex: 1;
   text-align: right;
-  font-size: calc(29rpx * var(--fs-mul, 1));
+  font-size: var(--fs-btn);
   font-weight: 600;
   color: var(--ink-deep);
 }

@@ -62,7 +62,7 @@ page { background: var(--paper); }
   font-size: 0;   /* 节点里的 × 只留给读屏；视觉 × 由 ::before 画，否则两个 × 并排 */
 }
 .rc-cover-x::before {
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   content: '×';
   width: var(--ctl-x);
   height: var(--ctl-x);
@@ -104,7 +104,7 @@ page { background: var(--paper); }
   width: 100%;
   min-height: 64rpx;
   padding: 0 0 16rpx;
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   color: var(--mut-strong);
   line-height: 1.5;
   background: transparent;
@@ -122,8 +122,8 @@ page { background: var(--paper); }
 }
 .rc-pickline-chev { flex: none; width: 32rpx; height: 32rpx; margin-left: auto; filter: brightness(0); opacity: .35; }
 @media (prefers-color-scheme: dark) { .rc-pickline-chev { filter: brightness(0) invert(1); } }
-.rc-pickline-k { flex: none; font-size: calc(25rpx * var(--fs-mul, 1)); color: var(--mut); }
-.rc-pickline-v { font-size: calc(28rpx * var(--fs-mul, 1)); font-weight: 700; color: var(--ink); }
+.rc-pickline-k { flex: none; font-size: var(--fs-sub); color: var(--mut); }
+.rc-pickline-v { font-size: var(--fs-body); font-weight: 700; color: var(--ink); }
 /* .rc-ph 写在前面、同权重，会被上一行的 --ink 盖掉：「未选」一直是黑粗体，看着像已经选了值 */
 .rc-pickline-v.rc-ph { font-weight: 400; color: var(--mut-strong); }
 
@@ -142,7 +142,7 @@ page { background: var(--paper); }
   align-items: center;
 }
 .rc-fact-k {
-  font-size: calc(23rpx * var(--fs-mul, 1));
+  font-size: var(--fs-cap);
   color: var(--mut);
   margin-bottom: 12rpx;
 }
@@ -156,7 +156,7 @@ page { background: var(--paper); }
      --seg-thumb 是同一角色（井里的凸起控件）：浅色档 = --c-surface，观感不变 */
   background: var(--seg-thumb);
   color: var(--ink);
-  font-size: calc(32rpx * var(--fs-mul, 1));
+  font-size: var(--fs-lg);
   line-height: 70rpx;
   text-align: center;
 }
@@ -167,7 +167,7 @@ page { background: var(--paper); }
   color: var(--ink);
   text-align: center;
 }
-.rc-fact-u { margin-top: 6rpx; font-size: calc(23rpx * var(--fs-mul, 1)); color: var(--mut); }
+.rc-fact-u { margin-top: 6rpx; font-size: var(--fs-cap); color: var(--mut); }
 
 /* 上面两格都有「耗时」「几人份」小标题，难度这条原来没有 */
 .rc-dseg-k { display: block; margin: 32rpx 0 12rpx; font-size: var(--fs-cap); color: var(--mut); }
@@ -184,7 +184,7 @@ page { background: var(--paper); }
   height: 88rpx;
   display: flex;
   align-items: center;
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   color: var(--ink);
   border-bottom: 2rpx solid var(--paper-2);
 }
@@ -203,7 +203,7 @@ page { background: var(--paper); }
   height: 72rpx;
   min-height: 72rpx;
   line-height: 72rpx;
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   color: var(--ink);
   background: transparent;
 }
@@ -214,7 +214,7 @@ page { background: var(--paper); }
   height: 72rpx;
   min-height: 72rpx;
   line-height: 72rpx;
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   color: var(--mut-strong);
   text-align: right;
   background: transparent;
@@ -229,7 +229,7 @@ page { background: var(--paper); }
   align-items: center;
   justify-content: center;
   color: var(--mut);   /* 可点的删除键不用 --mut-2（约 2.2:1，规范里只给装饰） */
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   text-align: center;
 }
 
@@ -237,14 +237,14 @@ page { background: var(--paper); }
   box-sizing: border-box;
   min-height: var(--tap-min);   /* 文字位置不变（仍是上 28rpx），只把下方空白算进热区 */
   padding: 28rpx 0 8rpx;
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   font-weight: 600;
   color: var(--gold-deep);
 }
 
 .rc-video-line {
   margin-bottom: 24rpx;
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   font-weight: 600;
   color: var(--gold-deep);
 }
@@ -266,18 +266,18 @@ page { background: var(--paper); }
   margin-bottom: 12rpx;
 }
 .rc-step-n {
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   font-weight: 800;
   color: var(--ink);
 }
-.rc-step-del { font-size: calc(25rpx * var(--fs-mul, 1)); color: var(--mut); }   /* 同 .rc-ing-x：可点文字不用 --mut-2 */
+.rc-step-del { font-size: var(--fs-sub); color: var(--mut); }   /* 同 .rc-ing-x：可点文字不用 --mut-2 */
 
 .rc-shot {
   height: 168rpx;
   margin-bottom: 16rpx;
   background: var(--paper-2);
   color: var(--mut);
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -300,14 +300,14 @@ page { background: var(--paper); }
 }
 
 .rc-stx-p {
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   line-height: 1.6;
   color: var(--ink);
 }
 .rc-steptext {
   width: 100%;
   min-height: 80rpx;
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   color: var(--ink);
   line-height: 1.6;
   background: transparent;
@@ -328,7 +328,7 @@ page { background: var(--paper); }
   background: var(--c-surface);
 }
 .rc-retry-txt {
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   color: var(--pop);
 }
 .rc-retry-btn {
@@ -340,7 +340,7 @@ page { background: var(--paper); }
   border-radius: var(--r-card);
   background: var(--pop-fill);
   color: var(--anchor-contrast);
-  font-size: calc(var(--fs-btn) * var(--fs-mul, 1));
+  font-size: var(--fs-btn);
   font-weight: 700;
 }
 /* 展开热区到 88rpx：按钮本体 64rpx 低于触控下限，靠伪元素补，
@@ -359,7 +359,7 @@ page { background: var(--paper); }
   border-radius: var(--r-card);
   background: var(--anchor);
   color: var(--gold-on-dark);   /* 深色档见文末 @media */
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   font-weight: 700;
   display: flex;
   align-items: center;

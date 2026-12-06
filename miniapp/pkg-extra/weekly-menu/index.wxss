@@ -126,7 +126,7 @@
   min-width: 0;
 }
 .wm-dname {
-  font-size: calc(32rpx * var(--fs-mul, 1));
+  font-size: var(--fs-lg);
   font-weight: 800;
   color: var(--ink);
   line-height: 1.4;

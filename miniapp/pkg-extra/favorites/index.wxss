@@ -105,7 +105,7 @@
 }
 .fav-ptitle {
   margin-top: 6rpx;
-  font-size: calc(32rpx * var(--fs-mul, 1));
+  font-size: var(--fs-lg);
   font-weight: 800;
   line-height: 1.25;
   letter-spacing: -0.6rpx;

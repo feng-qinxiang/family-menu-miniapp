@@ -64,9 +64,9 @@
   flex-wrap: wrap;
   gap: 16rpx;
 }
-.imp-input-title { flex: 1; min-width: 0; font-size: calc(32rpx * var(--fs-mul, 1)); font-weight: 800; color: var(--ink); }
+.imp-input-title { flex: 1; min-width: 0; font-size: var(--fs-lg); font-weight: 800; color: var(--ink); }
 .sample {
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   color: var(--gold-deep);
   font-weight: 700;
   flex: none;
@@ -94,7 +94,7 @@
   padding-top: 16rpx;
   border-top: 2rpx solid var(--paper-2);
 }
-.ta-cnt { font-size: calc(23rpx * var(--fs-mul, 1)); color: var(--mut-strong); }   /* --mut-2 只给装饰，字数是信息 */
+.ta-cnt { font-size: var(--fs-cap); color: var(--mut-strong); }   /* --mut-2 只给装饰，字数是信息 */
 .parsebtn.disabled {
   opacity: 0.5;
 }
@@ -133,7 +133,7 @@
   margin-top: 26rpx;
 }
 .dt-icon { flex: none; }
-.dt-txt { font-size: calc(25rpx * var(--fs-mul, 1)); color: var(--pop-deep); font-weight: 600; line-height: 1.45; }
+.dt-txt { font-size: var(--fs-sub); color: var(--pop-deep); font-weight: 600; line-height: 1.45; }
 .dt-txt .b { font-weight: 800; }
 
 /* ============ 解析结果卡 ============ */
@@ -164,7 +164,7 @@
   justify-content: center;
   background: rgba(44, 36, 27, 0.55);
   color: var(--anchor-contrast);
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   font-weight: 700;
 }
 .res-cover-del {
@@ -178,7 +178,7 @@
   color: var(--anchor-contrast);
   /* 触控热区 88rpx（视觉仍是 40rpx 的圆） */
   position: absolute;
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   line-height: 40rpx;
   text-align: center;
 }
@@ -186,7 +186,7 @@
 .res-tag {
   display: inline-block;
   font-family: var(--serif);
-  font-size: calc(21rpx * var(--fs-mul, 1));
+  font-size: var(--fs-mini);
   font-weight: 700;
   color: var(--anchor-contrast);
   background: var(--pop-fill);
@@ -205,21 +205,21 @@
 .rm-cuisine, .rm-pill {
   display: flex;
   align-items: center;
-  font-size: calc(23rpx * var(--fs-mul, 1));
+  font-size: var(--fs-cap);
   font-weight: 600;
   color: var(--mut);
   background: var(--paper-2);
   padding: 8rpx 18rpx;
   border-radius: var(--r-pill);
 }
-.rm-cuisine-in { font-size: calc(23rpx * var(--fs-mul, 1)); color: var(--ink); font-weight: 700; min-width: 80rpx; }
+.rm-cuisine-in { font-size: var(--fs-cap); color: var(--ink); font-weight: 700; min-width: 80rpx; }
 
 .res-block { padding: 30rpx 28rpx 0; }
 .blabel {
   display: flex;
   align-items: center;
   gap: 14rpx;
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   font-weight: 800;
   color: var(--ink);
 }
@@ -229,7 +229,7 @@
   color: var(--gold-deep);
   font-size: var(--fs-mini);
 }
-.res-empty { margin-top: 16rpx; font-size: calc(25rpx * var(--fs-mul, 1)); color: var(--mut); }
+.res-empty { margin-top: 16rpx; font-size: var(--fs-sub); color: var(--mut); }
 
 .diff-row { display: flex; gap: 16rpx; margin-top: 20rpx; }
 /* 选中态走全局 .chip.on（深色锚点），与菜谱编辑页的难度分段一致；原来这里染成实心红，
@@ -241,7 +241,7 @@
   background: var(--paper-2);
   border-radius: 20rpx;
   padding: 14rpx 22rpx;
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   color: var(--ink);
   font-weight: 600;
 }
@@ -263,11 +263,11 @@
   font-family: var(--serif);
 }
 .step-main { flex: 1; min-width: 0; padding-top: 4rpx; }
-.stext { font-size: calc(25rpx * var(--fs-mul, 1)); color: var(--ink); line-height: 1.55; }
+.stext { font-size: var(--fs-sub); color: var(--ink); line-height: 1.55; }
 .step-img-add {
   display: inline-block;
   margin-top: 14rpx;
-  font-size: calc(23rpx * var(--fs-mul, 1));
+  font-size: var(--fs-cap);
   font-weight: 700;
   color: var(--gold-deep);
   background: var(--paper-2);
@@ -296,7 +296,7 @@
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.5);
   color: var(--anchor-contrast);
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   line-height: 36rpx;
   text-align: center;
 }
@@ -323,11 +323,11 @@
   box-shadow: var(--sh-soft);
 }
 .s-body { flex: 1; min-width: 0; }
-.s-body .st { font-size: calc(25rpx * var(--fs-mul, 1)); font-weight: 700; color: var(--ink); }
+.s-body .st { font-size: var(--fs-sub); font-weight: 700; color: var(--ink); }
 .s-body .sl { font-size: var(--fs-mini); color: var(--gold-deep); margin-top: 6rpx; }
 
 .note-list { margin: 24rpx 28rpx 0; }
-.note-item { font-size: calc(23rpx * var(--fs-mul, 1)); color: var(--mut); line-height: 1.7; }
+.note-item { font-size: var(--fs-cap); color: var(--mut); line-height: 1.7; }
 
 .res-cta { padding: 30rpx 28rpx 32rpx; }
 
@@ -343,8 +343,8 @@
 .recent:last-child { border-bottom: none; }
 .r-thumb { width: var(--tile-row-sm); height: var(--tile-row-sm); border-radius: var(--r-sm); flex: none; }   /* 嵌在 --r-card 列表卡里 */
 .r-mid { flex: 1; min-width: 0; }
-.r-title { font-size: calc(32rpx * var(--fs-mul, 1)); font-weight: 800; color: var(--ink); letter-spacing: -0.5rpx; }
-.r-sub { font-size: calc(23rpx * var(--fs-mul, 1)); color: var(--mut); margin-top: 8rpx; }
+.r-title { font-size: var(--fs-lg); font-weight: 800; color: var(--ink); letter-spacing: -0.5rpx; }
+.r-sub { font-size: var(--fs-cap); color: var(--mut); margin-top: 8rpx; }
 .r-state {
   font-size: var(--fs-mini);
   font-weight: 700;

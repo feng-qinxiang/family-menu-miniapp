@@ -31,7 +31,7 @@
   padding: 56rpx 0 0;
 }
 .code-label-tx {
-  font-size: calc(23rpx * var(--fs-mul, 1));
+  font-size: var(--fs-cap);
   letter-spacing: 2rpx;
   font-weight: 800;
   text-transform: uppercase;
@@ -41,7 +41,7 @@
   display: flex;
   align-items: center;
   gap: 10rpx;
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   font-weight: 700;
   color: var(--mut-strong);
 }
@@ -165,7 +165,7 @@
 }
 .ln-tx {
   font-family: var(--serif);
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   letter-spacing: 1rpx;
   color: var(--gold-deep);
   font-weight: 700;
@@ -242,7 +242,7 @@
   align-items: center;
   gap: 10rpx;
   margin-top: 10rpx;
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   color: var(--mut-strong);
 }
 .home-ic {
@@ -300,7 +300,7 @@
   color: var(--mut-strong);
 }
 .count {
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   color: var(--mut-strong);
   font-weight: 700;
 }
@@ -313,7 +313,7 @@
 .applybtn {
   margin-top: 46rpx;
   gap: 16rpx;
-  font-size: calc(32rpx * var(--fs-mul, 1));
+  font-size: var(--fs-lg);
   letter-spacing: 1rpx;
 }
 .applybtn.is-disabled {

@@ -40,7 +40,7 @@
   text-align: left;
 }
 .dishbar .dn {
-  font-size: calc(36rpx * var(--fs-mul, 1));
+  font-size: var(--fs-h2);
   font-weight: 900;
   color: var(--cook-ink);
   letter-spacing: -1rpx;
@@ -115,7 +115,7 @@
 }
 @keyframes cookspin { to { transform: rotate(360deg); } }
 .loading-tx {
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   color: var(--cook-ink-mut);
   font-family: var(--serif);
 }
@@ -262,7 +262,7 @@
   font-family: var(--sans);
 }
 /* 这一步没有配图：正文就是整屏唯一的主角，再放大一档（灶台边隔着一臂远也能看清） */
-.steptext--solo { margin-top: 8rpx; font-size: calc(var(--fs-h1) * var(--fs-mul, 1)); line-height: 1.5; }
+.steptext--solo { margin-top: 8rpx; font-size: var(--fs-h1); line-height: 1.5; }
 
 /* 整道菜教学视频入口：和食材 tag 同一种暗底胶囊，点了全屏放 */
 .lesson {
@@ -277,7 +277,7 @@
   background: var(--cook-surface);
   border: 2rpx solid rgba(255, 255, 255, 0.1);
   color: var(--cook-ink);
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   font-weight: 700;
 }
 .lesson-ic {
@@ -300,7 +300,7 @@
   align-items: center;
   gap: 14rpx;
   /* 配料标签同步放大一档，与步骤正文匹配 */
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   font-weight: 600;
   color: var(--cook-ink);
   background: var(--cook-surface);
@@ -385,7 +385,7 @@
 }
 .timer .tl .num {
   font-variant-numeric: tabular-nums;
-  font-size: calc(50rpx * var(--fs-mul, 1));
+  font-size: var(--fs-h1);
   font-weight: 800;
   color: var(--cook-ink);
   line-height: 1;

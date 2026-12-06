@@ -61,7 +61,7 @@
   background: rgba(255, 255, 255, 0.1);
   border: 2rpx solid rgba(255, 255, 255, 0.2);
   color: var(--anchor-contrast);
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   font-weight: 700;
 }
 /* 拉取失败态：重试按钮（金色描边突出可点） */
@@ -159,7 +159,7 @@
   margin-top: 4rpx;
 }
 .fi-note-text {
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   line-height: 1.6;
   color: var(--mut-strong);
 }

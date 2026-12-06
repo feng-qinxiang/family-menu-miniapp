@@ -130,7 +130,7 @@
   top: -21rpx;
   right: 27rpx;
   font-family: var(--serif);
-  font-size: calc(21rpx * var(--fs-mul, 1));
+  font-size: var(--fs-mini);
   letter-spacing: 1rpx;
   font-weight: 700;
   color: var(--anchor-contrast);
@@ -150,7 +150,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   font-weight: 900;
   color: var(--anchor-contrast);
 }
@@ -166,7 +166,7 @@
   letter-spacing: -1rpx;
 }
 .vu-pprice {
-  font-size: calc(56rpx * var(--fs-mul, 1));
+  font-size: var(--fs-hero-sm);
   font-weight: 900;
   color: var(--ink);
   letter-spacing: -3rpx;
@@ -175,7 +175,7 @@
 }
 .vu-plan.on .vu-pprice { color: var(--pop); }
 .vu-yuan {
-  font-size: calc(32rpx * var(--fs-mul, 1));
+  font-size: var(--fs-lg);
   font-weight: 800;
   vertical-align: top;
   margin-right: 2rpx;
@@ -187,7 +187,7 @@
   letter-spacing: 0;
 }
 .vu-pnote {
-  font-size: calc(23rpx * var(--fs-mul, 1));
+  font-size: var(--fs-cap);
   color: var(--mut-strong);
   margin-top: 13rpx;
 }
@@ -220,12 +220,12 @@
   align-items: flex-end;
 }
 .vu-drow.total .vu-k {
-  font-size: calc(29rpx * var(--fs-mul, 1));
+  font-size: var(--fs-btn);
   color: var(--ink);
   font-weight: 800;
 }
 .vu-v-big {
-  font-size: calc(56rpx * var(--fs-mul, 1));
+  font-size: var(--fs-hero-sm);
   color: var(--pop);
   font-weight: 900;
   letter-spacing: -2rpx;
@@ -279,13 +279,13 @@
 }
 .vu-bm { flex: 1; min-width: 0; }
 .vu-bh {
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   font-weight: 800;
   color: var(--ink);
   letter-spacing: -0.5rpx;
 }
 .vu-bp {
-  font-size: calc(23rpx * var(--fs-mul, 1));
+  font-size: var(--fs-cap);
   color: var(--mut-strong);
   margin-top: 6rpx;
   line-height: 1.4;
@@ -299,7 +299,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   font-weight: 900;
   color: var(--anchor-contrast);
   box-shadow: var(--sh-pop);   /* 同上：写死红晕不跟深色档 */
@@ -328,18 +328,18 @@
   font-weight: 600;
 }
 .vu-big {
-  font-size: calc(50rpx * var(--fs-mul, 1));
+  font-size: var(--fs-h1);
   font-weight: 900;
   color: var(--pop);
   letter-spacing: -2rpx;
   line-height: 1.05;
 }
-.vu-big .vu-yuan { font-size: calc(32rpx * var(--fs-mul, 1)); }
+.vu-big .vu-yuan { font-size: var(--fs-lg); }
 .vu-paybtn {
   flex: 1;
   min-height: 104rpx;
   height: 104rpx;
-  font-size: calc(32rpx * var(--fs-mul, 1));
+  font-size: var(--fs-lg);
   font-weight: 800;
   letter-spacing: 1rpx;
   gap: 17rpx;
