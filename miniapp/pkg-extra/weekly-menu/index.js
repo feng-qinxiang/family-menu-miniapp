@@ -1,6 +1,7 @@
 const { generateWeeklyMenu, getWeeklyMenu } = require('../../utils/api');
 const { recipeDishImg, onPhotoError: markPhotoBroken } = require('../../utils/image');
 const { todayDateKey, parseLocalDate } = require('../../utils/dish-logic');
+const { syncFontScale } = require('../../utils/font-scale');
 
 const WK_SHORT = ['日', '一', '二', '三', '四', '五', '六'];
 const WK_FULL = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
@@ -31,9 +32,7 @@ Page({
   },
 
   onLoad() {
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-    if (fontScale !== this.data.fontScale) this.setData({ fontScale });
+    syncFontScale(this);
     try {
       const info = (wx.getWindowInfo && wx.getWindowInfo()) || (wx.getSystemInfoSync && wx.getSystemInfoSync());
       this.setData({ statusBarHeight: (info && info.statusBarHeight) || 0 });

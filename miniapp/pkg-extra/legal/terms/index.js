@@ -1,6 +1,7 @@
 // pages/legal/terms · 用户协议（静态长文，无接口依赖）
 // 生效日期与版本号取自 utils/legal-config.js，与隐私政策保持同一份来源。
 const { getOperatorInfo } = require('../../../utils/legal-config');
+const { syncFontScale } = require('../../../utils/font-scale');
 
 const operator = getOperatorInfo();
 
@@ -66,10 +67,7 @@ Page({
   },
 
   onLoad() {
-    // 大字模式档位：onShow 读取，设置页改完回来立即生效
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-    if (fontScale !== this.data.fontScale) this.setData({ fontScale });
+    syncFontScale(this);
     // 顶部状态栏高度，兜底容错
     let sbh = 0;
     try {

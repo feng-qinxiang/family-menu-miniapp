@@ -1,5 +1,6 @@
 const { getVipStatus, getFamilyProfile } = require('../../utils/api');
 const { loadPlans, FALLBACK } = require('../../utils/plans');
+const { syncFontScale } = require('../../utils/font-scale');
 
 // _plans 尚未返回时的同步兜底（仅本地默认值，不发起请求）
 function loadPlansFallback() {
@@ -43,9 +44,7 @@ Page({
   },
 
   onLoad() {
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-    if (fontScale !== this.data.fontScale) this.setData({ fontScale });
+    syncFontScale(this);
     const features = require('../../utils/features');
     if (!features.PAYMENT) { features.leaveToHome(); return; }
     try {

@@ -1,4 +1,5 @@
 const { visibleTabs } = require('../utils/tabs');
+const { getFontScale } = require('../utils/font-scale');
 
 Component({
   data: {
@@ -24,14 +25,7 @@ Component({
   },
   methods: {
     _syncFontScale() {
-      let scale = '';
-      try {
-        const app = getApp();
-        scale = (app && app.globalData && app.globalData.fontScale) || wx.getStorageSync('font_scale') || 'normal';
-      } catch (e) {
-        scale = 'normal';
-      }
-      const fontLg = scale === 'lg';
+      const fontLg = getFontScale() === 'lg';
       if (fontLg !== this.data.fontLg) this.setData({ fontLg });
     },
 

@@ -2,6 +2,7 @@
 const { previewJoinFamily, joinFamily } = require('../../../utils/api');
 const { ensurePrivacy } = require('../../../utils/privacy');
 const { localPath, onImgError } = require('../../../utils/image');
+const { syncFontScale } = require('../../../utils/font-scale');
 
 const AV_COLORS = ['var(--gold-deep)', '#2f4a3a', 'var(--ink-deep)', '#826044', '#366d9f'];
 
@@ -19,10 +20,7 @@ Page({
   },
 
   onLoad(options) {
-  // 大字模式档位：进页读取（设置页改完回来重进生效）
-  let fontScale = 'normal';
-  try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-  if (fontScale !== this.data.fontScale) this.setData({ fontScale });
+  syncFontScale(this);
     try {
       if (typeof wx.getWindowInfo === 'function') {
         this.setData({ statusBarHeight: wx.getWindowInfo().statusBarHeight || 0 });

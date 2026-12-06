@@ -2,6 +2,7 @@
 // 真实接口：requestPhoneOtp() 下发验证码，loginWithOtp() 校验登录
 // dev 模式后端固定返回验证码 246810，并通过 devCode 回显方便联调
 const api = require('../../../utils/api');
+const { syncFontScale } = require('../../../utils/font-scale');
 
 const COUNT_FROM = 60;
 
@@ -22,10 +23,7 @@ Page({
   onLoad() {
     const features = require('../../../utils/features');
     if (!features.PHONE_LOGIN) { features.leaveToHome(); return; }
-    // 大字模式档位：onShow 读取，设置页改完回来立即生效
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-    if (fontScale !== this.data.fontScale) this.setData({ fontScale });
+    syncFontScale(this);
     this._timer = null;
   },
 

@@ -3,6 +3,7 @@ const { parseRecipeText, DIFFICULTY_LABELS } = require('../../utils/parser');
 const { chooseAndUpload } = require('../../utils/upload');
 const { setLeaveGuard } = require('../../utils/interaction');
 const { dishImageUrl, dishImagePath, onImgError, DISH_PLACEHOLDER } = require('../../utils/image');
+const { syncFontScale } = require('../../utils/font-scale');
 
 Page({
   onImageError(e) { onImgError(e, this, e.currentTarget.dataset.imagePath); },
@@ -31,9 +32,7 @@ Page({
   },
 
   onLoad() {
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-    if (fontScale !== this.data.fontScale) this.setData({ fontScale });
+    syncFontScale(this);
     try {
       if (typeof wx.getWindowInfo === 'function') {
         this.setData({ statusBarHeight: wx.getWindowInfo().statusBarHeight || 0 });

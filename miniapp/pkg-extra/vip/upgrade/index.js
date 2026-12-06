@@ -1,6 +1,7 @@
 const { getVipStatus } = require('../../../utils/api');
 const { localPath, onImgError } = require('../../../utils/image');
 const { loadPlans, FALLBACK, trimYuan } = require('../../../utils/plans');
+const { syncFontScale } = require('../../../utils/font-scale');
 
 const MONTHS_OF_YEAR = 12;
 
@@ -85,10 +86,7 @@ Page({
   },
 
   onShow() {
-    // 大字模式档位：onShow 读取，设置页改完回来立即生效
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-    if (fontScale !== this.data.fontScale) this.setData({ fontScale });
+    syncFontScale(this);
     this.loadVipStatus();
   },
 

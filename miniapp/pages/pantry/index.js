@@ -13,6 +13,7 @@ const { categoryOf: sharedCategoryOf } = require('../../utils/ingredients');
 const { daysLeft, expiryText, pantrySummary, normalizeMatches } = require('../../utils/pantry-match');
 const { ingredientImage } = require('../../utils/image');
 const subscribe = require('../../utils/subscribe');
+const { getFontScale } = require('../../utils/font-scale');
 
 Page({
   data: {
@@ -43,10 +44,8 @@ Page({
   },
 
   onLoad() {
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
     const capsule = getCapsule();
-    this.setData({ fontScale, capsuleTop: capsule.top, capsuleRight: capsule.right });
+    this.setData({ fontScale: getFontScale(), capsuleTop: capsule.top, capsuleRight: capsule.right });
   },
 
   onShow() {

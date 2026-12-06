@@ -7,6 +7,7 @@
 // 还没拍板。后端目前提供的是人工匿名化流程，所以这里的通道就是联系运营者。
 const { getOperatorInfo } = require('../../../utils/legal-config');
 const { copyText } = require('../../../utils/privacy');
+const { syncFontScale } = require('../../../utils/font-scale');
 
 Page({
   data: {
@@ -45,10 +46,7 @@ Page({
   },
 
   onLoad() {
-    // 大字模式档位：onShow 读取，设置页改完回来立即生效
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-    if (fontScale !== this.data.fontScale) this.setData({ fontScale });
+    syncFontScale(this);
     let sbh = 0;
     try {
       if (typeof wx.getWindowInfo === 'function') {

@@ -112,6 +112,33 @@ function setup() {
     assert.strictEqual(calls.saves.length, 1, '菜单同步失败不能再次写做菜记录');
   }
 
+  // 大字档位：做菜模式原来直接写 this.data.fontScale、不经 setData，开了大字这一屏照样小字。
+  {
+    const fontScale = require('../utils/font-scale');
+    const { page } = setup();
+    const store = new Map([['font_scale', 'lg'], ['cook_dots_hint_seen', true]]);
+    global.wx = {
+      getStorageSync: (key) => store.get(key),
+      setStorageSync: (key, value) => store.set(key, value),
+      getWindowInfo: () => ({ statusBarHeight: 20, windowWidth: 375 }),
+      getMenuButtonBoundingClientRect: () => ({ left: 280 })
+    };
+    const patches = [];
+    page.setData = function (patch) { patches.push(patch); Object.assign(this.data, patch); };
+    page.loadDetail = () => {};
+    page.onLoad({ recipeId: '2' });
+    assert.ok(patches.some((p) => p.fontScale === 'lg'), '档位必须经 setData 送到界面');
+    store.set('font_scale', 'huge');
+    assert.strictEqual(fontScale.getFontScale(), 'normal', '认不得的档位按标准字号');
+    global.wx.getStorageSync = () => { throw new Error('storage unavailable'); };
+    assert.strictEqual(fontScale.getFontScale(), 'normal');
+    global.wx.getStorageSync = (key) => store.get(key);
+    assert.strictEqual(fontScale.setFontScale('lg'), 'lg');
+    assert.strictEqual(store.get('font_scale'), 'lg');
+    const target = { data: { fontScale: 'lg' }, setData() { throw new Error('档位没变不该 setData'); } };
+    fontScale.syncFontScale(target);
+  }
+
   console.log('cook-finish.test: 全部断言通过 ✔');
 })().catch((err) => {
   console.error(err);

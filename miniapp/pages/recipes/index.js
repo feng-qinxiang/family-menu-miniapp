@@ -10,6 +10,7 @@ const { runGuarded } = require('../../utils/interaction');
 const { pantrySummary, normalizeMatches } = require('../../utils/pantry-match');
 const { parseMealRequest, hasMildLabel } = require('../../utils/meal-request');
 const { openTodayMenu } = require('../../utils/tabs');
+const { getFontScale } = require('../../utils/font-scale');
 
 // 与社区页 FEED_PAGE_SIZE 对齐（pages/community/index.js）；原为 6，每屏只出 6 个，
 // 滚两下就得再点一次「上拉加载更多」，列表页不该这么碎。
@@ -96,9 +97,8 @@ Page({
   },
 
   onLoad(options = {}) {
-    let fontScale = 'normal';
+    const fontScale = getFontScale();
     let showPantryDetails = true;
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
     try { showPantryDetails = wx.getStorageSync('recipe_pantry_details') !== false; } catch (e) { /* 默认显示 */ }
     const capsule = getCapsule();
     const capsuleTop = capsule.top;

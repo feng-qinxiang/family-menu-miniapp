@@ -165,10 +165,10 @@
 
 ```js
 // pages/xxx/index.js 必备片段
+const { syncFontScale } = require('../../utils/font-scale');
+// tab 页放 onShow（从设置页切回来立即生效），其余页面放 onLoad；档位只经 utils/font-scale.js 读写（static-check 第 15、33 项）
 onLoad() {
-  let fontScale = 'normal';
-  try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) {}
-  this.setData({ fontScale });
+  syncFontScale(this);
   this.loadData();
 }
 loadData() {

@@ -41,6 +41,7 @@
  *  28. 卡表面（圆角走 --r-card）的左右内边距是否出自 --pad-card* 规格表
  *  29. 头像位的圆角/字号是否由框宽推出（--r-ava / --ava-glyph），而不是各写一个数
  *  30. 每个 .js 是否能通过语法解析（前面所有检查都是正则读源码，没人真的解析过）
+ *  33. 大字档位只经 utils/font-scale.js 读写；页面 JS 不许直接给 this.data.x 赋值（不经 setData 界面不变）
  *
  * 退出码：有问题返回 1（可直接用于 CI）
  */
@@ -577,6 +578,8 @@ if (mainKb > MAIN_LIMIT_KB) {
 // 也从只提醒升级为失败：
 // 多顶层节点的页面（recipe-detail 的三个状态、recipe-edit 的 seg/body/footbar）每个可见根节点都要挂，
 // 因为 .font-lg 只是重定义自定义属性，而自定义属性只向下继承。
+// 「读档」原来只看 JS 里有没有 fontScale 这个词，做菜模式写了 this.data.fontScale = …（没 setData）照样过了，
+// 页面实际从没放大过。现在要求真的调用 utils/font-scale 的 syncFontScale / getFontScale。
 const fontLgMissing = [];
 const fontLgHalfWired = [];
 for (const page of declaredPages) {
@@ -586,7 +589,7 @@ for (const page of declaredPages) {
   const wsrc = fs.readFileSync(wxmlPath, 'utf8');
   const jsrc = fs.readFileSync(jsPath, 'utf8');
   const hasBind = wsrc.indexOf('font-lg') >= 0;
-  const hasRead = jsrc.indexOf('font_scale') >= 0 || jsrc.indexOf('fontScale') >= 0;
+  const hasRead = /\b(?:syncFontScale|getFontScale)\(/.test(jsrc);
   if (hasBind !== hasRead) fontLgHalfWired.push(page + (hasBind ? '（只绑类没读档）' : '（只读档没绑类）'));
   else if (!hasBind && !hasRead) fontLgMissing.push(page);
 }
@@ -595,7 +598,7 @@ for (const x of fontLgHalfWired) {
 }
 for (const x of fontLgMissing) {
   problems.push('大字模式整页没接 ' + x + ' -> 设置页开了大字、这一页照样小字' +
-    "（WXML 每个可见根节点挂 {{fontScale === 'lg' ? 'font-lg' : ''}}，JS 读 storage 的 font_scale）");
+    "（WXML 每个可见根节点挂 {{fontScale === 'lg' ? 'font-lg' : ''}}，JS 调 utils/font-scale 的 syncFontScale(this)）");
 }
 
 // ---- 16. catch 里清列表必须同时置一个「加载失败」状态位 ----
@@ -1240,6 +1243,21 @@ for (const file of files) {
     for (const [re, fix] of DARK_PAIR_RULES) {
       if (re.test(line)) problems.push(`深色档会失对比 ${rel(file)}:${i + 1} -> ${line.trim().slice(0, 80)}（${fix}）`);
     }
+  });
+}
+
+// ---- 33. 大字档位只有一个出入口；页面不许绕过 setData 改 data ----
+// 档位原来由 40 处复制的 try/getStorageSync 各读各的、设置页再另写一份 globalData，
+// 其中做菜模式那份写成 this.data.fontScale = …：值变了、界面没变，整页从没进过大字档。
+// 现在 storage 键只许出现在 utils/font-scale.js；任何页面直接给 this.data.x 赋值也一并挡住（同一类静默失效）。
+const DATA_ASSIGN = /\bthis\.data\.[\w$]+(?:\.[\w$]+|\[[^\]]+\])*\s*(?:[-+*/]?=(?!=)|\+\+|--)/;
+for (const file of files) {
+  if (!file.endsWith('.js') || rel(file).startsWith('test/') || rel(file) === 'utils/font-scale.js') continue;
+  const lines = fs.readFileSync(file, 'utf8').split('\n');
+  lines.forEach((line, i) => {
+    const code = line.replace(/\/\/.*$/, '');
+    if (/['"`]font_scale['"`]/.test(code)) problems.push(`大字档位绕过了 utils/font-scale.js ${rel(file)}:${i + 1}（读用 getFontScale / syncFontScale，写用 setFontScale）`);
+    if (DATA_ASSIGN.test(code)) problems.push(`直接给 this.data 赋值不会刷新界面 ${rel(file)}:${i + 1} -> ${code.trim().slice(0, 70)}（改用 setData）`);
   });
 }
 

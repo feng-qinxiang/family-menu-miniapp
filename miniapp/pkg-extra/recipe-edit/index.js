@@ -3,6 +3,7 @@ const { chooseImage, chooseVideo, uploadFile } = require('../../utils/upload');
 const { LOCAL_DISHES, localPath, dishImageUrl, dishImagePath, DISH_PLACEHOLDER } = require('../../utils/image');
 const { cuisineList } = require('../../utils/constants');
 const { setLeaveGuard } = require('../../utils/interaction');
+const { syncFontScale } = require('../../utils/font-scale');
 
 function pickerImages() { return LOCAL_DISHES.map(localPath); }
 
@@ -81,9 +82,7 @@ Page({
   },
 
   onLoad(options) {
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-    if (fontScale !== this.data.fontScale) this.setData({ fontScale });
+    syncFontScale(this);
     if (options.id) {
       // 编辑模式：先遮罩加载，避免空表单闪变后被数据覆盖
       this.setData({ isEdit: true, recipeId: options.id, pageLoading: true });

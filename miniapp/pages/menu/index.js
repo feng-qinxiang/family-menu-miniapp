@@ -18,6 +18,7 @@ const { shoppingEmptyReason } = require('../../utils/kitchen');
 const { indexPantry, pantryHas } = require('../../utils/pantry-match');
 const subscribe = require('../../utils/subscribe');
 const { withTabSelect } = require('../../behaviors/tab-select');
+const { syncFontScale } = require('../../utils/font-scale');
 
 function buildToday() {
   const d = new Date();
@@ -85,9 +86,7 @@ Page({
 
   onShow() {
     withTabSelect(this);
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-    if (fontScale !== this.data.fontScale) this.setData({ fontScale });
+    syncFontScale(this);
     // 跨天刷新日期文案（todayLabel 在 data 初始化时只算一次）
     const label = buildToday();
     if (label !== this.data.todayLabel) {

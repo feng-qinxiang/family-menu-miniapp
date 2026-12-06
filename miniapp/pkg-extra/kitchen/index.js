@@ -8,6 +8,7 @@ const { mealTypeLabels, mealOrder } = require('../../utils/constants');
 const { runGuarded } = require('../../utils/interaction');
 const subscribe = require('../../utils/subscribe');
 const { composePostWithRecipe } = require('../../utils/post-share');
+const { syncFontScale } = require('../../utils/font-scale');
 const {
   fmtClock, buildKitchenOrder, pickMainStove, stepProgressText,
   secondsLeft, progressKey, timerKey
@@ -48,9 +49,7 @@ Page({
   _allDone: undefined, // 开饭广播跳变基线：undefined=首载不弹，false→true 才弹
 
   onLoad() {
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-    this.setData({ fontScale });
+    syncFontScale(this);
     this.loadData();
   },
 

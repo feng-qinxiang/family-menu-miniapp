@@ -23,6 +23,7 @@ const { withTabSelect } = require('../../behaviors/tab-select');
 const { openTodayMenu } = require('../../utils/tabs');
 const { withScrollReveal } = require('../../behaviors/scroll-reveal');
 const subscribe = require('../../utils/subscribe');
+const { syncFontScale } = require('../../utils/font-scale');
 const WISH_STORAGE_KEY = 'family_wishes_v1';
 const WISH_PENDING_KEY = 'wish_pending_v1';
 const CACHE_KEY_MENU = 'home_cache_todayMenu';
@@ -210,10 +211,7 @@ Page({
 
   onShow() {
     withTabSelect(this);
-    // 字号档位在 onShow 读取：从设置页切回来立即生效（不再只在首次 onLoad 生效）
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-    if (fontScale !== this.data.fontScale) this.setData({ fontScale });
+    syncFontScale(this);
     // 跨日刷新（用户隔夜回来）
     const todayKey = todayDateKey();
     if (todayKey !== this.data.todayKey) {

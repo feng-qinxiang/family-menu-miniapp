@@ -6,6 +6,7 @@ const { getRecipes, getTodayMenu, addTodayMenuRecipe, removeTodayMenuRecipe } = 
 const { planMenuCommand, pickCandidate, planActions, MEAL_LABELS } = require('../../utils/parser');
 const { runGuarded } = require('../../utils/interaction');
 const { openTodayMenu } = require('../../utils/tabs');
+const { getFontScale } = require('../../utils/font-scale');
 
 const MEAL_KEYS = ['breakfast', 'lunch', 'dinner'];
 
@@ -49,14 +50,12 @@ Page({
   },
 
   onLoad(options) {
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
     let statusBarHeight = 0;
     try { statusBarHeight = wx.getWindowInfo().statusBarHeight || 0; } catch (e) { statusBarHeight = 0; }
     // 首页带来当前选中的餐次：句子里没说哪一餐就用它，和首页「加入X餐」一致
     const defaultMeal = MEAL_KEYS.indexOf(options && options.slot) !== -1 ? options.slot : 'dinner';
     this._seq = 0;
-    this.setData({ fontScale, statusBarHeight, defaultMeal });
+    this.setData({ fontScale: getFontScale(), statusBarHeight, defaultMeal });
     this.loadContext();
   },
 

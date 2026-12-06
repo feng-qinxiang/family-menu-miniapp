@@ -1,4 +1,5 @@
 // 关于页 · 静态展示页（游客直进，无强制登录）
+const { syncFontScale } = require('../../../utils/font-scale');
 
 // UpdateManager 是全局单例，回调挂上就一直在：原来每点一次「检查更新」挂一组，
 // 更新就绪时会连弹好几个重启框。挂一次（模块级，重进本页也不重挂），结果交给最近一次点击的 done。
@@ -47,10 +48,7 @@ Page({
   },
 
   onLoad() {
-    // 大字模式档位：onShow 读取，设置页改完回来立即生效
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-    if (fontScale !== this.data.fontScale) this.setData({ fontScale });
+    syncFontScale(this);
     let sbh = 0;
     try {
       if (typeof wx.getWindowInfo === 'function') {

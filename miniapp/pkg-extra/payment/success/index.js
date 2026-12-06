@@ -1,6 +1,7 @@
 // pages/payment/success · 开通成功页
 // orderId 由 checkout 传入，查真实订单流水展示
 const api = require('../../../utils/api');
+const { syncFontScale } = require('../../../utils/font-scale');
 
 // 后端 OrderView 无 expireAt，到期日由 paidAt/createdAt + durationDays 推算
 function expiryFromOrder(raw) {
@@ -39,10 +40,7 @@ Page({
   async onLoad(query) {
     const features = require('../../../utils/features');
     if (!features.PAYMENT) { features.leaveToHome(); return; }
-  // 大字模式档位：进页读取（设置页改完回来重进生效）
-  let fontScale = 'normal';
-  try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-  if (fontScale !== this.data.fontScale) this.setData({ fontScale });
+  syncFontScale(this);
     const orderId = (query && query.orderId) || '';
     const amount  = (query && query.amount)  || '';
     const planName = (query && query.planName) ? decodeURIComponent(query.planName) : this.data.planName;

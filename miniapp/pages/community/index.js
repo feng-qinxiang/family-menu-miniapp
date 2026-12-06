@@ -15,6 +15,7 @@ const { withScrollReveal } = require('../../behaviors/scroll-reveal');
 const { dishImageUrl, onPhotoError: markPhotoBroken } = require('../../utils/image');
 const { takePendingRecipe } = require('../../utils/post-share');
 const { avaTone } = require('../../utils/constants');
+const { syncFontScale } = require('../../utils/font-scale');
 
 const reportReasons = ['内容不实', '步骤不全', '疑似搬运', '其他'];
 // 信息流分页：后端 /api/community/posts 已支持 page/size（上限 50）
@@ -74,9 +75,7 @@ Page({
       if (!features.COMMUNITY) { features.leaveToHome(); return; }
       withTabSelect(this);
       // 大字模式（适老）：与其余 tab 页保持一致，onShow 读一次以便设置页切换后回来生效
-      let fontScale = 'normal';
-      try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-      if (fontScale !== this.data.fontScale) this.setData({ fontScale });
+      syncFontScale(this);
       // 从做菜页「晒一晒」过来（切 tab 不能带 query，只能 storage 交接）：打开发帖层并带上这道菜
       this.consumePendingRecipe();
       Promise.resolve(this.loadPosts(this._hasLoaded === true)).then(() => { this._hasLoaded = true; });

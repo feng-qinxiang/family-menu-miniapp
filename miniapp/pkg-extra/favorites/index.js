@@ -6,6 +6,7 @@ const features = require('../../utils/features');
 const { getMyFavorites, toggleCommunityFavorite } = require('../../utils/api');
 const { recipesFromPosts } = require('../../utils/dish-logic');
 const { dishImageUrl, onPhotoError: markPhotoBroken } = require('../../utils/image');
+const { syncFontScale } = require('../../utils/font-scale');
 
 // 帖子头像撞色轮转
 const AVATAR_COLORS = ['#b08949', '#2f4a3a', '#c8381f', '#3a2e23'];
@@ -29,9 +30,7 @@ Page({
     // 收藏页的数据源是社区帖子（后端只有帖子收藏）：COMMUNITY 关闭时整页无名无实，
     // 入口已在「我的」页隐藏，这里挡住直达与历史栈。
     if (!features.COMMUNITY) { features.leaveToHome(); return; }
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-    if (fontScale !== this.data.fontScale) this.setData({ fontScale });
+    syncFontScale(this);
     let sbh = 0;
     try {
       sbh = (wx.getWindowInfo ? wx.getWindowInfo().statusBarHeight : wx.getSystemInfoSync().statusBarHeight) || 0;

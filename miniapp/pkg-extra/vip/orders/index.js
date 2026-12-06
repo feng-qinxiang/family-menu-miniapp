@@ -1,6 +1,7 @@
 // pages/vip/orders · 我的订单（真实订单流水）
 const { getPaymentOrders } = require('../../../utils/api');
 const { loadPlans } = require('../../../utils/plans');
+const { syncFontScale } = require('../../../utils/font-scale');
 
 function fmtDate(value) {
   if (!value) return '';
@@ -59,10 +60,7 @@ Page({
   onLoad() {
     const features = require('../../../utils/features');
     if (!features.PAYMENT) { features.leaveToHome(); return; }
-    // 大字模式档位：onShow 读取，设置页改完回来立即生效
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-    if (fontScale !== this.data.fontScale) this.setData({ fontScale });
+    syncFontScale(this);
     let sbh = 0;
     try {
       if (typeof wx.getWindowInfo === 'function') {

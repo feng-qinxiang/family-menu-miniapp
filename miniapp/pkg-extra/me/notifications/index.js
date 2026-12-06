@@ -2,6 +2,7 @@
 // 真实接口：getNotifications / markNotificationsRead（GET/PATCH /api/notifications）
 const { getNotifications, markNotificationsRead } = require('../../../utils/api');
 const features = require('../../../utils/features');
+const { syncFontScale } = require('../../../utils/font-scale');
 
 // 通知 kind → tab 归属（wish=家人许愿 / meal=开饭提醒，都算家庭事件）
 const KIND_TAB = { fam: 'family', com: 'community', sys: 'system', wish: 'family', meal: 'family', pantry: 'family' };
@@ -63,10 +64,7 @@ Page({
 
   // 从目标页返回后未读数可能已变，重新拉取
   onShow() {
-    // 大字模式档位：onShow 读取，设置页改完回来立即生效
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-    if (fontScale !== this.data.fontScale) this.setData({ fontScale });
+    syncFontScale(this);
     if (this._loaded) this.loadData();
     this._loaded = true;
   },

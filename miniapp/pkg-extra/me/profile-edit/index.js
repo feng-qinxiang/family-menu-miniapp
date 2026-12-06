@@ -7,6 +7,7 @@ const { chooseAndUpload } = require('../../../utils/upload');
 const { setLeaveGuard } = require('../../../utils/interaction');
 const { AVOID_TAGS } = require('../../../utils/constants');
 const features = require('../../../utils/features');
+const { syncFontScale } = require('../../../utils/font-scale');
 
 const TASTE_OPTIONS = ['微辣', '中辣', '重辣', '少油', '少盐', '清淡', '香甜', '酸爽'];
 
@@ -52,10 +53,7 @@ Page({
   },
 
   onLoad() {
-    // 大字模式档位：onShow 读取，设置页改完回来立即生效
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-    if (fontScale !== this.data.fontScale) this.setData({ fontScale });
+    syncFontScale(this);
     this.loadUser();
   },
 

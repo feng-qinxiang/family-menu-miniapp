@@ -18,6 +18,7 @@ const { editIngredientPhoto } = require('../../utils/ingredient-photo');
 const { runGuarded, guard, release } = require('../../utils/interaction');
 const { INGREDIENT_CATEGORIES, categoryOf } = require('../../utils/ingredients');
 const { shoppingEmptyReason } = require('../../utils/kitchen');
+const { syncFontScale } = require('../../utils/font-scale');
 
 function pantryCategory(name) {
   return categoryOf(name);
@@ -92,9 +93,7 @@ Page({
   },
 
   onShow() {
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-    if (fontScale !== this.data.fontScale) this.setData({ fontScale });
+    syncFontScale(this);
     Promise.resolve(this.loadShoppingList(this._hasLoaded === true)).then(() => { this._hasLoaded = true; });
   },
 

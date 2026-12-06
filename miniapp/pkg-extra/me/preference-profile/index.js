@@ -2,6 +2,7 @@
 // 数据源：getPreferenceProfile() + getCookHistory()
 const api = require('../../../utils/api');
 const { recipeDishImg, localPath, onImgError } = require('../../../utils/image');
+const { syncFontScale } = require('../../../utils/font-scale');
 
 const HERO_IMG = localPath('hongshao-pork');
 
@@ -43,10 +44,7 @@ Page({
   },
 
   onLoad() {
-    // 大字模式档位：onShow 读取，设置页改完回来立即生效
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-    if (fontScale !== this.data.fontScale) this.setData({ fontScale });
+    syncFontScale(this);
     let sbh = 0;
     try {
       if (typeof wx.getWindowInfo === 'function') {

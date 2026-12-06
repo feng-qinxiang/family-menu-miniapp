@@ -4,6 +4,7 @@ const { getCapsule } = require('../../utils/capsule');
 const { withTabSelect } = require('../../behaviors/tab-select');
 const { composePostWithRecipe } = require('../../utils/post-share');
 const features = require('../../utils/features');
+const { syncFontScale } = require('../../utils/font-scale');
 
 const WEEK_LABELS = ['日', '一', '二', '三', '四', '五', '六'];
 const TONES = ['tone-a', 'tone-b', 'tone-c', 'tone-d', 'tone-e'];
@@ -62,9 +63,6 @@ Page({
   },
 
   onLoad(options) {
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-    if (fontScale !== this.data.fontScale) this.setData({ fontScale });
     let sbh = 0;
     try {
       if (typeof wx.getWindowInfo === 'function') {
@@ -82,9 +80,7 @@ Page({
   // 从详情页「再做一次/记录做过」返回后要能看到新记录
   onShow() {
     withTabSelect(this);
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) {}
-    this.setData({ fontScale });
+    syncFontScale(this);
     const app = getApp();
     const pendingId = app.globalData.pendingCookLogRecipeId;
     if (pendingId) {

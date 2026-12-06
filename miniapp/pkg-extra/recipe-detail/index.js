@@ -16,6 +16,7 @@ const features = require('../../utils/features');
 const { composePostWithRecipe } = require('../../utils/post-share');
 const { indexPantry, pantryMatches } = require('../../utils/pantry-match');
 const { setTopTextOnPhoto } = require('../../utils/capsule');
+const { syncFontScale } = require('../../utils/font-scale');
 
 const difficultyLabels = { easy: '简单', medium: '中等', hard: '困难' };
 
@@ -67,9 +68,7 @@ Page({
   },
 
   onLoad(options) {
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-    if (fontScale !== this.data.fontScale) this.setData({ fontScale });
+    syncFontScale(this);
     let sbh = 0;
     let winH = 0;
     let winW = 375;

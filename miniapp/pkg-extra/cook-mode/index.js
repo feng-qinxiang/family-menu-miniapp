@@ -4,6 +4,7 @@ const { recipeDishImg, stepDishImg, dishImageUrl, onPhotoError: markPhotoBroken 
 const { restoreTimerSlots } = require('../../utils/kitchen');
 const { ingredientsInStep } = require('../../utils/dish-logic');
 const { runGuarded } = require('../../utils/interaction');
+const { getFontScale } = require('../../utils/font-scale');
 
 // 数字补零
 function pad2(n) {
@@ -107,8 +108,7 @@ Page({
     this._menuItemId = (options && options.menuItemId) || '';
     // 详情页带入的人数（份量已按其换算），>0 时按比例缩放食材用量
     this._servings = Number(options && options.servings) || 0;
-    try { this.data.fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) {}
-    this.setData({ statusBarHeight: sbh, capsulePad, recipeId });
+    this.setData({ statusBarHeight: sbh, capsulePad, recipeId, fontScale: getFontScale() });
     this._maybeShowDotsHint();
     this.loadDetail(recipeId);
   },

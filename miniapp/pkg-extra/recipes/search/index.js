@@ -4,6 +4,7 @@ const { getCapsule } = require('../../../utils/capsule');
 // 数据：getRecipes('all') 本地过滤，禁用臆造 api
 const api = require('../../../utils/api');
 const { recipeDishImg } = require('../../../utils/image');
+const { syncFontScale } = require('../../../utils/font-scale');
 
 // 排序/筛选 chip：综合 / 最快 / 川菜 / 家常 / 做过的
 const SORTS = [
@@ -38,10 +39,7 @@ Page({
   },
 
   onLoad(options) {
-  // 大字模式档位：进页读取（设置页改完回来重进生效）
-  let fontScale = 'normal';
-  try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-  if (fontScale !== this.data.fontScale) this.setData({ fontScale });
+  syncFontScale(this);
     let sbh = 0;
     try {
       if (typeof wx.getWindowInfo === 'function') {

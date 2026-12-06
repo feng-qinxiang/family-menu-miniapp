@@ -3,6 +3,7 @@
 const api = require('../../../utils/api');
 const features = require('../../../utils/features');
 const subscribe = require('../../../utils/subscribe');
+const { FONT_SCALE_KEY, getFontScale, setFontScale } = require('../../../utils/font-scale');
 
 Page({
   data: {
@@ -99,14 +100,7 @@ Page({
 
   // 读取大字模式开关并回填设置项展示
   _loadFontScale() {
-    let scale = 'normal';
-    try {
-      scale = wx.getStorageSync('font_scale') || 'normal';
-    } catch (e) {
-      scale = 'normal';
-    }
-    const app = getApp();
-    if (app) app.globalData.fontScale = scale;
+    const scale = getFontScale();
     const list = this.data.generalList.map((it) =>
       it.key === 'font' ? { ...it, value: scale === 'lg' ? '大' : '标准' } : it
     );
@@ -114,14 +108,7 @@ Page({
   },
 
   _toggleFontScale() {
-    const next = this.data.fontScale === 'lg' ? 'normal' : 'lg';
-    const app = getApp();
-    if (app) app.globalData.fontScale = next;
-    try {
-      wx.setStorageSync('font_scale', next);
-    } catch (e) {
-      // 存储失败不影响本次会话内生效
-    }
+    const next = setFontScale(this.data.fontScale === 'lg' ? 'normal' : 'lg');
     const list = this.data.generalList.map((it) =>
       it.key === 'font' ? { ...it, value: next === 'lg' ? '大' : '标准' } : it
     );
@@ -223,7 +210,7 @@ Page({
     // 清掉就等于用户以为"联网后自动同步"的心愿被静默销毁（队列存在的意义就是扛住网络失败）。
     // session_kind 必须跟 auth_token 一起留：401 续期靠它分辨微信用户和游客（utils/api.js renewSession），
     // 丢了它，微信用户的 token 一到期就会被静默续成本机游客，家庭、菜单、收藏全"消失"。
-    const KEEP_KEYS = ['device_id', 'auth_token', 'session_kind', 'font_scale', 'profile_prefs_v1', 'family_wishes_v1', 'wish_pending_v1'];
+    const KEEP_KEYS = ['device_id', 'auth_token', 'session_kind', FONT_SCALE_KEY, 'profile_prefs_v1', 'family_wishes_v1', 'wish_pending_v1'];
     // cook_completion_* 是还没确认落库的做菜记录（utils/api.js addCookHistory）：
     // 清掉的话重试会换一个新 completionId，服务端就认作另一次做菜（双记录、双扣冰箱）
     try {
@@ -297,13 +284,12 @@ Page({
       this.__logoutBusy = false;
       try {
         const deviceId = wx.getStorageSync('device_id');
-        let fontScale = '';
-        try { fontScale = wx.getStorageSync('font_scale') || ''; } catch (e) { fontScale = ''; }
+        const fontScale = getFontScale();
         if (typeof wx.clearStorageSync === 'function') {
           wx.clearStorageSync();
         }
         if (deviceId) wx.setStorageSync('device_id', deviceId);
-        if (fontScale) wx.setStorageSync('font_scale', fontScale);
+        if (fontScale === 'lg') setFontScale(fontScale);
       } catch (e) {
         // 忽略清理失败
       }

@@ -12,6 +12,7 @@ const { recipeDishImg, onPhotoError: markPhotoBroken } = require('../../utils/im
 const { withTabSelect } = require('../../behaviors/tab-select');
 const { withScrollReveal } = require('../../behaviors/scroll-reveal');
 const features = require('../../utils/features');
+const { syncFontScale } = require('../../utils/font-scale');
 
 function formatCookedLabel(item) {
   const dateStr = item.cookedAt;
@@ -94,9 +95,7 @@ Page({
 
   onShow() {
     withTabSelect(this);
-    let fontScale = 'normal';
-    try { fontScale = wx.getStorageSync('font_scale') || 'normal'; } catch (e) { fontScale = 'normal'; }
-    if (fontScale !== this.data.fontScale) this.setData({ fontScale });
+    syncFontScale(this);
     // 首次进页面给骨架；之后切回来静默刷新即可
     Promise.resolve(this.loadProfile(this._hasLoaded === true)).then(() => { this._hasLoaded = true; });
   },
