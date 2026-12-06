@@ -4,7 +4,7 @@
 .ps-wrap {
   box-sizing: border-box;
   min-height: 100vh;
-  padding: 200rpx 58rpx calc(66rpx + env(safe-area-inset-bottom));
+  padding: 88rpx var(--page-gutter) calc(var(--sp-xl) + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -14,25 +14,17 @@
 /* —— 成功徽章 —— */
 .ps-badge {
   position: relative;
-  width: 170rpx;
-  height: 170rpx;
+  width: 128rpx;
+  height: 128rpx;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--pop-fill), var(--pop-deep-fill));
-  box-shadow: var(--sh-pop);
-}
-.ps-badge-ring {
-  position: absolute;
-  inset: -18rpx;
-  border-radius: 50%;
-  /* 原写死 rgba(200,56,31,.25)：深色档徽章换成亮红 --pop，这圈还是暗红。--pop-mist 两档都是对应的浅红/深红 */
-  border: 4rpx solid var(--pop-mist);
+  background: var(--c-accent-soft);
 }
 .ps-badge-check {
-  color: var(--anchor-contrast);
-  font-size: calc(92rpx * var(--fs-mul, 1));
+  color: var(--pine-ink);
+  font-size: var(--fs-stat);
   font-weight: 900;
   line-height: 1;
 }
@@ -42,11 +34,11 @@
   margin-top: 42rpx;
 }
 .ps-title {
-  margin-top: 12rpx;
-  font-size: calc(66rpx * var(--fs-mul, 1));
-  font-weight: 900;   /* 原先靠 title-stroke 类给，去掉那个类时没补，掉成 400（同隐私政策/用户协议页） */
-  letter-spacing: -3rpx;
-  line-height: 1.05;
+  margin-top: var(--sp-xs);
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
 }
 .ps-sub {
   margin-top: 20rpx;
@@ -101,13 +93,13 @@
   width: 50rpx;
   height: 50rpx;
   border-radius: 50%;
-  background: var(--pop-soft);
+  background: var(--c-accent-soft);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .ps-perk-ck-tx {
-  color: var(--pop);
+  color: var(--pine-ink);
   font-size: calc(28rpx * var(--fs-mul, 1));
   font-weight: 900;
   line-height: 1;
@@ -158,7 +150,7 @@
 /* —— 操作区 —— */
 .ps-actions {
   width: 100%;
-  margin-top: 56rpx;
+  margin-top: var(--sp-lg);
 }
 .ps-actions .btn-pop {
   height: 104rpx;

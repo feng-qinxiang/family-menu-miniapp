@@ -7,8 +7,8 @@
   --tb-paper: rgba(251, 248, 243, 0.96);
   --tb-text: #6b5f50;
   --tb-active: #c8381f;
-  --tb-radius: 999rpx;
-  --tb-fs: 21rpx;
+  --tb-selected: #fdece6;
+  --tb-fs: 23rpx;
   position: fixed;
   right: 0;
   bottom: 0;
@@ -21,8 +21,7 @@
   box-sizing: content-box;
   border-top: 1rpx solid var(--tb-line);
   background: var(--tb-paper);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 -6rpx 24rpx rgba(60, 40, 20, 0.08);
+  backdrop-filter: blur(12px);
 }
 
 .tab-item {
@@ -53,38 +52,28 @@
   transition: transform 0.18s ease;
 }
 
-.tab-item.active::before {
-  position: absolute;
-  top: 0;
-  width: 36rpx;
-  height: 5rpx;
-  border-radius: 0 0 var(--tb-radius) var(--tb-radius);
-  background: var(--tb-active);
-  content: "";
-  animation: tab-indicator-in 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-/* 大字模式：与 app.wxss 里 --fs-mul 1.15 同档（21rpx → 24rpx），
-   否则全站文字放大而底部五个 tab 仍是最小字号 */
-.tab-bar.font-lg {
-  --tb-fs: 24rpx;
-}
+/* 图标色与浅底合成一个选中态，撤掉上沿重复的指示线。 */
+.tab-item.active .tab-icon-wrap { background: var(--tb-selected); }
+.tab-bar.font-lg { --tb-fs: 27rpx; }
 
 @media (prefers-color-scheme: dark) {
   .tab-bar {
     --tb-line: #333333;
     --tb-paper: rgba(28, 28, 28, 0.96);
     --tb-text: #c4c0b8;
+    --tb-active: #ff7a5c;
+    --tb-selected: #3a2218;
   }
-}
-
-@keyframes tab-indicator-in {
-  from { transform: scaleX(0.3); opacity: 0; }
-  to { transform: scaleX(1); opacity: 1; }
+  .tab-item.active .tab-icon { filter: brightness(1.35); }
 }
 
 .tab-icon-wrap {
-  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76rpx;
+  height: 48rpx;
+  border-radius: 999rpx;
 }
 
 .tab-item.active .tab-icon {

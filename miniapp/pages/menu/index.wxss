@@ -2,12 +2,10 @@
 .menu-page { padding: 0 0 calc(var(--tabbar-h) + 40rpx); }
 .m-sheet { padding: 0 var(--page-gutter); }
 .m-add { display: flex; align-items: center; padding: 0 20rpx; font-size: var(--fs-sub); }
-.mn-seg { display: flex; padding: 6rpx; background: var(--paper-2); border-radius: var(--r-pill); margin: 8rpx 0 28rpx; }
-.mn-seg-item { position: relative; flex: 1; min-height: 80rpx; display: flex; align-items: center; justify-content: center; color: var(--mut); font-size: var(--fs-body); font-weight: 600; border-radius: var(--r-pill); }
-/* 视觉 80rpx 不变，热区上下撑到 88rpx（撑进轨道 6rpx 内边距，不超出轨道） */
-.mn-seg-item::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: var(--tap-min); transform: translateY(-50%); }
+.mn-seg { display: flex; padding: 4rpx; background: var(--paper-2); border-radius: var(--r-pill); margin: var(--sp-xs) 0 var(--sp-md); }
+.mn-seg-item { flex: 1; min-height: var(--tap-min); display: flex; align-items: center; justify-content: center; color: var(--mut-strong); font-size: var(--fs-sub); font-weight: 600; border-radius: var(--r-pill); }
 /* 选中滑块走 --seg-thumb：深色档卡面与轨道几乎同色，看不出选中 */
-.mn-seg-item.on { background: var(--seg-thumb); color: var(--ink); box-shadow: var(--sh-card); }
+.mn-seg-item.on { background: var(--seg-thumb); color: var(--ink); font-weight: 700; box-shadow: var(--sh-card); }
 .m-overview { display: flex; flex-wrap: wrap; align-items: center; gap: 24rpx; margin-bottom: 24rpx; padding: 24rpx; }
 .m-overview-copy { flex: 1; min-width: 280rpx; }
 .font-lg .m-overview-copy { flex-basis: 100%; }
@@ -16,8 +14,7 @@
 .m-overview .m-progress-track { margin: 8rpx 0 0; }
 .m-overview .m-main-action { flex: none; padding: 0 24rpx; font-size: var(--fs-sub); }
 .font-lg .m-overview .m-main-action { flex: 1; }
-/* 这页的视觉重点：点了菜之后，总览卡是深色锚点卡（app.wxss .card-dark），进度条走浅金。字色恒浅，不跟主题翻转 */
-.m-overview > .m-overview-copy, .m-overview > .m-main-action { position: relative; z-index: 1; }   /* 压在装饰圆上面 */
+/* 深色总览卡是本页视觉重点；进度与正文沿用恒浅前景。 */
 .m-overview .m-overview-title { color: var(--anchor-contrast); }
 .m-overview .m-overview-sub { color: var(--anchor-contrast); opacity: 0.78; }
 .m-overview .m-overview-progress { color: var(--gold-on-dark); }
@@ -54,21 +51,21 @@
 .m-co-tag { flex: none; font-size: var(--fs-cap); font-weight: 700; color: var(--ink); line-height: 1.6; }
 .m-co-text { font-size: var(--fs-cap); color: var(--mut-strong); line-height: 1.6; overflow-wrap: anywhere; }
 .m-row { background: var(--c-surface); border: var(--bd-card); border-radius: var(--r-card); padding: 24rpx var(--pad-card-sm) 0; margin-bottom: 18rpx; overflow: hidden; }
-.m-row.is-cooking { border-color: var(--pop-mist); }
+.m-row.is-cooking { border-left-color: var(--pop); }
 .m-dish-top { display: flex; align-items: flex-start; gap: 20rpx; }
 .m-thumb { width: var(--dish-thumb); height: var(--dish-thumb); border-radius: var(--r-sm); flex: none; background: var(--paper-2); }
 .m-rmid { flex: 1; min-width: 0; }
 .m-rname { color: var(--ink); font-size: var(--fs-lg); font-weight: 700; line-height: 1.45; word-break: break-all; }
 .m-rsub { color: var(--mut); font-size: var(--fs-cap); margin-top: 8rpx; line-height: 1.6; }
 .m-rby { color: var(--mut); font-size: var(--fs-cap); margin-top: 8rpx; line-height: 1.5; }
-.m-state { flex: none; padding: 6rpx 12rpx; background: var(--paper-2); color: var(--mut); font-size: var(--fs-mini); font-weight: 600; border-radius: var(--r-xs); }
+.m-state { flex: none; padding: 6rpx 12rpx; background: var(--c-gold-soft); color: var(--gold-deep); font-size: var(--fs-mini); font-weight: 600; border-radius: var(--r-pill); }
 .m-state.st-cooking { background: var(--pop-soft); color: var(--pop-deep); }
 .m-state.st-done { background: var(--c-accent-soft); color: var(--pine-ink); }
 .m-dish-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12rpx; border-top: 1rpx solid var(--line); padding: 14rpx 0; margin-top: 22rpx; }
 .m-remove { flex: none; display: flex; align-items: center; min-height: var(--tap-min); font-size: var(--fs-cap); color: var(--mut); }
 .m-acts { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 14rpx; }
 .m-act { min-height: var(--tap-min); box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 0 22rpx; /* 例外：按钮不是卡，左右留白跟字号走 */ border-radius: var(--r-card); font-size: var(--fs-sub); font-weight: 700; }
-.m-act-cook { background: var(--anchor); color: var(--anchor-contrast); }   /* 每道菜一颗：降为深色锚点，同屏只留顶部「进入厨房」一颗红 */
+.m-act-cook { border: 2rpx solid var(--c-border); color: var(--ink); }   /* 列表重复操作让位给上方「进入厨房」 */
 .m-act-done { color: var(--ink); background: var(--paper-2); }
 .m-done-note { color: var(--pine-ink); font-size: var(--fs-sub); }
 .m-week-card { margin-top: 24rpx; }
@@ -84,6 +81,8 @@
 .m-skel-dish { height: 300rpx; background: var(--skeleton); border-radius: var(--r-card); margin-bottom: 20rpx; }
 .font-lg .m-dish-bottom { flex-wrap: wrap; }
 .font-lg .m-acts { margin-left: auto; }
+.font-lg .m-quick-row { flex-wrap: wrap; }
+.font-lg .m-quick-card { flex-basis: 100%; }
 
 /* 深色档覆盖放在文件末尾：@media 不加权重，写在被覆盖的规则之前会被盖回去。
    「已上桌」对齐首页 .hm-status--done 的深色档（--pine 文字在深底上只有约 2.9:1）；

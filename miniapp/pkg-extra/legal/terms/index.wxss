@@ -31,11 +31,10 @@
 /* ============ Hero ============ */
 /* font-weight：原先靠 title-stroke 类给 900，去掉那个类时没补，掉成 400（与隐私政策页同一处遗漏） */
 .hero-title {
-  margin-top: 12rpx;
-  font-size: calc(66rpx * var(--fs-mul, 1));
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -3rpx;
+  margin-top: var(--sp-xs);
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  line-height: 1.25;
   color: var(--ink);
 }
 .hero-title .pop { color: var(--pop); }

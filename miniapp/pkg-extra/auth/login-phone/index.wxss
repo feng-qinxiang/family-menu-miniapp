@@ -5,68 +5,57 @@
 }
 
 .lp-help {
-  font-family: var(--serif);
-  font-size: var(--fs-sub);
+  left: var(--sp-xs);
+  font-size: var(--fs-cap);
   font-weight: 700;
-  color: var(--gold-deep);
+  color: var(--pine-ink);
 }
 
 .lp-body {
-  padding: 46rpx 54rpx 80rpx;
+  padding: var(--sp-lg) var(--page-gutter) var(--sp-2xl);
 }
 
 /* —— Hero —— */
-.lp-hero { margin-bottom: 12rpx; }
+.lp-hero { margin-bottom: var(--sp-xl); }
 .lp-eyebrow {
   display: block;
-  font-family: var(--serif);
-  font-size: var(--fs-sub);
-  letter-spacing: 3rpx;
+  font-size: var(--fs-cap);
   font-weight: 700;
-  color: var(--gold-deep);
+  color: var(--mut-strong);
 }
 .lp-title {
-  margin: 20rpx 0 26rpx;
-  font-size: calc(92rpx * var(--fs-mul, 1));
-  line-height: 0.92;
-  font-weight: 900;
-  letter-spacing: -5rpx;
+  margin: var(--sp-xs) 0;
+  font-size: var(--fs-h1);
+  line-height: 1.25;
+  font-weight: 800;
   color: var(--ink);
 }
-.lp-title .pop { color: var(--pop); }
 .lp-sub {
   display: block;
-  font-size: var(--fs-cap);
+  font-size: var(--fs-sub);
   line-height: 1.55;
   color: var(--mut-strong);
-  margin-bottom: 50rpx;
 }
 
 /* —— 字段 —— */
-.lp-field { margin-bottom: 34rpx; }
+.lp-field { margin-bottom: var(--sp-md); }
 .lp-label {
   display: block;
-  font-size: var(--fs-mini);
-  letter-spacing: 2rpx;
-  font-weight: 800;
-  text-transform: uppercase;
-  color: var(--gold-deep);
-  margin-bottom: 17rpx;
+  font-size: var(--fs-sub);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: var(--sp-xs);
 }
 .lp-inp {
   display: flex;
   align-items: center;
-  gap: 22rpx;
-  padding: 28rpx 30rpx;
+  gap: var(--sp-sm);
+  padding-left: var(--pad-card-sm);
   background: var(--c-surface);
-  border: 3rpx solid var(--paper-2);
+  border: 2rpx solid var(--c-border);
   border-radius: var(--r-sm);
-  box-shadow: var(--sh-soft);
 }
-.lp-inp.is-focus {
-  border-color: var(--pop);
-  box-shadow: 0 4rpx 18rpx rgba(200, 56, 31, 0.15);
-}
+.lp-inp.is-focus { border-color: var(--pop); }
 .lp-ic { flex: none; width: 36rpx; height: 36rpx; }
 
 /* phone 图标 */
@@ -113,36 +102,36 @@
 
 .lp-pre {
   flex: none;
-  font-size: calc(28rpx * var(--fs-mul, 1));
-  font-weight: 800;
+  font-size: var(--fs-sub);
+  font-weight: 700;
   color: var(--ink);
-  padding-right: 22rpx;
-  border-right: 3rpx solid var(--paper-2);
+  padding-right: var(--sp-sm);
+  border-right: var(--bd-card);
 }
 .lp-input {
   flex: 1;
-  font-size: calc(28rpx * var(--fs-mul, 1));
-  font-weight: 700;
+  min-width: 0;
+  height: var(--tap-min);
+  margin-right: var(--pad-card-sm);
+  font-size: var(--fs-body);
   color: var(--ink);
 }
-.lp-input.grow { flex: 1; }
-.lp-ph { color: var(--mut-2); font-weight: 600; }
+.lp-input.grow { margin-right: 0; }
+.lp-ph { color: var(--mut-strong); }
 
 .lp-codebtn {
   flex: none;
-  /* 撑满输入框内高：负外边距吃掉 .lp-inp 的上下右内边距（28rpx / 30rpx，两处要一起改），
-     按钮成为贴边的一段，与输入框同高（原 14rpx 内边距只有约 64rpx 高，还把这一栏撑得比手机号栏高） */
   align-self: stretch;
-  margin: -28rpx -30rpx -28rpx 0;
   display: flex;
   align-items: center;
-  font-size: var(--fs-sub);
-  font-weight: 800;
-  color: var(--pop);
   padding: 0 var(--pad-card-sm);
-  /* 贴着外框的那两个角：外框圆角减去 3rpx 边框，才与外框内缘同心 */
-  border-radius: 0 calc(var(--r-sm) - 3rpx) calc(var(--r-sm) - 3rpx) 0;
-  background: var(--pop-soft);
+  border-left: var(--bd-card);
+  border-radius: 0 calc(var(--r-sm) - 2rpx) calc(var(--r-sm) - 2rpx) 0;
+  font-size: var(--fs-sub);
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--pine-ink);
+  background: var(--paper-2);
 }
 .lp-codebtn.is-wait {
   color: var(--mut-strong);
@@ -150,19 +139,19 @@
 }
 
 /* —— 登录按钮 —— */
-.lp-loginbtn {
+.lp-loginbtn, .lp-wxbtn {
   box-sizing: border-box;
-  margin-top: 16rpx;
   width: 100%;
+  min-height: var(--tap-min);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18rpx;
-  padding: 32rpx 0;
-  border-radius: var(--r-card);
-  font-size: calc(32rpx * var(--fs-mul, 1));
-  font-weight: 800;
-  letter-spacing: 1rpx;
+  gap: var(--sp-sm);
+  padding: var(--sp-sm);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-btn);
+  font-weight: 700;
+  line-height: 1.35;
 }
 .ic-arrow {
   width: 18rpx;
@@ -237,23 +226,15 @@
 
 /* —— 微信 —— */
 .lp-wxbtn {
-  box-sizing: border-box;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18rpx;
-  padding: 30rpx 0;
-  border-radius: var(--r-card);
-  font-size: calc(28rpx * var(--fs-mul, 1));
-  font-weight: 800;
-  letter-spacing: 1rpx;
+  border: 2rpx solid var(--c-border);
+  background: var(--c-surface);
+  color: var(--ink);
 }
 .ic-wx {
   width: 40rpx;
   height: 40rpx;
   border-radius: 50%;
-  background: var(--c-surface);
+  background: var(--c-accent-soft);
   position: relative;
 }
 .ic-wx::before,

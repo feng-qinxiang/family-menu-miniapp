@@ -8,14 +8,14 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 64rpx 48rpx 56rpx;
+  padding: var(--sp-2xl) var(--page-gutter) var(--sp-xl);
 }
 
-/* 圆形图标区 */
+/* 空态的阅读重点是说明和操作，图标不占掉首屏。 */
 .se-illu {
-  width: 208rpx;
-  height: 208rpx;
-  margin: 0 auto 34rpx;
+  width: 156rpx;
+  height: 156rpx;
+  margin: 0 auto var(--sp-md);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -28,8 +28,8 @@
 .se-illu--offline { background: var(--paper-2); }
 
 .se-icon {
-  width: 112rpx;
-  height: 112rpx;
+  width: 88rpx;
+  height: 88rpx;
 }
 
 /* compact：页内空块。图标缩到一半、留白收紧，首屏留给能直接操作的内容 */
@@ -62,13 +62,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-top: 38rpx;
-  min-height: 88rpx;
-  padding: 0 50rpx;   /* 例外：这是实心按钮不是卡表面，左右留白跟字号走 */
-  border-radius: var(--r-card);   /* 实心主按钮统一小圆角，与 .primary-btn 一致 */
-  font-size: calc(28rpx * var(--fs-mul, 1));
-  font-weight: 800;
-  letter-spacing: 0.4rpx;
+  margin-top: var(--sp-md);
+  min-height: var(--tap-min);
+  padding: 0 var(--sp-lg);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-btn);
+  font-weight: 700;
+  line-height: 1.35;
 }
 .se-btn--pop {
   background: var(--pop-fill);
@@ -77,8 +77,8 @@
 }
 .se-btn--ghost {
   background: transparent;
-  color: var(--gold-deep);
-  border: 3rpx solid var(--c-border);
+  color: var(--ink);
+  border: 2rpx solid var(--c-border);
 }
 
 /* ============ 深色页变体（theme="dark"，如烹饪模式） ============

@@ -139,9 +139,11 @@
 .pe-frow {
   display: flex;
   align-items: center;
-  gap: 24rpx;
-  padding: 30rpx 30rpx;
-  border-bottom: 2rpx solid var(--c-border-light);
+  gap: var(--sp-sm);
+  min-height: var(--tap-min);
+  box-sizing: border-box;
+  padding: var(--sp-md) var(--pad-card);
+  border-bottom: var(--bd-card);
 }
 .pe-group .pe-frow:last-child {
   border-bottom: none;
@@ -202,17 +204,7 @@
   gap: 16rpx;
   justify-content: flex-end;
 }
-.pe-pill {
-  padding: 14rpx 30rpx;
-  font-size: calc(25rpx * var(--fs-mul, 1));
-  border-radius: var(--r-pill);
-}
-/* 选中态：番茄红软底 + 红字红框（区别于全局 .chip.on 的深墨底） */
-.pe-pill.on {
-  background: var(--pop-soft);
-  color: var(--pop);
-  border-color: rgba(200, 56, 31, 0.3);
-}
+.pe-pill { padding-inline: var(--sp-sm); }
 
 /* 口味偏好：纵向 tags */
 .pe-frow-col {
@@ -233,16 +225,7 @@
   flex-wrap: wrap;
   gap: 16rpx;
 }
-.pe-tag {
-  padding: 14rpx 30rpx;
-  font-size: calc(25rpx * var(--fs-mul, 1));
-  border-radius: var(--r-pill);
-}
-.pe-tag.on {
-  background: var(--pop-soft);
-  color: var(--pop);
-  border-color: rgba(200, 56, 31, 0.3);
-}
+.pe-tag { padding-inline: var(--sp-sm); }
 
 /* ===== 保存按钮 ===== */
 /* padding 简写会盖掉 .safe-bottom，底部安全区写在这里。

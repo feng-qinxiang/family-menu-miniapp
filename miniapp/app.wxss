@@ -1,10 +1,9 @@
 /* ============================================================
-   app.wxss · 全局样式系统 v2「精致美食杂志 + 番茄红撞色」
-   设计标杆 home-final.html。token 体系见 docs/小程序落地蓝图.md
-   兼容层：旧 --c-* 变量重映射到新配色，保证未重做页面不崩。
+   app.wxss · 暖纸、深墨、番茄红主操作、松绿完成态
+   小程序与管理端共用视觉角色；小程序保留触控尺寸。
    ============================================================ */
 page {
-  /* —— 新 token：配色（由 theme.json 注入，自动跟随系统深浅色；fallback 为浅色）—— */
+  /* —— 配色：浅色用默认值，深色由下方媒体查询覆盖 —— */
   --paper: var(--themePaper, #fbf8f3);
   --paper-2: var(--themePaper2, #f0ebe2);
   --ink: var(--themeInk, #2c241b);
@@ -20,7 +19,7 @@ page {
   --pop: var(--themePop, #c8381f);
   --pop-soft: var(--themePopSoft, #fdece6);
   --pine: var(--themePine, #2f4a3a);
-  --wx: #07c160;
+  --wx: #067a42;                     /* 微信操作保留绿，白字也要读得清 */
   /* 半透明悬浮面板底色（深色模式必须跟着变，否则发白） */
   --glass: var(--themeGlass, rgba(251, 248, 243, 0.92));
   --glass-soft: var(--themeGlassSoft, rgba(251, 248, 243, 0.82));
@@ -119,14 +118,14 @@ page {
   --page-gutter: 46rpx;
 
   /* —— 新 token：阴影 / 边框 —— */
-  --sh-card: 0 2rpx 10rpx rgba(60, 40, 20, 0.05);   /* 轻量单层阴影（收敛自双层重投影） */
+  --sh-card: 0 2rpx 6rpx rgba(60, 40, 20, 0.035);
   --sh-soft: 0 4rpx 12rpx rgba(60, 40, 20, 0.06);
-  --sh-pop: 0 6rpx 16rpx rgba(200, 56, 31, 0.22);   /* 按钮红影收敛 */
+  --sh-pop: 0 2rpx 6rpx rgba(50, 32, 20, 0.12);   /* 主操作靠实色突出，不叠红色光晕 */
   /* 「抬起来的卡」只有一种投影。实测四个页面各写了一份近似值：
      0 24/50 .1（买菜清单、菜单）、0 26/58 .1（我的）、0 26/58 .12 与 0 30/70 .13（周菜单）——
      同一层级五种写法，并排看就是"有的卡更浮一点"。 */
   --sh-raised: 0 4rpx 12rpx rgba(60, 40, 20, 0.06), 0 24rpx 50rpx rgba(120, 70, 30, 0.10);
-  --bd-card: 2rpx solid var(--themeBorderLight, #f1ece2);
+  --bd-card: 2rpx solid var(--line);
 
   /* —— 扩展 token：语义色（UI 审计收敛，页面勿再写死 hex）—— */
   --pop-deep: #b3381f;        /* 深番茄红：警示文字（渐变深端用 --pop-deep-fill） */
@@ -292,10 +291,9 @@ page {
     --banner-grad-a: #2a241c;
     --banner-grad-b: #332a1e;
     --banner-bd: #3a3226;
-    --sh-card: 0 2rpx 10rpx rgba(0, 0, 0, 0.3);
+    --sh-card: none;
     --sh-soft: 0 4rpx 12rpx rgba(0, 0, 0, 0.32);
-    --sh-pop: 0 6rpx 16rpx rgba(0, 0, 0, 0.45);
-    --bd-card: 2rpx solid #333333;
+    --sh-pop: none;
     --sh-card-hover: 0 14rpx 36rpx rgba(0, 0, 0, 0.5);
     --sh-float: 0 36rpx 80rpx rgba(0, 0, 0, 0.55);
     --sh-primary: 0 16rpx 36rpx rgba(0, 0, 0, 0.5);
@@ -354,7 +352,7 @@ page.font-lg, .font-lg {
 .container {
   box-sizing: border-box;
   min-height: 100vh;
-  padding: 22rpx var(--page-gutter) calc(env(safe-area-inset-bottom) + 60rpx);
+  padding: var(--sp-md) var(--page-gutter) calc(env(safe-area-inset-bottom) + var(--sp-2xl));
 }
 .safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom) + 16rpx); }
 .safe-top { padding-top: env(safe-area-inset-top); }
@@ -400,36 +398,35 @@ page.font-lg, .font-lg {
   padding-top: 24rpx;
   padding-left: var(--page-gutter);
   padding-right: var(--page-gutter);
-  padding-bottom: 24rpx;
+  padding-bottom: var(--sp-md);
 }
 .cpt-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   min-height: 64rpx;
-  gap: 16rpx;
+  gap: var(--sp-sm);
 }
 .cpt-titles { flex: 1; min-width: 0; }
 .cpt-eyebrow {
   font-size: var(--fs-cap);
-  font-weight: 700;
-  letter-spacing: 2rpx;
-  color: var(--mut);
-  font-style: normal;
+  font-weight: 600;
+  color: var(--mut-strong);
+  line-height: 1.4;
 }
 .cpt-title {
   margin-top: 4rpx;
   font-size: var(--fs-h1);
-  font-weight: 900;
-  line-height: 1.3;
+  font-weight: 800;
+  line-height: 1.25;
   color: var(--ink);
-  word-break: break-all;
+  overflow-wrap: break-word;
 }
 .cpt-sub {
-  margin-top: 12rpx;
+  margin-top: var(--sp-xs);
   font-size: var(--fs-sub);
   line-height: 1.5;
-  color: var(--mut);
+  color: var(--mut-strong);
 }
 .cpt-action { flex-shrink: 0; }
 .font-lg .cpt-row { flex-wrap: wrap; }
@@ -449,8 +446,8 @@ page.font-lg, .font-lg {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16rpx;
-  margin: 48rpx 0 22rpx;
+  gap: var(--sp-sm);
+  margin: var(--sp-xl) 0 var(--sp-sm);
 }
 .shead .shead-main { position: relative; min-width: 0; }
 .shead .shead-bar { display: none; }
@@ -462,11 +459,11 @@ page.font-lg, .font-lg {
   font-weight: 600;
 }
 .shead h2, .shead .shead-title {
-  font-size: calc(36rpx * var(--fs-mul, 1));
+  font-size: var(--fs-h2);
   font-weight: 800;
   color: var(--ink);
   margin-top: 4rpx;
-  line-height: 1.2;
+  line-height: 1.25;
   font-family: var(--sans);
 }
 .shead .shead-title .pop { color: inherit; }
@@ -511,15 +508,7 @@ page.font-lg, .font-lg {
   background: var(--anchor);
   color: var(--anchor-contrast);
 }
-.card-dark .deco-circle {
-  position: absolute;
-  right: -56rpx;
-  top: -56rpx;
-  width: 268rpx;
-  height: 268rpx;
-  border-radius: 50%;
-  background: rgba(200, 56, 31, 0.16);
-}
+.card-dark .deco-circle { display: none; }
 
 /* ============ 文字头像配色 ============
    社区里按名字取色（utils/constants.js#avaTone），同一个人在列表、详情、评论里是同一个色；
@@ -545,12 +534,13 @@ page.font-lg, .font-lg {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 88rpx;
-  padding: 0 32rpx;
-  border-radius: var(--r-card);
+  min-height: var(--tap-min);
+  padding: var(--sp-xs) var(--sp-lg);
+  border-radius: var(--r-sm);
   font-size: var(--fs-btn);
-  font-weight: 800;
-  line-height: 1.2;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
 }
 .btn::after { border: none; }
 .btn.disabled { opacity: 0.6; }
@@ -560,7 +550,7 @@ page.font-lg, .font-lg {
   box-shadow: var(--sh-pop);
 }
 .btn-dark { background: var(--anchor); color: var(--anchor-contrast); }
-.btn-ghost { background: var(--c-surface); color: var(--ink); border: var(--bd-card); }
+.btn-ghost { background: var(--c-surface); color: var(--ink); border: 2rpx solid var(--c-border); }
 /* 三级按钮（2026-11 统一）：主 = .btn-pop（每屏最多一个红色实心）；
    次 = .btn-ghost（白底细描边）；文字 = .btn-text（无底无框，用于「查看全部 ›」这类去处）。
    .btn-dark 仅保留给深底卡片内部，浅底页面不再用深棕实心当第二个主按钮。 */
@@ -576,14 +566,14 @@ page.font-lg, .font-lg {
   justify-content: center;
   gap: 8rpx;
   flex: none;
-  /* 触控规范：可点元素高度不低于 88rpx（约 44pt），低于此值手指容易点空 */
-  min-height: 88rpx;
-  padding: 0 32rpx;
-  border-radius: var(--r-chip);
+  min-height: var(--tap-min);
+  padding: 0 var(--sp-md);
+  border-radius: var(--r-pill);
   background: var(--paper-2);
   color: var(--mut-strong);
-  font-size: calc(26rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   font-weight: 600;
+  line-height: 1.4;
   white-space: nowrap;
   border: 2rpx solid transparent;
 }
@@ -686,19 +676,20 @@ button[disabled] {
 }
 
 /* ============ 兼容：现有页面在用的通用类 ============ */
-.page-title { color: var(--ink); font-size: calc(50rpx * var(--fs-mul, 1)); font-weight: 900; line-height: 1.1; letter-spacing: -2rpx; }
-.page-subtitle { margin-top: 10rpx; color: var(--mut-strong); font-size: var(--fs-sub); line-height: 1.5; }
-.section-title { color: var(--ink); font-size: calc(36rpx * var(--fs-mul, 1)); font-weight: 800; line-height: 1.2; }
-.section-desc { margin-top: 6rpx; color: var(--mut); font-size: calc(24rpx * var(--fs-mul, 1)); line-height: 1.45; }
+.page-title { color: var(--ink); font-size: var(--fs-h1); font-weight: 800; line-height: 1.25; }
+.page-subtitle { margin-top: var(--sp-xs); color: var(--mut-strong); font-size: var(--fs-sub); line-height: 1.5; }
+.section-title { color: var(--ink); font-size: var(--fs-h2); font-weight: 800; line-height: 1.25; }
+.section-desc { margin-top: var(--sp-xs); color: var(--mut); font-size: var(--fs-sub); line-height: 1.5; }
 .section { margin-top: 48rpx; }
 .muted { color: var(--mut); }
 .title { color: var(--ink); font-weight: 800; }
 .subtitle { color: var(--mut-strong); }
 .divider { height: 2rpx; margin: 24rpx 0; background: var(--paper-2); }
 .row { display: flex; align-items: center; justify-content: space-between; }
-.primary-btn { box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-height: 88rpx; border-radius: var(--r-card); background: var(--pop-fill); color: #fff; font-size: var(--fs-btn); font-weight: 800; box-shadow: var(--sh-pop); }
-.ghost-btn { box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-height: 88rpx; border-radius: var(--r-card); background: var(--c-surface); color: var(--ink); border: var(--bd-card); font-size: var(--fs-btn); font-weight: 700; }
-.accent-btn { box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-height: 88rpx; border-radius: var(--r-card); background: var(--pine); color: #fff; font-size: var(--fs-btn); font-weight: 700; }
+.primary-btn, .ghost-btn, .accent-btn { box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-height: var(--tap-min); border-radius: var(--r-sm); font-size: var(--fs-btn); font-weight: 700; line-height: 1.35; text-align: center; }
+.primary-btn { background: var(--pop-fill); color: #fff; box-shadow: var(--sh-pop); }
+.ghost-btn { background: var(--c-surface); color: var(--ink); border: 2rpx solid var(--c-border); }
+.accent-btn { background: var(--pine); color: #fff; }
 .primary-btn::after, .ghost-btn::after, .accent-btn::after { border: none; }
 .primary-btn:active, .ghost-btn:active, .accent-btn:active { transform: scale(0.98); }
 .textarea { box-sizing: border-box; width: 100%; min-height: 220rpx; padding: var(--pad-card-sm); border: var(--bd-card); border-radius: var(--r-card); background: var(--c-surface); color: var(--ink); font-size: calc(28rpx * var(--fs-mul, 1)); line-height: 1.5; }

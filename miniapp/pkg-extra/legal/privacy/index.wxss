@@ -6,18 +6,15 @@
 }
 
 .body {
-  padding: 46rpx 46rpx 60rpx;
+  padding: var(--sp-lg) var(--page-gutter) var(--sp-2xl);
 }
 
 /* —— Hero —— */
-/* font-weight：原先靠 title-stroke 类给 900，8 月去掉那个类时没补，标题掉成 400，
-   比下面 36rpx/900 的小节标题还轻（用户协议页、开通成功页同一处遗漏） */
 .doctitle {
-  font-size: calc(66rpx * var(--fs-mul, 1));
-  font-weight: 900;
-  letter-spacing: -3rpx;
-  line-height: 1.02;
-  margin: 14rpx 0 26rpx;
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  line-height: 1.25;
+  margin: var(--sp-xs) 0 var(--sp-md);
   white-space: pre-line;
 }
 
@@ -56,14 +53,13 @@
   gap: 22rpx;
 }
 .sec-no {
-  font-family: var(--serif);
-  font-size: calc(25rpx * var(--fs-mul, 1));
+  font-size: var(--fs-cap);
   font-weight: 700;
-  color: var(--anchor-contrast);
-  background: var(--pop-fill);
-  box-shadow: var(--sh-pop);
-  width: 58rpx;
-  height: 58rpx;
+  font-variant-numeric: tabular-nums;
+  color: var(--mut-strong);
+  background: var(--paper-2);
+  width: 52rpx;
+  height: 52rpx;
   border-radius: var(--r-sm);
   display: flex;
   align-items: center;

@@ -43,11 +43,10 @@
   font-weight: 700;
 }
 .vu-h1 {
-  font-size: calc(60rpx * var(--fs-mul, 1));
-  font-weight: 900;
-  letter-spacing: -3rpx;
-  line-height: 1.04;
-  margin-top: 12rpx;
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  line-height: 1.25;
+  margin-top: var(--sp-xs);
   color: var(--ink);
 }
 .vu-lead-p {
@@ -113,17 +112,18 @@
 }
 .vu-plan {
   flex: 1;
+  min-width: 0;
   position: relative;
   box-sizing: border-box;
   background: var(--c-surface);
-  border: 4rpx solid var(--paper-2);
+  border: var(--bd-card);
   border-radius: var(--r-card);
-  padding: 38rpx var(--pad-card) 35rpx;
-  box-shadow: var(--sh-soft);
+  padding: 38rpx var(--pad-card-sm) var(--sp-md);
+  box-shadow: var(--sh-card);
 }
 .vu-plan.on {
   border-color: var(--pop);
-  box-shadow: var(--sh-soft), var(--sh-pop);
+  background: var(--pop-soft);
 }
 .vu-badge {
   position: absolute;

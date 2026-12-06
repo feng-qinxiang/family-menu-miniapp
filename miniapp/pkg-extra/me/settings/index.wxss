@@ -11,12 +11,10 @@
   margin-top: 24rpx;   /* 导航栏已给出页名，首组贴近顶部 */
 }
 .set-gtitle {
-  font-family: var(--serif);
-  font-size: var(--fs-cap);
-  letter-spacing: 1rpx;
-  color: var(--gold-deep);
+  font-size: var(--fs-sub);
+  color: var(--mut-strong);
   font-weight: 700;
-  margin: 46rpx 8rpx 21rpx;
+  margin: var(--sp-lg) 0 var(--sp-sm);
 }
 
 /* 卡片复用全局 .card，仅覆盖 padding/圆角以贴合分组列表 */

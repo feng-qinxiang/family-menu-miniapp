@@ -98,9 +98,9 @@
 .mrow {
   display: flex;
   align-items: center;
-  gap: 27rpx;
-  padding: 29rpx 0;
-  border-bottom: 2rpx solid var(--paper-2);
+  gap: var(--sp-md);
+  padding: var(--sp-md) 0;
+  border-bottom: var(--bd-card);
 }
 .mrow:last-child {
   border-bottom: none;

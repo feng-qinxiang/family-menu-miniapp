@@ -49,20 +49,20 @@
   flex-wrap: wrap;
 }
 .k-slot {
-  min-height: 88rpx;
+  min-height: var(--tap-min);
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  padding: 0 24rpx;
+  padding: 0 var(--sp-md);
   border-radius: var(--r-pill);
   background: var(--paper-2);
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  font-size: var(--fs-sub);
   font-weight: 700;
   color: var(--mut-strong);
 }
 .k-slot.on {
-  background: var(--pop-soft);
-  color: var(--pop-deep);
+  background: var(--anchor);
+  color: var(--anchor-contrast);
 }
 .k-slot-n {
   margin-left: 8rpx;

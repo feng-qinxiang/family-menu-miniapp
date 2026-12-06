@@ -74,15 +74,8 @@
 
 /* 微信分享按钮（基于 .btn-wx） */
 .fi-wxbtn {
-  margin-top: 50rpx;
-  gap: 17rpx;
-  font-size: calc(32rpx * var(--fs-mul, 1));
-  font-weight: 800;
-  border-radius: var(--r-card);
-  box-shadow: 0 20rpx 46rpx rgba(7, 193, 96, 0.32);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  margin-top: var(--sp-lg);
+  gap: var(--sp-md);
 }
 /* 无真实邀请码时的禁用态（点击触发重试而非分享） */
 .fi-disabled {
@@ -120,21 +113,22 @@
 
 /* 保存邀请图按钮 */
 .fi-savebtn {
-  margin-top: 25rpx;
+  margin-top: var(--sp-sm);
   width: 100%;
   box-sizing: border-box;
+  min-height: var(--tap-min);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 17rpx;
-  padding: 29rpx 0;
-  border-radius: var(--r-card);
+  gap: var(--sp-sm);
+  padding: var(--sp-sm);
+  border-radius: var(--r-sm);
   background: var(--c-surface);
   color: var(--ink);
-  font-size: calc(29rpx * var(--fs-mul, 1));
+  font-size: var(--fs-btn);
   font-weight: 700;
-  border: var(--bd-card);
-  box-shadow: var(--sh-soft);
+  line-height: 1.35;
+  border: 2rpx solid var(--c-border);
 }
 /* 邀请码说明：中性提示，不用警示红 */
 .fi-note {

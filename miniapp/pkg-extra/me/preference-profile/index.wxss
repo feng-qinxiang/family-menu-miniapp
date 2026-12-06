@@ -66,7 +66,7 @@
   letter-spacing: -2rpx;
   line-height: 1.05;
 }
-.ov-n.red { color: var(--pop); }
+.ov-n.red { color: var(--gold-on-dark); }
 .ov-u { font-size: var(--fs-sub); font-weight: 700; margin-left: 4rpx; }
 .ov-c {
   font-size: calc(23rpx * var(--fs-mul, 1));
@@ -131,23 +131,22 @@
 }
 .tcl-ct { font-size: 0.62em; font-weight: 700; opacity: 0.7; }
 .tcl-xl {
-  font-size: calc(50rpx * var(--fs-mul, 1));
-  padding: 25rpx 38rpx;
-  background: var(--pop-fill);
-  color: var(--anchor-contrast);
-  box-shadow: var(--sh-pop);
-}
-.tcl-lg {
-  font-size: calc(36rpx * var(--fs-mul, 1));
-  padding: 21rpx 33rpx;
-  background: var(--pop-soft);
-  color: var(--pop);
-}
-.tcl-md {
-  font-size: calc(32rpx * var(--fs-mul, 1));
-  padding: 17rpx 29rpx;
+  font-size: var(--fs-h2);
+  padding: var(--sp-md) var(--sp-lg);
   background: var(--anchor);
   color: var(--anchor-contrast);
+}
+.tcl-lg {
+  font-size: var(--fs-lg);
+  padding: var(--sp-sm) var(--sp-md);
+  background: var(--c-accent-soft);
+  color: var(--pine-ink);
+}
+.tcl-md {
+  font-size: var(--fs-body);
+  padding: var(--sp-sm) var(--sp-md);
+  background: var(--paper-2);
+  color: var(--ink);
 }
 .tcl-sm {
   font-size: var(--fs-cap);

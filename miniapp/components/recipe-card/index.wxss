@@ -21,10 +21,7 @@
   width: 100%;
 }
 
-.rc-card.is-on {
-  border-color: var(--pop);
-  box-shadow: 0 0 0 4rpx var(--pop-soft), var(--sh-card);
-}
+.rc-card.is-on { border-color: var(--c-border); }
 
 .rc-ph {
   position: relative;
@@ -220,7 +217,7 @@
   height: 76rpx;
   border-radius: var(--r-md);
   background: var(--pop-fill);
-  box-shadow: 0 2rpx 4rpx rgba(180, 40, 20, 0.3), var(--sh-pop);
+  box-shadow: var(--sh-pop);
 }
 
 .rc-add-mark {
@@ -314,9 +311,8 @@
 }
 
 /* 左图右文用于浏览，整卡底栏用于核对用料与点菜。 */
-.rc-row.rc-d-list { display: block; padding: 20rpx; background: var(--c-surface); border: var(--bd-card); border-radius: var(--r-md); }
-.rc-d-list.is-on { border-color: var(--pine); }
-.rc-d-list .rc-row-main { align-items: flex-start; gap: 20rpx; }
+.rc-row.rc-d-list { display: block; padding: var(--pad-card-sm); background: var(--c-surface); border: var(--bd-card); border-radius: var(--r-card); }
+.rc-d-list .rc-row-main { align-items: flex-start; gap: var(--sp-sm); }
 .rc-d-list .rc-row-media { position: relative; width: var(--tile-list-wide); }
 .rc-d-list .rc-row-thumb { width: var(--tile-list-wide); height: var(--tile-list-wide); border-radius: var(--r-sm); }
 .rc-d-list .rc-row-title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.35; word-break: break-all; font-size: var(--fs-lg); font-weight: 600; letter-spacing: 0; }

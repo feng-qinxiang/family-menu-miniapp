@@ -47,7 +47,7 @@
 .mh-hero-top {
   position: absolute;
   top: calc(env(safe-area-inset-top) + 90rpx);
-  left: 46rpx;
+  left: var(--page-gutter);
   /* 首帧兜底与 utils/capsule.js 的 FALLBACK_RIGHT（96px）一致，问候语不伸到胶囊下 */
   right: 96px;
   z-index: 10;
@@ -84,8 +84,8 @@
 /* ---- hero body ---- */
 .mh-hero-body {
   position: absolute;
-  left: 46rpx;
-  right: 46rpx;
+  left: var(--page-gutter);
+  right: var(--page-gutter);
   bottom: 72rpx;   /* 40rpx + 下方 sheet 上叠的 32rpx */
   z-index: 10;
   color: var(--anchor-contrast);
@@ -160,8 +160,8 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 18rpx;
-  margin-top: 14rpx;
+  gap: var(--sp-sm);
+  margin-top: var(--sp-sm);
 }
 .mh-hero-add {
   flex: 1;
@@ -169,13 +169,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 88rpx;
-  min-height: 44px;
-  border-radius: var(--r-card);
+  min-height: var(--tap-min);
+  border-radius: var(--r-sm);
   background: var(--pop-fill);
   color: var(--anchor-contrast);
-  font-size: calc(29rpx * var(--fs-mul, 1));
-  font-weight: 800;
+  font-size: var(--fs-btn);
+  font-weight: 700;
   box-shadow: var(--sh-pop);
 }
 .mh-hero-add.is-picked { background: var(--pine); box-shadow: none; }
@@ -234,16 +233,16 @@
   padding: 24rpx 0 calc(var(--tabbar-h) + 40rpx);
   z-index: 20;
 }
-.mh-pad { padding: 0 46rpx; }
+.mh-pad { padding: 0 var(--page-gutter); }
 /* 今天这一桌卡底部：随机点菜 / 冰箱能做 两个文字按钮，不抢上方主动作 */
 .hm-pick-tools { display: flex; align-items: center; justify-content: space-around; flex-wrap: wrap; gap: 8rpx 32rpx; margin-top: 8rpx; border-top: 1rpx solid var(--c-border-light); }
 .hm-pick-tool { display: flex; align-items: center; gap: 10rpx; color: var(--gold-deep); font-size: var(--fs-sub); }
 .hm-pick-tool image { width: 30rpx; height: 30rpx; flex: none; filter: brightness(0); opacity: .6; }
-.hm-recipe-search { display: flex; align-items: center; gap: 16rpx; margin: 16rpx var(--page-gutter) 8rpx; padding: 0 20rpx; background: var(--c-surface); border: var(--bd-card); border-radius: var(--r-md); }
+.hm-recipe-search { display: flex; align-items: center; gap: 16rpx; margin: var(--sp-sm) var(--page-gutter) var(--sp-xs); padding: 0 var(--sp-md); background: var(--c-surface); border: var(--bd-card); border-radius: var(--r-sm); }
 .hm-search-icon { width: 30rpx; height: 30rpx; flex: none; }
-.hm-search-input { flex: 1; min-width: 0; min-height: 88rpx; font-size: var(--fs-sub); color: var(--ink); }
+.hm-search-input { flex: 1; min-width: 0; min-height: var(--tap-min); font-size: var(--fs-body); color: var(--ink); }
 .hm-search-placeholder { color: var(--mut); }
-.hm-search-submit { min-height: 88rpx; min-width: 88rpx; display: flex; align-items: center; justify-content: flex-end; font-size: var(--fs-sub); font-weight: 700; color: var(--pop-deep); }
+.hm-search-submit { min-height: var(--tap-min); min-width: var(--tap-min); display: flex; align-items: center; justify-content: center; margin-right: calc(0rpx - var(--sp-xs)); font-size: var(--fs-sub); font-weight: 700; color: var(--pine-ink); }
 
 /* chips */
 .hm-recipes-head { margin-top: 8rpx; }
@@ -252,16 +251,16 @@
 .mh-chips { width: 100%; margin: 12rpx 0 18rpx; white-space: nowrap; }
 .mh-chips-inner {
   display: inline-flex;
-  gap: 18rpx;
-  padding: 0 46rpx 8rpx;
+  gap: var(--sp-sm);
+  padding: 0 var(--page-gutter) var(--sp-xs);
 }
 
 /* 家常菜横滑大卡 */
 .mh-hcards { width: 100%; white-space: nowrap; }
 .mh-hcards-inner {
   display: inline-flex;
-  gap: 30rpx;
-  padding: 4rpx 46rpx 12rpx;
+  gap: var(--sp-md);
+  padding: 4rpx var(--page-gutter) 12rpx;
 }
 /* 横滑槽：宽度交给 recipe-card density=home */
 .mh-rcard-slot {
@@ -463,6 +462,7 @@
 
 @media (prefers-color-scheme: dark) {
   /* 这些 SVG 在浅色档靠 brightness(0) 压成黑色，深色档要翻成白色，否则黑图标落在深卡上看不见 */
+  .hm-search-icon,
   .hm-pick-tool image,
   .hm-menu-action-secondary .hm-menu-action-icon,
   .hm-menu-action-primary .hm-menu-action-icon { filter: brightness(0) invert(1); }
@@ -482,11 +482,11 @@
 }
 
 /* ============ 家庭点菜：餐次选择器 + 许愿池 ============ */
-/* 餐次分段：与菜单页 .mn-seg 同一做法（浅轨道 + 白滑块），视觉 64rpx，热区撑到 --tap-min */
+/* 餐次分段：可点范围留在轨道内，与做菜页用同一字号和选中底。 */
 .fp-slotbar {
   display: flex;
-  margin: 4rpx 46rpx 20rpx;
-  padding: 6rpx;
+  margin: 4rpx var(--page-gutter) var(--sp-md);
+  padding: 4rpx;
   background: var(--paper-2);
   border-radius: var(--r-pill);
 }
@@ -494,7 +494,7 @@
   position: relative;
   flex: 1;
   min-width: 0;
-  min-height: 64rpx;
+  min-height: var(--tap-min);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -503,7 +503,6 @@
   color: var(--mut-strong);
   border-radius: var(--r-pill);
 }
-.fp-slot::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: var(--tap-min); transform: translateY(-50%); }
 .fp-slot.on {
   color: var(--ink);
   background: var(--seg-thumb);
@@ -871,7 +870,7 @@
   justify-content: center;
 }
 .wish-btn-cancel { background: var(--paper-2); color: var(--ink-deep); }
-.wish-btn-ok { background: var(--pop-fill); color: var(--anchor-contrast); box-shadow: 0 4rpx 8rpx rgba(180, 40, 20, 0.3), 0 20rpx 44rpx rgba(200, 56, 31, 0.4); }
+.wish-btn-ok { background: var(--pop-fill); color: var(--anchor-contrast); box-shadow: var(--sh-pop); }
 .wish-btn-ok.off { opacity: 0.4; }
 
 /* ============ SKELETON ============ */
@@ -890,15 +889,13 @@
 }
 .mh-skel-chip {
   width: 120rpx;
-  height: 64rpx;
-  border-radius: var(--r-chip);
+  height: var(--tap-min);
+  border-radius: var(--r-pill);
   background: var(--skeleton);
 }
 .mh-skel-cards {
   display: flex;
-  /* gap 与真卡同值（.mh-hcards-inner 是 30rpx）：原来 20rpx，
-     数据回来那一刻整排卡会横向摊开约 10rpx×N */
-  gap: 30rpx;
+  gap: var(--sp-md);   /* 与 .mh-hcards-inner 同距 */
   margin-top: 32rpx;
   overflow: hidden;
 }

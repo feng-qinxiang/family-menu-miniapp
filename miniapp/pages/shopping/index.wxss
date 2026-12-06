@@ -18,10 +18,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--sp-sm);
   margin-bottom: 12rpx;
 }
 .mkt-pbar-head .l { font-size: var(--fs-cap); font-weight: 800; color: var(--ink); }
-.mkt-pbar-head .r { font-size: var(--fs-cap); font-weight: 900; color: var(--pop); }
+.mkt-pbar-head .r { font-size: var(--fs-cap); font-weight: 700; color: var(--pine-ink); font-variant-numeric: tabular-nums; }
 .mkt-ptrack {
   height: 10rpx;
   border-radius: 12rpx;
@@ -31,8 +32,7 @@
 .mkt-pfill {
   height: 100%;
   border-radius: 12rpx;
-  background: linear-gradient(90deg, var(--orange), var(--pop-fill));
-  box-shadow: 0 2rpx 8rpx rgba(200, 56, 31, 0.4);
+  background: var(--pine-ink);
 }
 
 /* 分组标题 ghead 彩 dot */
@@ -43,8 +43,8 @@
   margin: 30rpx 0 16rpx;
 }
 .mkt-gdot {
-  width: 20rpx;
-  height: 20rpx;
+  width: 12rpx;
+  height: 12rpx;
   border-radius: 50%;
   flex: none;
 }
@@ -110,7 +110,7 @@
 .mkt-imid { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .mkt-namebar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4rpx 16rpx; }
 .mkt-imid .nm { min-width: 0; font-size: calc(32rpx * var(--fs-mul, 1)); font-weight: 800; color: var(--ink); word-break: break-all; line-height: 1.4; }
-.mkt-imid .amt { max-width: 100%; font-size: var(--fs-sub); font-weight: 700; color: var(--pop); line-height: 1.4; word-break: break-all; }
+.mkt-imid .amt { max-width: 100%; font-size: var(--fs-sub); font-weight: 600; color: var(--mut-strong); line-height: 1.4; word-break: break-all; }
 .mkt-tags { display: flex; flex-direction: column; gap: 4rpx; margin-top: 4rpx; }
 .mkt-tags .src {
   white-space: nowrap;
@@ -183,8 +183,8 @@
   width: 0;
   box-sizing: border-box;
   min-width: 0;
-  min-height: 88rpx;
-  border: var(--bd-card);
+  min-height: var(--tap-min);
+  border: 2rpx solid var(--c-border);
   border-radius: var(--r-sm);
   background: var(--paper-2);
   padding: 0 16rpx;
@@ -240,24 +240,24 @@
   margin: 0 var(--page-gutter) 24rpx;
   background: var(--paper-2);
   border-radius: var(--r-pill);
-  padding: 6rpx;
+  padding: 4rpx;
   gap: 4rpx;
 }
 .sp-seg-item {
   flex: 1;
-  /* 分段 tab 高度 88rpx */
-  min-height: 88rpx;
+  min-height: var(--tap-min);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--fs-body);   /* 与点菜页 .mn-seg-item 同档 */
-  font-weight: 700;
+  font-size: var(--fs-sub);
+  font-weight: 600;
   color: var(--mut-strong);
   border-radius: var(--r-pill);
 }
 .sp-seg-item.on {
   background: var(--seg-thumb);   /* 浅色档 = 卡面；深色档卡面与轨道同色，滑块会消失 */
   color: var(--ink);
+  font-weight: 700;
   box-shadow: var(--sh-card);
 }
 

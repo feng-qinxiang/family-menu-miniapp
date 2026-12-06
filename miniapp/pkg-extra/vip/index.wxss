@@ -11,16 +11,16 @@
 .vip-bgrid {
   display: flex;
   flex-wrap: wrap;
-  gap: 20rpx;
+  gap: var(--sp-sm);
 }
 .vip-bcard {
   box-sizing: border-box;
-  width: calc((100% - 20rpx) / 2);
-  padding: 28rpx var(--pad-card-sm);
+  width: calc((100% - var(--sp-sm)) / 2);
+  padding: var(--pad-card-sm);
   background: var(--c-surface);
   border: var(--bd-card);
   border-radius: var(--r-card);
-  box-shadow: var(--sh-soft);
+  box-shadow: var(--sh-card);
 }
 .vip-bic {
   width: 64rpx;

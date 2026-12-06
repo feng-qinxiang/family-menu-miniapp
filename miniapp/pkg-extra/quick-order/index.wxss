@@ -79,22 +79,22 @@
   flex: 1;
   min-width: 0;
   height: var(--tap-min);
-  padding: 0 28rpx;
-  border-radius: var(--r-pill);
+  padding: 0 var(--sp-md);
+  border-radius: var(--r-sm);
   background: var(--c-surface);
   border: var(--bd-card);
   font-size: var(--fs-body);
   color: var(--ink);
 }
-.qo-ph { color: var(--mut); }
+.qo-ph { color: var(--mut-strong); }
 .qo-send {
   flex: none;
   height: var(--tap-min);
-  padding: 0 32rpx;
+  padding: 0 var(--sp-lg);
   display: flex;
   align-items: center;
-  border-radius: var(--r-pill);
-  background: var(--anchor);
+  border-radius: var(--r-sm);
+  background: var(--pop-fill);
   color: var(--anchor-contrast);
   font-size: var(--fs-btn);
   font-weight: 700;

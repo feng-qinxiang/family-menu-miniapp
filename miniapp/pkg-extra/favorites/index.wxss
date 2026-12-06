@@ -23,32 +23,27 @@
 /* ============ Tabs ============ */
 .fav-tabs {
   display: flex;
-  gap: 54rpx;
-  margin-top: 0;   /* 计数行已删（与 tab 角标重复），tab 直接贴导航栏 */
-  padding-bottom: 0;
-  border-bottom: 2rpx solid var(--paper-2);
+  margin-top: var(--sp-xs);
+  padding: 4rpx;
+  background: var(--paper-2);
+  border-radius: var(--r-pill);
 }
 .fav-tab {
-  position: relative;
-  padding-top: var(--sp-sm);
-  padding-bottom: 24rpx;
-  font-size: calc(32rpx * var(--fs-mul, 1));
-  font-weight: 800;
-  letter-spacing: -0.4rpx;
+  flex: 1;
+  min-height: var(--tap-min);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-sub);
+  font-weight: 600;
   color: var(--mut-strong);
 }
 .fav-tab.on {
+  background: var(--seg-thumb);
   color: var(--ink);
-}
-.fav-tab.on::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2rpx;
-  height: 6rpx;
-  border-radius: 6rpx;
-  background: var(--pop-fill);
+  font-weight: 700;
+  box-shadow: var(--sh-card);
 }
 .fav-tab-badge {
   margin-left: 8rpx;

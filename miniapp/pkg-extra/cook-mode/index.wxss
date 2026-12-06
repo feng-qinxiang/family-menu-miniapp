@@ -435,20 +435,20 @@
 }
 .btn {
   box-sizing: border-box;
-  height: 100rpx;
-  border-radius: var(--r-card);   /* 实心主按钮统一 --r-card（与厨房总控/导入同一约定） */
+  min-height: 100rpx;
+  border-radius: var(--r-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14rpx;
-  font-weight: 800;
-  letter-spacing: 0.5rpx;
+  gap: var(--sp-sm);
+  font-size: var(--fs-btn);
+  font-weight: 700;
+  line-height: 1.35;
 }
 .btn.prev {
   flex: none;
   width: 180rpx;
-  padding: 0 16rpx;
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  padding: 0 var(--sp-sm);
   color: var(--cook-ink);
   background: var(--cook-surface);
   border: 2rpx solid rgba(255, 255, 255, 0.1);
@@ -460,10 +460,8 @@
 .btn.next {
   flex: 1;
   min-width: 0;
-  font-size: calc(32rpx * var(--fs-mul, 1));
   color: var(--anchor-contrast);
   background: var(--cook-pop);
-  box-shadow: 0 2rpx 4rpx rgba(180, 40, 20, 0.3), 0 12rpx 26rpx rgba(200, 56, 31, 0.4);
 }
 .btn.next text {
   overflow: hidden;

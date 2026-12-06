@@ -74,25 +74,24 @@
   padding-top: 34rpx;
 }
 .ocard {
-  position: relative;
-  overflow: hidden;
-  padding: 34rpx 34rpx 30rpx;
-  margin-bottom: 30rpx;
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad-card-sm) var(--pad-card);
+  margin-bottom: var(--sp-md);
 }
 
-/* 状态 badge */
+/* 状态占独立一行，不遮金额。 */
 .badge {
-  position: absolute;
-  top: 30rpx;
-  right: 30rpx;
+  align-self: flex-end;
   display: flex;
   align-items: center;
-  gap: 9rpx;
-  padding: 9rpx 21rpx;
+  gap: var(--sp-xs);
+  padding: 6rpx var(--sp-sm);
+  margin-bottom: var(--sp-xs);
   border-radius: var(--r-pill);
-  font-size: calc(21rpx * var(--fs-mul, 1));
-  font-weight: 800;
-  letter-spacing: 1rpx;
+  font-size: var(--fs-cap);
+  font-weight: 700;
+  line-height: 1.35;
 }
 .badge .badge-dot {
   width: 11rpx;
@@ -101,21 +100,13 @@
 }
 .badge--live {
   color: var(--pine-ink);
-  background: rgba(47, 74, 58, 0.1);
-}
-.badge--live .badge-dot {
-  /* 跟徽章字同色：浅色档就是 --pine（不变）；lead 把字色换成 --pine-ink 后点自动跟上，
-     不用再单独追一处 background（按 color: 扫描替换时找不到它） */
-  background: currentColor;
-  box-shadow: 0 0 0 5rpx rgba(47, 74, 58, 0.16);
+  background: var(--c-accent-soft);
 }
 .badge--warn {
-  color: var(--pop);
-  background: var(--pop-soft);
+  color: var(--c-gold-dark);
+  background: var(--c-gold-soft);
 }
-.badge--warn .badge-dot {
-  background: var(--pop-fill);
-}
+.badge--live .badge-dot, .badge--warn .badge-dot { background: currentColor; }
 .badge--gray {
   color: var(--mut-strong);
   background: var(--paper-2);
@@ -177,16 +168,11 @@
 .ocard-ic--gold .ocard-gift,
 .ocard-ic--gold .ocard-gift::before { border-color: var(--anchor); }
 .ocard-ic--gold .ocard-gift::after { background: var(--anchor); }
-/* 深色档：
-   1) 金底礼盒：--gold 翻成深金 #8a6a3a，--anchor 描边（深色档 #735a44）压上去只有 1.3:1。
-      改成跟着翻的浅色 --ink-deep（3.9:1），不依赖 --anchor 的深色取值
-   2) 「生效中」徽章底：写死的 10% 墨绿压在深色卡面上几乎看不出，换成会翻转的 --c-accent-soft。
-      徽章字色归 lead 的 --pine → --pine-ink 统一替换，这里不动 */
+/* 深色档金底礼盒用浅色描边。 */
 @media (prefers-color-scheme: dark) {
   .ocard-ic--gold .ocard-gift,
   .ocard-ic--gold .ocard-gift::before { border-color: var(--ink-deep); }
   .ocard-ic--gold .ocard-gift::after { background: var(--ink-deep); }
-  .badge--live { background: var(--c-accent-soft); }
 }
 .ocard-mid {
   flex: 1;
@@ -210,10 +196,10 @@
   padding-top: 4rpx;
 }
 .ocard-amt {
-  font-size: calc(40rpx * var(--fs-mul, 1));
-  font-weight: 900;
-  color: var(--pop);
-  letter-spacing: -1rpx;
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
 }
 .ocard-amt .ocard-y {
   font-size: var(--fs-sub);

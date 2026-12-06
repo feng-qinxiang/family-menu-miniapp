@@ -2,26 +2,28 @@ page { background: var(--paper); }
 
 .rc-seg {
   display: flex;
-  margin: 24rpx 46rpx 0;
+  margin: var(--sp-sm) var(--page-gutter) 0;
   background: var(--paper-2);
   border-radius: var(--r-pill);
-  padding: 6rpx;
+  padding: 4rpx;
   gap: 4rpx;
 }
-.rc-seg-item {
+.rc-seg-item, .rc-dseg-i {
   flex: 1;
-  height: 88rpx;
+  min-height: var(--tap-min);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--fs-sub);   /* 与同页难度分段 .rc-dseg-i 同档：两条同样的胶囊分段原来字号 23 对 25 */
-  font-weight: 700;
+  font-size: var(--fs-sub);
+  font-weight: 600;
   color: var(--mut-strong);
   border-radius: var(--r-pill);
 }
-.rc-seg-item.on {
-  background: var(--anchor);
-  color: var(--anchor-contrast);
+.rc-seg-item.on, .rc-dseg-i.on {
+  background: var(--seg-thumb);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: var(--sh-card);
 }
 
 .rc-body { padding: 24rpx 46rpx calc(240rpx + env(safe-area-inset-bottom)); }
@@ -107,7 +109,7 @@ page { background: var(--paper); }
   line-height: 1.5;
   background: transparent;
 }
-.rc-ph { color: var(--mut-2); }
+.rc-ph { color: var(--mut-strong); }
 
 .rc-picks { margin-top: 8rpx; border-top: 2rpx solid var(--line); }
 /* 整行可点：行高补到触控下限，右侧带箭头——原来只有「菜系 未选」两个词，看不出能点 */
@@ -123,7 +125,7 @@ page { background: var(--paper); }
 .rc-pickline-k { flex: none; font-size: calc(25rpx * var(--fs-mul, 1)); color: var(--mut); }
 .rc-pickline-v { font-size: calc(28rpx * var(--fs-mul, 1)); font-weight: 700; color: var(--ink); }
 /* .rc-ph 写在前面、同权重，会被上一行的 --ink 盖掉：「未选」一直是黑粗体，看着像已经选了值 */
-.rc-pickline-v.rc-ph { font-weight: 400; color: var(--mut-2); }
+.rc-pickline-v.rc-ph { font-weight: 400; color: var(--mut-strong); }
 
 .rc-facts {
   display: flex;
@@ -173,23 +175,8 @@ page { background: var(--paper); }
   display: flex;
   background: var(--paper-2);
   border-radius: var(--r-pill);
-  padding: 6rpx;
+  padding: 4rpx;
   gap: 4rpx;
-}
-.rc-dseg-i {
-  flex: 1;
-  height: 88rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(25rpx * var(--fs-mul, 1));
-  font-weight: 700;
-  color: var(--mut-strong);
-  border-radius: var(--r-pill);
-}
-.rc-dseg-i.on {
-  background: var(--anchor);
-  color: var(--anchor-contrast);
 }
 
 .rc-pick-list { padding: 8rpx 0 16rpx; }

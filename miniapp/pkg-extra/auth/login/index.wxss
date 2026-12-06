@@ -103,18 +103,14 @@
   border-radius: var(--r-xs);
 }
 .hero-title {
-  font-size: var(--fs-hero-lg);
-  /* 0.9 是给单行展示字用的，但本页标题里有硬换行（.br），永远是两行：
-     72rpx 字号 × 0.9 = 64.8rpx 行盒，再叠 -webkit-text-stroke 的 3rpx 外描边，
-     两行字会直接互相压上（实测首页登录页「今天吃什么 / 一家人说了算」贴在一起）。
-     这是审核员进小程序看到的第一屏，不能是挤成一坨的。 */
-  line-height: 1.06;
-  letter-spacing: -6rpx;
-  margin: 30rpx 0 26rpx;
-  /* 照片上的浅色字：描边要恒浅，--c-surface 深色档会变成深灰边 */
-  -webkit-text-stroke: 3rpx var(--anchor-contrast);
+  font-size: var(--fs-hero-sm);
+  font-weight: 800;
+  line-height: 1.2;
+  margin: var(--sp-md) 0;
+  text-shadow: 0 2rpx 6rpx rgba(20, 14, 8, 0.65);
 }
 .hero-title .br { display: block; height: 0; }
+.hero-title .pop { color: var(--gold-on-dark); }
 
 /* ============ Sheet ============ */
 .sheet {
@@ -134,38 +130,29 @@
   margin-left: 0;
   margin-right: 0;
 }
-.login-wx {
-  border-radius: var(--r-card);
-  padding: 33rpx 0;
-  font-size: calc(32rpx * var(--fs-mul, 1));
-  font-weight: 800;
-  letter-spacing: 1rpx;
+.login-wx, .btn-phone {
+  box-sizing: border-box;
+  min-height: var(--tap-min);
+  padding: var(--sp-sm);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-btn);
+  font-weight: 700;
+  line-height: 1.35;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 19rpx;
-  box-shadow: 0 4rpx 12rpx rgba(7, 140, 70, 0.3), 0 27rpx 58rpx rgba(7, 193, 96, 0.32);
+  gap: var(--sp-sm);
 }
 .login-wx::after { border: none; }
-.wx-glyph { font-size: calc(36rpx * var(--fs-mul, 1)); }
+.wx-glyph { font-size: var(--fs-h2); }
 
 /* 手机号登录次按钮 */
 .btn-phone {
   width: 100%;
-  margin-top: 27rpx;
-  box-sizing: border-box;
+  margin-top: var(--sp-sm);
   background: var(--c-surface);
-  color: var(--ink-deep);
-  border: 3rpx solid var(--paper-2);
-  border-radius: var(--r-card);
-  padding: 31rpx 0;
-  font-size: calc(32rpx * var(--fs-mul, 1));
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 19rpx;
-  box-shadow: var(--sh-soft);
+  color: var(--ink);
+  border: 2rpx solid var(--c-border);
 }
 .phone-glyph { font-size: calc(32rpx * var(--fs-mul, 1)); color: var(--ink-deep); }
 

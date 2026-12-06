@@ -15,10 +15,11 @@
   right: 0;
   bottom: 0;
   box-sizing: border-box;
-  padding: 20rpx 40rpx 0;
+  padding: var(--sp-sm) var(--page-gutter) 0;
   background: var(--paper);
+  border-top: var(--bd-card);
   border-radius: var(--r-sheet) var(--r-sheet) 0 0;
-  box-shadow: 0 -20rpx 80rpx rgba(60, 40, 20, 0.18);
+  box-shadow: var(--sh-soft);
   max-height: 80vh;
   overflow-y: auto;
 }

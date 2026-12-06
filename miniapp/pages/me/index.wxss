@@ -89,8 +89,8 @@
   display: flex;
   align-items: center;
   gap: 20rpx;
-  padding: 25rpx 0;
-  border-bottom: 2rpx solid var(--paper-2);
+  padding: var(--sp-md) 0;
+  border-bottom: 2rpx solid var(--line);
 }
 .mag-thumb {
   width: var(--dish-thumb);
@@ -110,14 +110,14 @@
   align-items: center;
   justify-content: center;
   gap: 8rpx;
-  padding: 27rpx 0;
+  min-height: var(--tap-min);
   font-size: var(--fs-sub);
-  font-weight: 800;
-  color: var(--gold-deep);
+  font-weight: 700;
+  color: var(--pine-ink);
 }
 
 /* ---------- 口味偏好 ---------- */
-.mag-pref { padding: 38rpx var(--pad-card-sm); }
+.mag-pref { padding: var(--sp-md) var(--pad-card-sm); }
 .mag-prow { margin-bottom: 30rpx; }
 .mag-prow:last-child { margin-bottom: 0; }
 .mag-ptop {
@@ -137,10 +137,10 @@
 .mag-pbar-i {
   height: 100%;
   border-radius: 12rpx;
-  background: linear-gradient(90deg, var(--orange), var(--pop-fill));
+  background: var(--pop-fill);
 }
 .mag-pbar.alt .mag-pbar-i {
-  background: linear-gradient(90deg, var(--cat-green), var(--pine));
+  background: var(--pine-ink);
 }
 
 /* ---------- 设置分组 ---------- */

@@ -68,29 +68,28 @@
 
 .codeboxes {
   display: flex;
-  gap: 10rpx;
-  padding: 26rpx 0 0;
+  gap: var(--sp-xs);
+  padding-top: var(--sp-sm);
 }
 .cell {
   flex: 1;
-  height: 100rpx;
+  min-width: 0;
+  min-height: var(--tap-min);
   background: var(--c-surface);
-  border: 3rpx solid var(--paper-2);
-  border-radius: var(--r-md);
+  border: 2rpx solid var(--c-border);
+  border-radius: var(--r-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(36rpx * var(--fs-mul, 1));
-  font-weight: 900;
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
   color: var(--ink);
-  box-shadow: var(--sh-soft);
 }
-.cell.empty {
-  color: var(--mut-2);
-}
+.cell.empty { color: var(--mut-strong); }
 .cell.on {
-  border-color: var(--pop);
-  box-shadow: 0 4rpx 12rpx rgba(200, 56, 31, 0.14), 0 16rpx 38rpx rgba(200, 56, 31, 0.12);
+  border-color: var(--pine-ink);
+  background: var(--c-accent-soft);
 }
 .cell.cur {
   position: relative;
@@ -114,23 +113,23 @@
 
 /* ===== 扫码 ===== */
 .scanrow {
-  padding: 34rpx 0 0;
+  padding-top: var(--sp-md);
 }
 .scanbtn {
   width: 100%;
   box-sizing: border-box;
+  min-height: var(--tap-min);
   background: var(--c-surface);
-  border: 3rpx solid var(--paper-2);
-  border-radius: var(--r-card);
-  padding: 28rpx 0;
-  font-size: calc(28rpx * var(--fs-mul, 1));
-  font-weight: 800;
-  color: var(--ink-deep);
+  border: 2rpx solid var(--c-border);
+  border-radius: var(--r-sm);
+  padding: var(--sp-sm);
+  font-size: var(--fs-btn);
+  font-weight: 700;
+  color: var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18rpx;
-  box-shadow: var(--sh-soft);
+  gap: var(--sp-sm);
 }
 .scan-ic {
   width: 36rpx;

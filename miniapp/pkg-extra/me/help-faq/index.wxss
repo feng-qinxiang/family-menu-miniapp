@@ -11,12 +11,11 @@
 .search {
   display: flex;
   align-items: center;
-  gap: 22rpx;
-  padding: 28rpx var(--pad-card);
+  gap: var(--sp-sm);
+  padding: 0 var(--pad-card-sm);
   background: var(--c-surface);
   border: var(--bd-card);
-  border-radius: var(--r-card);
-  box-shadow: var(--sh-card);
+  border-radius: var(--r-sm);
 }
 /* 放大镜与菜谱库 .rx-search-ico 同一张 SVG */
 .search-icon {
@@ -27,20 +26,18 @@
 }
 .search-input {
   flex: 1;
-  font-size: calc(28rpx * var(--fs-mul, 1));
+  min-width: 0;
+  min-height: var(--tap-min);
+  font-size: var(--fs-body);
   color: var(--ink);
 }
-.search-ph {
-  color: var(--mut);
-}
+.search-ph { color: var(--mut-strong); }
 
-/* ===== Section 标签（Georgia 斜体）===== */
+/* ===== Section 标签 ===== */
 .seclbl {
-  padding: 40rpx 8rpx 8rpx;
-  font-family: var(--serif);
-  font-size: calc(25rpx * var(--fs-mul, 1));
-  letter-spacing: 1rpx;
-  color: var(--gold-deep);
+  padding: var(--sp-lg) 0 var(--sp-sm);
+  font-size: var(--fs-sub);
+  color: var(--mut-strong);
   font-weight: 700;
 }
 

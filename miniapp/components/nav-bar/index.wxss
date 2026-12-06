@@ -25,8 +25,7 @@
   height: 64rpx;
   border-radius: 50%;
   background: var(--c-surface);
-  border: 2rpx solid var(--line);
-  box-shadow: 0 2rpx 8rpx rgba(60, 40, 20, 0.08);
+  border: var(--bd-card);
   box-sizing: border-box;
   flex: none;
   position: relative;

@@ -31,8 +31,8 @@
 .rx-sheet { padding: 0 0 24rpx; }
 
 /* ===== 搜索 + 筛选同一行 ===== */
-.rx-searchrow { display: flex; align-items: center; margin: 0 24rpx; background: var(--paper-2); border-radius: var(--r-md); }
-.rx-searchrow.expanded { border-radius: var(--r-md) var(--r-md) 0 0; }
+.rx-searchrow { display: flex; align-items: center; margin: var(--sp-sm) 24rpx 0; background: var(--c-surface); border: var(--bd-card); border-radius: var(--r-sm); }
+.rx-searchrow.expanded { border-radius: var(--r-sm) var(--r-sm) 0 0; border-bottom: 0; }
 .rx-searchrow.focus { outline: 2rpx solid var(--line-deep); outline-offset: 2rpx; }
 .rx-search {
   flex: 1; min-width: 0;
@@ -43,7 +43,7 @@
   flex: none; width: 30rpx; height: 30rpx;
   background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%239a8e7d' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3-3'/%3E%3C/svg%3E");
 }
-.rx-search-input { flex: 1; min-width: 0; font-size: var(--fs-sub); color: var(--ink); font-weight: 400; }
+.rx-search-input { flex: 1; min-width: 0; font-size: var(--fs-body); color: var(--ink); font-weight: 400; }
 .rx-search-ph { color: var(--mut); font-weight: 500; }
 .rx-search-clear { flex: none; min-width: var(--tap-min); min-height: var(--tap-min); display: flex; align-items: center; justify-content: center; color: var(--mut-strong); }
 .rx-clear-icon { position: relative; width: 24rpx; height: 24rpx; }
@@ -131,7 +131,7 @@
 .rx-picker-retry { display: flex; align-items: center; min-height: var(--tap-min); color: var(--pop-deep); font-weight: 700; }
 
 /* 筛选紧接搜索，用两行选项；小色块放在完整触控区内。 */
-.rx-quickfilters { margin: 0 24rpx; padding: 4rpx 12rpx 8rpx; background: var(--paper-2); border-radius: 0 0 var(--r-md) var(--r-md); }
+.rx-quickfilters { margin: 0 24rpx; padding: 4rpx 12rpx var(--sp-xs); background: var(--c-surface); border: var(--bd-card); border-top: 0; border-radius: 0 0 var(--r-sm) var(--r-sm); }
 .rx-qf-row { display: flex; align-items: center; gap: 12rpx; min-height: var(--tap-min); }
 .rx-qf-row:first-child { border-top: var(--bd-card); }
 .rx-qf-label { flex: none; width: 64rpx; padding-left: 8rpx; box-sizing: border-box; font-size: var(--fs-cap); font-weight: 500; color: var(--mut-strong); }

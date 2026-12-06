@@ -16,14 +16,12 @@
   flex: 1;
   min-width: 0;
   box-sizing: border-box;
-  min-height: 88rpx;
-  padding: 16rpx 20rpx;
-  border: 2rpx solid transparent;
+  min-height: var(--tap-min);
+  padding: var(--sp-sm) var(--sp-md);
   border-radius: var(--r-sm);
 }
-.imp-method.on { border-color: var(--pop-mist); background: var(--c-surface); box-shadow: var(--sh-card); }
-.m-name { font-size: var(--fs-sub); font-weight: 800; color: var(--ink); }
-.imp-method.on .m-name { color: var(--pop-deep); }
+.imp-method.on { background: var(--seg-thumb); box-shadow: var(--sh-card); }
+.m-name { font-size: var(--fs-sub); font-weight: 700; color: var(--ink); }
 .m-desc { margin-top: 4rpx; font-size: var(--fs-cap); line-height: 1.5; color: var(--mut-strong); }
 
 /* 图标（纯 CSS 描边）*/
@@ -81,11 +79,11 @@
   box-sizing: border-box;
   width: 100%;
   min-height: 240rpx;
-  font-size: var(--fs-sub);
+  font-size: var(--fs-body);
   color: var(--ink);
   line-height: 1.65;
 }
-.ta-ph { color: var(--mut-2); }
+.ta-ph { color: var(--mut-strong); }
 .ta-foot {
   display: flex;
   align-items: center;

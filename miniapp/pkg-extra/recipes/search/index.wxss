@@ -45,14 +45,15 @@
 
 .sbox {
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
-  gap: 17rpx;
-  height: 64rpx;
-  padding: 0 31rpx;
-  background: var(--paper-2);
-  border-radius: var(--r-chip);
-  border: 3rpx solid var(--c-border);
+  gap: var(--sp-sm);
+  min-height: 64rpx;
+  padding: 0 var(--sp-md);
+  background: var(--c-surface);
+  border-radius: var(--r-sm);
+  border: var(--bd-card);
 }
 /* 放大镜与菜谱库 .rx-search-ico 同一张 SVG */
 .sbox-ic {
@@ -63,14 +64,12 @@
 }
 .sbox-input {
   flex: 1;
-  font-size: calc(29rpx * var(--fs-mul, 1));
-  font-weight: 600;
+  min-width: 0;
+  min-height: 64rpx;
+  font-size: var(--fs-body);
   color: var(--ink);
 }
-.sbox-ph {
-  color: var(--mut-2);
-  font-weight: 500;
-}
+.sbox-ph { color: var(--mut-strong); }
 .clr::after {
   content: '';
   position: absolute;
@@ -122,22 +121,13 @@
 
 /* 结果标题 */
 .rtitle {
-  margin-top: 32rpx;
-  font-size: calc(50rpx * var(--fs-mul, 1));
-  font-weight: 900;
-  letter-spacing: -2rpx;
-  line-height: 1.05;
+  margin-top: var(--sp-md);
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: break-word;
 }
-.rtitle .title-shadow,
-.rtitle .rtitle-kw {
-  font-size: calc(50rpx * var(--fs-mul, 1));
-  font-weight: 900;
-}
-.rtitle-t {
-  color: var(--ink);
-  font-size: calc(50rpx * var(--fs-mul, 1));
-  font-weight: 900;
-}
+.rtitle-t { color: var(--ink); }
 .rtitle-kw { color: var(--pop); }
 
 .rcount {

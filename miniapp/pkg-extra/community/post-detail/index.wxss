@@ -244,12 +244,12 @@
   display: flex;
   align-items: center;
   gap: 10rpx;
-  padding: 14rpx 24rpx calc(14rpx + env(safe-area-inset-bottom));
+  padding: var(--sp-xs) var(--sp-md) calc(var(--sp-xs) + env(safe-area-inset-bottom));
   background: var(--c-surface);
-  border-top: 2rpx solid var(--paper-2);
+  border-top: var(--bd-card);
 }
-.comment-compose { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10rpx; box-sizing: border-box; padding: 0 18rpx; border-radius: var(--r-pill); background: var(--paper-2); }
-.comment-compose.is-writing { border-radius: var(--r-md); }
+.comment-compose { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--sp-xs); box-sizing: border-box; padding: 0 var(--sp-sm); border: var(--bd-card); border-radius: var(--r-sm); background: var(--paper); }
+.comment-compose.is-writing { border-color: var(--line-deep); }
 .compose-icon { width: 28rpx; height: 28rpx; flex: none; filter: brightness(0); opacity: .45; }
 /* 深色档：心形/书签 SVG 的描边写死是红色，原来 filter:none 让「未点赞」也显示成暗红，
    和「已点赞」的红只差一点透明度；评论气泡 SVG 是浅色描边，三个图标两种颜色。

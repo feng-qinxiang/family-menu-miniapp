@@ -99,38 +99,24 @@
 .fc-inp {
   display: flex;
   align-items: center;
-  gap: 21rpx;
+  gap: var(--sp-sm);
   background: var(--paper);
-  border: 2rpx solid var(--line-deep);
+  border: 2rpx solid var(--c-border);
   border-radius: var(--r-sm);
-  min-height: 104rpx;
+  min-height: var(--tap-min);
   box-sizing: border-box;
-  padding: 16rpx 20rpx;
+  padding: 0 var(--sp-md);
 }
-.fc-inp.focus {
-  border-color: var(--pop);
-  box-shadow: 0 0 0 6rpx rgba(200, 56, 31, 0.08);
-}
-.fc-input {
+.fc-inp.focus { border-color: var(--pop); }
+.fc-input, .fc-inp-txt {
   flex: 1;
   min-width: 0;
-  height: 56rpx;
-  font-size: calc(32rpx * var(--fs-mul, 1));
-  font-weight: 700;
-  color: var(--ink);
-}
-.fc-inp-txt {
-  flex: 1;
-  min-width: 0;
-  font-size: calc(32rpx * var(--fs-mul, 1));
+  font-size: var(--fs-body);
   line-height: 1.5;
-  font-weight: 700;
   color: var(--ink);
 }
-.fc-ph {
-  color: var(--mut-2);
-  font-weight: 600;
-}
+.fc-input { height: var(--tap-min); }
+.fc-ph { color: var(--mut-strong); }
 .fc-chev {
   margin-left: auto;
   width: 18rpx;
@@ -148,15 +134,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 17rpx;
+  gap: var(--sp-sm);
   background: var(--pop-fill);
   color: var(--anchor-contrast);
-  border-radius: var(--r-card);
-  min-height: 96rpx;
-  padding: 18rpx 0;
-  font-size: calc(32rpx * var(--fs-mul, 1));
-  font-weight: 800;
-  letter-spacing: 1rpx;
+  border-radius: var(--r-sm);
+  min-height: var(--tap-min);
+  padding: var(--sp-sm);
+  font-size: var(--fs-btn);
+  font-weight: 700;
+  line-height: 1.35;
   box-shadow: var(--sh-pop);
 }
 

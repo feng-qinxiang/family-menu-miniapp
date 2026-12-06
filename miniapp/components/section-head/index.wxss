@@ -1,12 +1,5 @@
 .sh-comp { align-items: flex-end; }
 .seeall { display: flex; align-items: center; gap: 4rpx; }
-.seeall-hint { line-height: 1; }
-.seeall-chev {
-  flex: none;
-  margin-left: 2rpx;
-  color: var(--gold-deep);
-  font-size: calc(32rpx * var(--fs-mul, 1));
-  font-weight: 500;
-  line-height: 1;
-  transform: translateY(-1rpx);
-}
+.seeall-hint { line-height: 1.4; }
+.seeall.tap-scale { color: var(--pine-ink); }
+.seeall-chev { flex: none; font-size: var(--fs-lg); font-weight: 500; line-height: 1; }

@@ -9,19 +9,19 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 58rpx 0 54rpx;
+  padding: var(--sp-xl) 0;
 }
 .logo {
   position: relative;
-  width: 200rpx;
-  height: 200rpx;
-  border-radius: 58rpx;
+  width: 156rpx;
+  height: 156rpx;
+  border-radius: var(--r-sheet);
   background: var(--anchor);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  box-shadow: 0 8rpx 20rpx rgba(60, 40, 20, 0.14), 0 38rpx 84rpx rgba(120, 70, 30, 0.22);
+  box-shadow: var(--sh-card);
 }
 .logo-deco {
   position: absolute;
@@ -41,16 +41,12 @@
   font-family: var(--serif);
   line-height: 1;
 }
-.brand-eyebrow {
-  margin-top: 42rpx;
-  letter-spacing: 2rpx;
-}
+.brand-eyebrow { margin-top: var(--sp-md); }
 .appname {
-  margin-top: 10rpx;
-  font-size: calc(66rpx * var(--fs-mul, 1));
-  font-weight: 900;
-  letter-spacing: -3rpx;
-  line-height: 1.05;
+  margin-top: var(--sp-xs);
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  line-height: 1.25;
 }
 .ver {
   display: inline-block;
