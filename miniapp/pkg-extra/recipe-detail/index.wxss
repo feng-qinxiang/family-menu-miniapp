@@ -12,9 +12,11 @@
 }
 
 /* ===== Hero 大图 ===== */
+/* 头图 600rpx：菜名、时长压在照片底部，和首页大图同一种排法（原来 430rpx 的图只是一条横幅，菜名在图下面另起一行）。
+   改高度要同步 index.js 的 _topbarAt */
 .rd-hero {
   position: relative;
-  height: 430rpx;
+  height: 600rpx;
   min-height: 320rpx;
   display: flex;
   flex-direction: column;
@@ -31,8 +33,26 @@
 .rd-hero-mask {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(20, 14, 8, 0.5), transparent 60%);
+  /* 上压状态栏和返回键，下压菜名；中间留给菜本身 */
+  background: linear-gradient(180deg, rgba(20, 14, 8, 0.5) 0%, transparent 30%, transparent 46%, rgba(20, 14, 8, 0.82) 100%);
 }
+.rd-hero--plain .rd-hero-mask { background: linear-gradient(180deg, rgba(20, 14, 8, 0.5), transparent 60%); }
+.rd-hero-body {
+  position: absolute;
+  left: var(--page-gutter);
+  right: var(--page-gutter);
+  bottom: 72rpx;   /* 40rpx + 下方 sheet 上叠的 32rpx */
+  z-index: 2;
+}
+.rd-hero-body .rd-title {
+  font-size: var(--fs-hero-sm);
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--anchor-contrast);
+  text-shadow: 0 4rpx 20rpx rgba(20, 14, 8, 0.55);
+}
+.rd-hero-body .rd-edit { color: var(--anchor-contrast); }
+.rd-hero-body .rd-meta { color: var(--anchor-contrast); font-weight: 600; text-shadow: 0 2rpx 8rpx rgba(20, 14, 8, 0.6); }
 
 .rd-intro { padding-bottom: 28rpx; margin-bottom: 16rpx; border-bottom: var(--bd-card); }
 .rd-title-row { display: flex; align-items: flex-start; gap: 16rpx; }
@@ -96,7 +116,8 @@
 /* ===== Sheet ===== */
 .rd-sheet {
   position: relative;
-  margin-top: 0;
+  margin-top: -32rpx;   /* 上叠头图，圆角接住照片底边（同首页） */
+  border-radius: calc(var(--r-sheet) * 2) calc(var(--r-sheet) * 2) 0 0;
   background: var(--paper);
   padding: 32rpx 32rpx calc(240rpx + env(safe-area-inset-bottom));
   z-index: 5;

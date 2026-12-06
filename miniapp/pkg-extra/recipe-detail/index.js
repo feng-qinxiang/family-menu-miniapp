@@ -81,8 +81,8 @@ Page({
       sbh = 0;
       winH = 0;
     }
-    // 头图（430rpx）快滚出导航栏那一带时，换上实底顶栏：否则正文直接滚到状态栏底下，和时间、电量叠在一起
-    this._topbarAt = 430 * winW / 750 - sbh - 44;
+    // 头图（600rpx，见 wxss .rd-hero）快滚出导航栏那一带时，换上实底顶栏：否则正文直接滚到状态栏底下，和时间、电量叠在一起
+    this._topbarAt = 600 * winW / 750 - sbh - 44;
     // 滚动区就是 100vh 的 scroll-view，窗口高度即它的高度（悬浮键的收起判据要用）
     this._viewHeight = winH;
     const recipeId = options.id || options.recipeId;

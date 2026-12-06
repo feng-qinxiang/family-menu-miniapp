@@ -1,5 +1,18 @@
 <wxs src="/utils/cuisine.wxs" module="cuisine" />
 
+<!-- 菜名 + 编辑 + 一行信息：有照片时压在大图底部（同首页大图），没照片时放回正文顶上 -->
+<template name="rdHead">
+  <view class="rd-title-row">
+    <view class="rd-title">{{recipe.title}}</view>
+    <view wx:if="{{recipe.sourceType === 'owned'}}" class="btn-text rd-edit tap-scale" bindtap="goEdit" aria-role="button">编辑</view>
+  </view>
+  <view class="rd-meta">
+    <text wx:if="{{recipe.timeCost}}">{{recipe.timeCost}} 分钟</text>
+    <text wx:if="{{recipe.cuisine}}">{{recipe.cuisine}}</text>
+    <text wx:if="{{recipe.tasteTags.length}}">{{recipe.tasteTags[0]}}</text>
+  </view>
+</template>
+
 <!-- ============ 正常态 ============ -->
 <view class="rd-page g-fade-in {{fontScale === 'lg' ? 'font-lg' : ''}}" wx:if="{{recipe}}">
   <scroll-view class="rd-scroll" scroll-y enhanced show-scrollbar="{{false}}"
@@ -9,21 +22,13 @@
     <view class="rd-hero {{recipe.coverPlain ? 'rd-hero--plain' : ''}}">
       <image class="rd-hero-img {{recipe.coverBroken ? 'img-broken' : ''}}" src="{{recipe.cover}}" mode="{{recipe.coverPlain ? 'aspectFit' : 'aspectFill'}}" data-err-key="recipe.coverBroken" binderror="onPhotoError" />
       <view class="rd-hero-mask"></view>
-
+      <view class="rd-hero-body" wx:if="{{!recipe.coverPlain}}"><template is="rdHead" data="{{recipe: recipe}}" /></view>
     </view>
 
     <!-- ===== Sheet ===== -->
     <view class="rd-sheet">
-      <view class="rd-intro">
-        <view class="rd-title-row">
-          <view class="rd-title">{{recipe.title}}</view>
-          <view wx:if="{{recipe.sourceType === 'owned'}}" class="btn-text rd-edit tap-scale" bindtap="goEdit" aria-role="button">编辑</view>
-        </view>
-        <view class="rd-meta">
-          <text wx:if="{{recipe.timeCost}}">{{recipe.timeCost}} 分钟</text>
-          <text wx:if="{{recipe.cuisine}}">{{recipe.cuisine}}</text>
-          <text wx:if="{{recipe.tasteTags.length}}">{{recipe.tasteTags[0]}}</text>
-        </view>
+      <view class="rd-intro" wx:if="{{recipe.coverPlain || recipe.summary}}">
+        <block wx:if="{{recipe.coverPlain}}"><template is="rdHead" data="{{recipe: recipe}}" /></block>
         <view class="rd-summary" wx:if="{{recipe.summary}}">{{recipe.summary}}</view>
       </view>
 
