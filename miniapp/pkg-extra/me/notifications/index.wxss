@@ -195,7 +195,7 @@
 }
 .nt-time {
   font-size: var(--fs-mini);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--mut);
   flex: none;
   max-width: 168rpx;

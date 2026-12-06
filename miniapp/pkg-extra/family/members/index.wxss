@@ -163,7 +163,7 @@
   background: var(--paper-2);
   color: var(--mut-strong);
   font-size: var(--fs-mini);
-  font-weight: 700;
+  font-weight: 500;
 }
 .mremove {
   width: 73rpx;
@@ -214,7 +214,7 @@
   margin: 32rpx 0 8rpx;
   text-align: center;
   font-size: var(--fs-cap);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 1rpx;
   color: var(--mut-strong);
 }
@@ -254,13 +254,14 @@
   background: var(--paper-2);
   color: var(--mut-strong);
   font-size: var(--fs-body);
-  font-weight: 700;
+  font-weight: 500;
   border: 2rpx solid transparent;
 }
 .avoid-chip.on {   /* 选中同全局 .chip.on：深底浅字（原浅粉底红字） */
   background: var(--anchor);
   color: var(--anchor-contrast);
   border-color: var(--anchor);
+  font-weight: 600;
 }
 .avoid-actions {
   display: flex;

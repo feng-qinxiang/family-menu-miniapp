@@ -161,7 +161,7 @@
 .guest-link {
   display: inline-block;
   font-size: var(--fs-cap);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--mut);
   padding: 19rpx 8rpx;
 }

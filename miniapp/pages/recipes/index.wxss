@@ -78,8 +78,8 @@
 .rx-chiprow { margin: 16rpx 0 8rpx; white-space: nowrap; }
 .rx-chiprow-in { display: inline-flex; align-items: center; gap: 12rpx; padding: 0 24rpx; }
 .rx-chip { flex: none; display: flex; align-items: center; min-height: var(--tap-min); }
-.rx-chip-t { display: flex; align-items: center; gap: 8rpx; box-sizing: border-box; min-height: 56rpx; padding: 0 22rpx; border-radius: var(--r-pill); border: 2rpx solid var(--line); background: var(--c-surface); color: var(--mut-strong); font-size: var(--fs-sub); font-weight: 600; }
-.rx-chip.on .rx-chip-t { background: var(--anchor); border-color: var(--anchor); color: var(--anchor-contrast); }
+.rx-chip-t { display: flex; align-items: center; gap: 8rpx; box-sizing: border-box; min-height: 56rpx; padding: 0 22rpx; border-radius: var(--r-pill); border: 2rpx solid var(--line); background: var(--c-surface); color: var(--mut-strong); font-size: var(--fs-sub); font-weight: 500; }
+.rx-chip.on .rx-chip-t { background: var(--anchor); border-color: var(--anchor); color: var(--anchor-contrast); font-weight: 600; }
 .rx-chip-act .rx-chip-t { color: var(--ink); }
 .rx-chip-act.on .rx-chip-t { color: var(--anchor-contrast); }   /* 选中同其它 chip：深底浅字（原浅粉底，见 static-check 第 36 条） */
 .rx-chip.on .rx-pick-icon { filter: brightness(0) invert(1); opacity: 1; }
@@ -148,7 +148,7 @@
   display: flex; align-items: center; justify-content: space-between; gap: 16rpx;
   margin: 0 0 12rpx; min-height: var(--tap-min); flex-wrap: wrap;
 }
-.rx-listbar-n { flex: 1; min-width: 0; font-size: var(--fs-sub); font-weight: 700; color: var(--mut-strong); line-height: 1.2; }
+.rx-listbar-n { flex: 1; min-width: 0; font-size: var(--fs-sub); font-weight: 500; color: var(--mut-strong); line-height: 1.2; }
 
 .rx-meal-picker { position: relative; flex: none; }
 .rx-meal-pk-btn {
@@ -156,7 +156,7 @@
   min-height: 60rpx; box-sizing: border-box; padding: 0 20rpx;
   background: var(--paper-2); border-radius: var(--r-pill); border: 2rpx solid var(--line-deep);
 }
-.rx-meal-pk-l { font-size: var(--fs-mini); color: var(--mut-strong); font-weight: 700; }
+.rx-meal-pk-l { font-size: var(--fs-mini); color: var(--mut-strong); font-weight: 500; }
 .rx-meal-caret { width: 12rpx; height: 12rpx; border-right: 3rpx solid var(--mut-strong); border-bottom: 3rpx solid var(--mut-strong); transform: translateY(-3rpx) rotate(45deg); }
 .rx-meal-pk-v { font-size: var(--fs-sub); color: var(--ink); font-weight: 800; }
 /* 透明全屏遮罩：点外部收起；z 压过餐盘浮条（z52） */
@@ -176,7 +176,7 @@
 .rx-meal-opt {
   display: flex; align-items: center; justify-content: space-between; gap: 30rpx;
   min-height: var(--tap-min); padding: 0 26rpx; border-radius: var(--r-sm);
-  font-size: var(--fs-sub); font-weight: 700; color: var(--mut-strong);
+  font-size: var(--fs-sub); font-weight: 500; color: var(--mut-strong);
 }
 .rx-meal-opt.on { color: var(--ink); font-weight: 900; background: var(--paper-2); }
 .rx-meal-opt-hov { background: var(--paper-2); }
@@ -214,7 +214,7 @@
 .rx-loadmore {
   display: flex; align-items: center; justify-content: center; gap: 14rpx;
   margin: 12rpx 0 0; min-height: var(--tap-min); padding: 16rpx 0;
-  font-size: var(--fs-sub); font-weight: 700; color: var(--mut);
+  font-size: var(--fs-sub); font-weight: 500; color: var(--mut);
   border-top: 2rpx solid var(--paper-2);
 }
 .rx-loadmore-chev {

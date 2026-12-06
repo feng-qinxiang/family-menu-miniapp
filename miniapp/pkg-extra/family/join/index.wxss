@@ -42,7 +42,7 @@
   align-items: center;
   gap: 10rpx;
   font-size: var(--fs-sub);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--mut-strong);
 }
 .paste-ic {
@@ -302,7 +302,7 @@
 .count {
   font-size: var(--fs-sub);
   color: var(--mut-strong);
-  font-weight: 700;
+  font-weight: 500;
 }
 .count-b {
   color: var(--ink);

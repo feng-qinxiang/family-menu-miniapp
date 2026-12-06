@@ -20,7 +20,7 @@
 .lp-eyebrow {
   display: block;
   font-size: var(--fs-cap);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--mut-strong);
 }
 .lp-title {

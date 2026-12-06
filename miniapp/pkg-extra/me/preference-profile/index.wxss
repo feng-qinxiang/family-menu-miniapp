@@ -199,7 +199,7 @@
   font-family: var(--serif);
   line-height: 1;
 }
-.cnt-u { font-size: var(--fs-mini); color: var(--mut-strong); font-weight: 600; margin-top: 4rpx; }
+.cnt-u { font-size: var(--fs-mini); color: var(--mut-strong); font-weight: 500; margin-top: 4rpx; }
 
 /* ===== 提示卡 ===== */
 .note {

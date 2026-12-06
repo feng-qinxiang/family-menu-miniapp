@@ -57,12 +57,13 @@
   border-radius: var(--r-pill);
   background: var(--paper-2);
   font-size: var(--fs-sub);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--mut-strong);
 }
 .k-slot.on {
   background: var(--anchor);
   color: var(--anchor-contrast);
+  font-weight: 600;
 }
 .k-slot-n {
   margin-left: 8rpx;
@@ -73,7 +74,7 @@
   flex: none;
   font-size: var(--fs-cap);
   color: var(--mut-strong);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 /* —— 顺序建议 —— */
@@ -101,7 +102,7 @@
   font-size: var(--fs-sub);
   line-height: 1.55;
   color: var(--mut-strong);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* —— 灶台卡片 —— */

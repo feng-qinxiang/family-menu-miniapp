@@ -23,7 +23,7 @@
   align-items: center;
   gap: 14rpx;
   font-size: var(--fs-sub);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--mut-strong);
   background: var(--paper-2);
   padding: 16rpx 28rpx;
@@ -54,7 +54,7 @@
 }
 .sec-no {
   font-size: var(--fs-cap);
-  font-weight: 700;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--mut-strong);
   background: var(--paper-2);

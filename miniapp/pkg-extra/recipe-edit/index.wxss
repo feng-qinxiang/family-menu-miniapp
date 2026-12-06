@@ -15,7 +15,7 @@ page { background: var(--paper); }
   align-items: center;
   justify-content: center;
   font-size: var(--fs-sub);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--mut-strong);
   border-radius: var(--r-pill);
 }
@@ -83,7 +83,7 @@ page { background: var(--paper); }
   border-radius: var(--r-md);
   background: var(--paper-2);
   font-size: var(--fs-sub);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--mut-strong);
 }
 .rc-addcover-ic { width: 32rpx; height: 32rpx; opacity: .6; }

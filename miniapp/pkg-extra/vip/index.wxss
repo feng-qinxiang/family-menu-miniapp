@@ -77,15 +77,15 @@
   justify-content: center;
   padding: 24rpx 0;
   font-size: var(--fs-cap);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--mut-strong);
 }
 .vip-col-on { color: var(--pop); }
 /* 免费版那一列的 ✓：--mut-2 压在白卡上只有 2.4:1，看着像一格空白；--mut 与旁边 ✕ 同一档可读 */
-.vip-tick { color: var(--mut); font-size: var(--fs-lg); font-weight: 900; }
-.vip-tick.on { color: var(--pop); }
+.vip-tick { color: var(--mut); font-size: var(--fs-lg); font-weight: 500; }
+.vip-tick.on { color: var(--pop); font-weight: 600; }
 .vip-cross { color: var(--mut-strong); font-size: var(--fs-sub); }
-.vip-cell-txt { font-size: var(--fs-cap); font-weight: 700; color: var(--mut); }
+.vip-cell-txt { font-size: var(--fs-cap); font-weight: 500; color: var(--mut); }
 
 /* ===== 套餐 ===== */
 .vip-plans {
@@ -120,7 +120,7 @@
   color: var(--ink);
   margin-top: 10rpx;
 }
-.vip-price-u { font-size: var(--fs-sub); font-weight: 700; color: var(--mut); }
+.vip-price-u { font-size: var(--fs-sub); font-weight: 500; color: var(--mut); }
 .vip-per { font-size: var(--fs-cap); color: var(--mut); margin-top: 6rpx; }
 .vip-save {
   display: inline-block;

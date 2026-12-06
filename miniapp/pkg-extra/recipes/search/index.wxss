@@ -133,7 +133,7 @@
 .rcount {
   margin: 27rpx 0 27rpx;
   font-size: var(--fs-sub);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--mut-strong);
 }
 .rcount-n {

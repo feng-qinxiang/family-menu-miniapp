@@ -13,7 +13,7 @@
 .set-gtitle {
   font-size: var(--fs-sub);
   color: var(--mut-strong);
-  font-weight: 700;
+  font-weight: 500;
   margin: var(--sp-lg) 0 var(--sp-sm);
 }
 
@@ -57,7 +57,7 @@
 .set-val {
   flex: none;
   font-size: var(--fs-sub);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--mut-strong);
 }
 

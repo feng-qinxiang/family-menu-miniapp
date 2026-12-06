@@ -179,7 +179,7 @@
 }
 .vu-per {
   font-size: var(--fs-cap);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--mut);
   letter-spacing: 0;
 }
@@ -204,7 +204,7 @@
   padding: 17rpx 0;
   font-size: var(--fs-cap);
 }
-.vu-k { color: var(--mut-strong); font-weight: 600; }
+.vu-k { color: var(--mut-strong); font-weight: 500; }
 .vu-v { color: var(--ink); font-weight: 700; }
 .vu-drow.disc .vu-v { color: var(--pop); font-weight: 800; }
 .vu-dline {
@@ -322,7 +322,7 @@
 .vu-cap {
   font-size: var(--fs-mini);
   color: var(--mut-strong);
-  font-weight: 600;
+  font-weight: 500;
 }
 .vu-big {
   font-size: var(--fs-h1);

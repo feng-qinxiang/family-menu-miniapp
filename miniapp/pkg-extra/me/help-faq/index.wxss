@@ -38,7 +38,7 @@
   padding: var(--sp-lg) 0 var(--sp-sm);
   font-size: var(--fs-sub);
   color: var(--mut-strong);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 /* ===== FAQ 手风琴 ===== */

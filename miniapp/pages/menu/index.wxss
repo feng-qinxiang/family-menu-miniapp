@@ -3,7 +3,7 @@
 .m-sheet { padding: 0 var(--page-gutter); }
 .m-add { display: flex; align-items: center; padding: 0 20rpx; font-size: var(--fs-sub); }
 .mn-seg { display: flex; padding: 4rpx; background: var(--paper-2); border-radius: var(--r-pill); margin: var(--sp-xs) 0 var(--sp-md); }
-.mn-seg-item { flex: 1; min-height: var(--tap-min); display: flex; align-items: center; justify-content: center; color: var(--mut-strong); font-size: var(--fs-sub); font-weight: 600; border-radius: var(--r-pill); }
+.mn-seg-item { flex: 1; min-height: var(--tap-min); display: flex; align-items: center; justify-content: center; color: var(--mut-strong); font-size: var(--fs-sub); font-weight: 500; border-radius: var(--r-pill); }
 /* 选中滑块走 --seg-thumb：深色档卡面与轨道几乎同色，看不出选中 */
 .mn-seg-item.on { background: var(--seg-thumb); color: var(--ink); font-weight: 700; box-shadow: var(--sh-card); }
 .m-overview { display: flex; flex-wrap: wrap; align-items: center; gap: 24rpx; margin-bottom: 24rpx; padding: 24rpx; }
@@ -39,7 +39,7 @@
 .m-quick-card .m-quick-sub { margin-top: 2rpx; color: var(--mut-strong); }
 .m-quick-title { color: var(--ink); font-size: var(--fs-sub); font-weight: 700; line-height: 1.5; }
 .m-arrow { color: var(--mut); font-size: var(--fs-cap); }
-.m-quick-card .m-arrow { color: var(--mut-strong); font-size: var(--fs-lg); font-weight: 600; line-height: 1; }
+.m-quick-card .m-arrow { color: var(--mut-strong); font-size: var(--fs-lg); font-weight: 500; line-height: 1; }
 .m-quick-sub { margin-top: 8rpx; color: var(--mut); font-size: var(--fs-cap); line-height: 1.5; }
 /* 今日空态：在标题、分段和入口卡之下的剩余高度里居中，不在底部留一大块空白 */
 /* 整页空：用常规尺寸空态紧跟在快捷卡下面；不再拉满剩余高度居中（上下各留出一大块空白） */

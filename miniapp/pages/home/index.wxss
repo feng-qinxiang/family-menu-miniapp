@@ -408,7 +408,7 @@
   background: var(--paper-2);
   color: var(--mut-strong);
   font-size: var(--fs-sub);
-  font-weight: 700;
+  font-weight: 500;
 }
 .hm-menu-shopping-count {
   color: var(--gold-deep);
@@ -499,7 +499,7 @@
   align-items: center;
   justify-content: center;
   font-size: var(--fs-sub);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--mut-strong);
   border-radius: var(--r-pill);
 }
@@ -544,7 +544,7 @@
   margin-top: 4rpx;
   font-size: var(--fs-cap);
   color: var(--mut-strong);
-  font-weight: 600;
+  font-weight: 500;
 }
 .fp-wish-caret {
   flex: none;
@@ -605,7 +605,7 @@
 }
 .fp-wish-item:last-child { border-bottom: 0; }
 .fp-wish-item-copy { display: flex; align-items: flex-start; gap: 14rpx; width: 100%; min-width: 0; }
-.fp-wish-avatar { width: 56rpx; height: 56rpx; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--paper-2); color: var(--mut-strong); font-size: var(--fs-cap); font-weight: 700; }
+.fp-wish-avatar { width: 56rpx; height: 56rpx; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--paper-2); color: var(--mut-strong); font-size: var(--fs-cap); font-weight: 500; }
 .fp-wish-text {
   flex: 1;
   min-width: 0;
@@ -631,7 +631,7 @@
   color: var(--gold-deep);
   padding: 0 8rpx;
 }
-.fp-wish-by { flex: 1; min-width: 0; padding-left: 70rpx; font-size: var(--fs-cap); color: var(--mut-strong); font-weight: 600; }
+.fp-wish-by { flex: 1; min-width: 0; padding-left: 70rpx; font-size: var(--fs-cap); color: var(--mut-strong); font-weight: 500; }
 /* 操作占用独立的触控区域，避免相邻按钮的扩展热区重叠。 */
 .fp-wish-more {
   flex: none;
@@ -641,7 +641,7 @@
   border-radius: var(--r-card);
   display: flex; align-items: center; justify-content: center;
   font-size: var(--fs-sub);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--mut-strong);
 }
 .fp-wish-linked { color: var(--pine-ink); font-size: var(--fs-cap); }
@@ -670,7 +670,7 @@
   color: var(--mut-strong);
   box-shadow: none;
   border: 2rpx dashed var(--line-deep);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 /* ============ HERO 空态（杂志文字驱动）============ */

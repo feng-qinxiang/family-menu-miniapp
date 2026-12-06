@@ -91,7 +91,7 @@
 }
 .fc-opt {
   font-size: var(--fs-mini);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--mut);
   text-transform: none;
   letter-spacing: 0;

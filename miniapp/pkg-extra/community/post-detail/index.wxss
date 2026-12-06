@@ -201,7 +201,7 @@
 .cnt {
   margin-left: auto;
   font-size: var(--fs-sub);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--mut-strong);
 }
 .cmt-list { margin-top: 8rpx; }

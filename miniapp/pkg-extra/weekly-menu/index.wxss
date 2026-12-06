@@ -76,7 +76,7 @@
 .wm-dt {
   font-size: var(--fs-cap);
   color: var(--mut);
-  font-weight: 600;
+  font-weight: 500;
 }
 .wm-todaytag {
   font-size: var(--fs-tiny);

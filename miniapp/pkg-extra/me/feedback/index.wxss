@@ -52,7 +52,7 @@
   right: var(--pad-card);   /* 与输入文字同一条右边 */
   bottom: 24rpx;
   font-size: var(--fs-cap);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--mut);
 }
 
@@ -133,7 +133,7 @@
 }
 .up-plus::before { left: 18rpx; top: 2rpx; width: 4rpx; height: 36rpx; }
 .up-plus::after { left: 2rpx; top: 18rpx; width: 36rpx; height: 4rpx; }
-.up-t { font-size: var(--fs-mini); font-weight: 700; color: var(--mut-strong); }
+.up-t { font-size: var(--fs-mini); font-weight: 500; color: var(--mut-strong); }
 
 /* —— 联系方式 —— */
 .input-wrap {

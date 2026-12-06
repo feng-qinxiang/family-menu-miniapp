@@ -90,7 +90,7 @@
 }
 .precipe .rthumb { width: var(--tile-chip); height: var(--tile-chip); border-radius: var(--r-sm); flex: none; background: var(--paper-2); }
 .precipe .rn { flex: 1; min-width: 0; font-size: var(--fs-sub); font-weight: 700; color: var(--ink); }
-.precipe .rk { margin-right: 10rpx; font-weight: 600; color: var(--mut-strong); }
+.precipe .rk { margin-right: 10rpx; font-weight: 500; color: var(--mut-strong); }
 .precipe .rm { font-weight: 400; color: var(--mut-strong); }
 .precipe .rgo { width: 28rpx; height: 28rpx; flex: none; filter: brightness(0); opacity: 0.35; }
 
@@ -111,13 +111,13 @@
   justify-content: center;
   gap: 10rpx;
   font-size: var(--fs-sub);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--mut);
   /* 触控高度 88rpx：原上下内边距只有 8rpx，实际可点高度约 53rpx */
   min-height: 88rpx;
   padding: 0 10rpx;
 }
-.pa-btn.on { color: var(--pop); }
+.pa-btn.on { color: var(--pop); font-weight: 600; }
 .pa-ico { font-size: var(--fs-body); line-height: 1; }
 .pa-ico.on { animation: gPop var(--g-dur-fast) var(--g-back-out); }   /* 点了赞 / 收藏，图标弹一下 */
 /* 图标一律要求「单色、可被 CSS color 着色」。CSS 里追加的 FE0E 是
@@ -188,7 +188,7 @@
 /* ===================== 流末 ===================== */
 .feed-end { display: flex; align-items: center; justify-content: center; gap: 22rpx; margin: 40rpx 0 8rpx; }
 .feed-end::before, .feed-end::after { content: ""; height: 2rpx; width: 88rpx; background: var(--c-border); }
-.feed-end text { font-size: var(--fs-cap); color: var(--mut-strong); letter-spacing: 2rpx; font-weight: 600; }
+.feed-end text { font-size: var(--fs-cap); color: var(--mut-strong); letter-spacing: 2rpx; font-weight: 500; }
 /* 翻页失败的重试行：整行是热区，最小命中高度走 token；字色换成可点的强调色 */
 .feed-end--retry { min-height: var(--tap-min); margin-top: 20rpx; }
 .feed-end--retry text { color: var(--pop); }

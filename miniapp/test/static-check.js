@@ -1315,6 +1315,25 @@ for (const file of files) {
   }
 }
 
+// ---- 37. 灰色的次要文字不加粗 ----
+// iPhone 上的苹方只有常规 / 中黑 / 中粗三档，600、700、800、900 渲染出来都是同一个中粗。
+// 原来 78 处灰字（--mut*）也写了 600 以上：说明、计数、未选中的 chip 和标题一样粗，整屏分不出主次。
+// 灰字最多 500（中黑），粗细只留给菜名、标题、按钮。h2 及以上的大字（单字占位块）不算正文，不管。
+// ponytail: 只看同一个声明块里的 color + font-weight；粗细和颜色分写在两条规则里的查不到。
+{
+  const BIG = /--fs-(?:h1|h2|hero|stat)|(?:4\d|[5-9]\d|\d{3})rpx/;
+  const declOf = (body, prop) => { const m = body.match(new RegExp('(?:^|[;\\s])' + prop + '\\s*:\\s*([^;]+)')); return m ? m[1].trim() : ''; };
+  for (const file of files) {
+    if (!file.endsWith('.wxss')) continue;
+    const src = blankComments(fs.readFileSync(file, 'utf8'));
+    for (const m of src.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const w = declOf(m[2], 'font-weight'), c = declOf(m[2], 'color');
+      if (!/--mut/.test(c) || !(+w >= 600) || BIG.test(declOf(m[2], 'font-size'))) continue;
+      problems.push(`灰字加粗了 ${rel(file)}:${src.slice(0, m.index + m[1].length).split('\n').length} -> ${m[1].trim().replace(/\s+/g, ' ').slice(0, 50)} font-weight: ${w}（灰色次要文字最多 500）`);
+    }
+  }
+}
+
 console.log(`检查了 ${files.length} 个文件（其中 ${jsChecked} 个 .js 过了语法解析）`);
 if (preflight.length) {
   console.log('\n⚠ 提审前需部署方填写（不阻断 CI，但缺了就等着被驳回）：');

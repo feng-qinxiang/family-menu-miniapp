@@ -53,11 +53,11 @@
 .mkt-gdot.spice { background: var(--gold-deep); }
 .mkt-gdot.other { background: var(--mut); }
 .mkt-gname { font-size: var(--fs-lg); font-weight: 800; color: var(--ink); }
-.mkt-gen { font-family: var(--serif); font-size: var(--fs-cap); color: var(--mut); font-weight: 700; }
+.mkt-gen { font-family: var(--serif); font-size: var(--fs-cap); color: var(--mut); font-weight: 500; }
 .mkt-gcount {
   margin-left: auto;
   font-size: var(--fs-cap);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--mut);
   background: var(--paper-2);
   padding: 6rpx 22rpx;
@@ -110,7 +110,7 @@
 .mkt-imid { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .mkt-namebar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4rpx 16rpx; }
 .mkt-imid .nm { min-width: 0; font-size: var(--fs-lg); font-weight: 800; color: var(--ink); word-break: break-all; line-height: 1.4; }
-.mkt-imid .amt { max-width: 100%; font-size: var(--fs-sub); font-weight: 600; color: var(--mut-strong); line-height: 1.4; word-break: break-all; }
+.mkt-imid .amt { max-width: 100%; font-size: var(--fs-sub); font-weight: 500; color: var(--mut-strong); line-height: 1.4; word-break: break-all; }
 .mkt-tags { display: flex; flex-direction: column; gap: 4rpx; margin-top: 4rpx; }
 .mkt-tags .src {
   white-space: nowrap;
@@ -215,7 +215,7 @@
   border-radius: var(--r-pill);
   white-space: nowrap;
 }
-.mkt-quick .plus { color: var(--mut); margin-right: 6rpx; font-weight: 700; }
+.mkt-quick .plus { color: var(--mut); margin-right: 6rpx; font-weight: 500; }
 
 .mkt-refresh-wrap { margin-top: 40rpx; }
 
@@ -250,7 +250,7 @@
   align-items: center;
   justify-content: center;
   font-size: var(--fs-sub);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--mut-strong);
   border-radius: var(--r-pill);
 }
@@ -282,7 +282,7 @@
   border-bottom: 2rpx solid var(--paper-2);
 }
 .sp-pitem-name { flex: 1; min-width: 0; font-size: var(--fs-body); font-weight: 700; color: var(--ink); }
-.sp-pitem-qty { font-size: var(--fs-sub); color: var(--mut-strong); font-weight: 600; }
+.sp-pitem-qty { font-size: var(--fs-sub); color: var(--mut-strong); font-weight: 500; }
 .sp-pitem-del {
   position: relative;
   width: 64rpx; height: 64rpx;   /* 适老触点 ≥64rpx（原 48rpx 偏小） */

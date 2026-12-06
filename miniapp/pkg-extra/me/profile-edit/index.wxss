@@ -102,7 +102,7 @@
 .pe-avatar-hint {
   margin-top: 24rpx;
   font-size: var(--fs-sub);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--mut-strong);
 }
 

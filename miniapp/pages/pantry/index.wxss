@@ -32,7 +32,7 @@
 .pantry-match-head { margin: 32rpx 0 12rpx; min-height: 0; }
 .pantry-add { display: flex; align-items: center; justify-content: center; min-height: var(--tap-min); padding: 0 var(--sp-md); border-radius: var(--r-sm); background: var(--pop-fill); color: var(--anchor-contrast); font-size: var(--fs-sub); font-weight: 700; }
 .pantry-filters { display: flex; gap: 8rpx; margin-top: var(--sp-xs); padding: 4rpx; background: var(--paper-2); border-radius: var(--r-pill); }
-.pantry-filter { flex: 1; min-height: var(--tap-min); display: flex; align-items: center; justify-content: center; border-radius: var(--r-pill); color: var(--mut-strong); font-size: var(--fs-sub); font-weight: 600; }
+.pantry-filter { flex: 1; min-height: var(--tap-min); display: flex; align-items: center; justify-content: center; border-radius: var(--r-pill); color: var(--mut-strong); font-size: var(--fs-sub); font-weight: 500; }
 .pantry-filter.on { background: var(--seg-thumb); color: var(--ink); font-weight: 800; box-shadow: var(--sh-card); }   /* 浅色档 = 卡面；深色档卡面与轨道同色，滑块会消失 */
 .pantry-filter-empty { padding: 24rpx 0; color: var(--mut-strong); font-size: var(--fs-sub); }
 .pi-main { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6rpx 16rpx; }
@@ -82,7 +82,7 @@
 .cat-qty {
   font-size: var(--fs-cap);
   color: var(--mut-strong);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* ============ 商品卡 ============ */
@@ -105,7 +105,7 @@
 .pitem:last-child { border-bottom: none; }
 .pi-thumb { position: relative; width: var(--tile-list-wide); height: var(--tile-list-wide); flex: none; border-radius: var(--r-sm); background: var(--paper-2); overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .pi-thumb image { width: 100%; height: 100%; }
-.pi-thumb text { padding: 4rpx; font-size: var(--fs-cap); font-weight: 700; color: var(--mut-strong); text-align: center; word-break: break-all; line-height: 1.3; }
+.pi-thumb text { padding: 4rpx; font-size: var(--fs-cap); font-weight: 500; color: var(--mut-strong); text-align: center; word-break: break-all; line-height: 1.3; }
 .pi-thumb.expired { opacity: .55; }
 .pi-thumb-text { align-self: stretch; text-align: center; display: flex; align-items: center; justify-content: center; padding: 8rpx 6rpx 36rpx; }
 .pi-thumb .pi-thumb-hint { position: absolute; right: 4rpx; bottom: 4rpx; padding: 3rpx 8rpx; border-radius: var(--r-xs); font-size: var(--fs-mini); color: var(--mut-strong); background: var(--c-surface); font-weight: 500; line-height: 1.2; }
@@ -241,7 +241,7 @@
 .mc-lab {
   font-size: var(--fs-mini);
   color: var(--mut);
-  font-weight: 600;
+  font-weight: 500;
 }
 .mc-bar {
   height: 10rpx;

@@ -56,7 +56,7 @@
   background: var(--paper-2);
   color: var(--mut-strong);
   font-size: var(--fs-cap);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 1rpx;
 }
 .slogan {
@@ -254,7 +254,7 @@
 .copy-c1 {
   color: var(--mut-strong);
   font-size: var(--fs-cap);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 1rpx;
 }
 .copy-c2 {

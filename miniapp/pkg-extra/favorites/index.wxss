@@ -36,7 +36,7 @@
   justify-content: center;
   border-radius: var(--r-pill);
   font-size: var(--fs-sub);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--mut-strong);
 }
 .fav-tab.on {
@@ -48,7 +48,7 @@
 .fav-tab-badge {
   margin-left: 8rpx;
   font-size: var(--fs-mini);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--mut);
 }
 
@@ -134,7 +134,7 @@
   flex: 1;
   min-width: 0;
   font-size: var(--fs-cap);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--mut-strong);
 }
 .fav-plk {
