@@ -101,10 +101,7 @@
   border-radius: var(--r-card);
   overflow: hidden;
 }
-.vip-plan.on {
-  border-color: var(--pop);
-  background: var(--pop-soft);
-}
+.vip-plan.on { border-color: var(--pop); }   /* 选中只换红边，底仍白：整张浅粉底卡和下面红色购买键抢眼 */
 .vip-corner {
   position: absolute;
   top: 0;

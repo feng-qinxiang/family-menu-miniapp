@@ -181,9 +181,8 @@
   color: var(--ink);
 }
 .nohit-act:active {
-  background: var(--pop-soft);
-  border-color: var(--pop);
-  color: var(--pop);
+  background: var(--paper-2);
+  border-color: var(--line-deep);
 }
 
 /* 排序 chip 横滑 */

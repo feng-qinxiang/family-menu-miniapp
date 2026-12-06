@@ -81,9 +81,8 @@
 .rx-chip-t { display: flex; align-items: center; gap: 8rpx; box-sizing: border-box; min-height: 56rpx; padding: 0 22rpx; border-radius: var(--r-pill); border: 2rpx solid var(--line); background: var(--c-surface); color: var(--mut-strong); font-size: var(--fs-sub); font-weight: 600; }
 .rx-chip.on .rx-chip-t { background: var(--anchor); border-color: var(--anchor); color: var(--anchor-contrast); }
 .rx-chip-act .rx-chip-t { color: var(--ink); }
-.rx-chip-act.on .rx-chip-t { background: var(--pop-soft); border-color: var(--pop-soft); color: var(--pop-deep); }
+.rx-chip-act.on .rx-chip-t { color: var(--anchor-contrast); }   /* 选中同其它 chip：深底浅字（原浅粉底，见 static-check 第 36 条） */
 .rx-chip.on .rx-pick-icon { filter: brightness(0) invert(1); opacity: 1; }
-.rx-chip-act.on .rx-pick-icon { filter: brightness(0); opacity: 1; }
 .rx-chip-sep { flex: none; width: 2rpx; height: 36rpx; background: var(--line-deep); }
 .rx-current-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16rpx; margin: 0 24rpx; color: var(--mut-strong); font-size: var(--fs-sub); line-height: 1.5; word-break: break-all; }
 .rx-filter-caption { color: var(--mut); }

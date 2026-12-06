@@ -1295,6 +1295,26 @@ for (const file of files) {
   }
 }
 
+// ---- 36. 浅底页上，按钮和选中态不用浅粉底 ----
+// 「缺 1 样，加入买菜清单」、做菜页「开始计时」、菜谱库「随机一道」选中后都是一块浅粉底红字，
+// 和同屏那颗实心红按钮抢眼，看着像促销按钮。次按钮一律白底细边（.btn-ghost），选中态一律深底浅字（.chip.on），
+// 红色只留给每屏一颗实心主按钮和少量红字。做菜模式整屏是深底，红色浅底是暗处的高亮，不在这条里。
+// 只看按钮 / 选中 / 按下这几类选择器；空态插画、通知图标这类装饰底色不管。
+{
+  const PINK_BG = /background(?:-color)?\s*:[^;]*(?:var\(\s*--pop-soft\s*\)|rgba\(\s*200\s*,\s*56\s*,\s*31)/;
+  const INTERACTIVE = /(?:\.on\b|--on\b|:active\b|btn|\.k-tbtn|-act\b|-act\.)/;
+  for (const file of files) {
+    if (!file.endsWith('.wxss') || rel(file).startsWith('pkg-extra/cook-mode/')) continue;
+    const src = blankComments(fs.readFileSync(file, 'utf8'));
+    for (const m of src.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const sel = m[1].trim().replace(/\s+/g, ' ');
+      if (INTERACTIVE.test(sel) && PINK_BG.test(m[2])) {
+        problems.push(`按钮 / 选中态用了浅粉底 ${rel(file)}:${src.slice(0, m.index + m[1].length).split('\n').length} -> ${sel.slice(0, 60)}（次按钮用白底细边，选中用 var(--anchor) 深底）`);
+      }
+    }
+  }
+}
+
 console.log(`检查了 ${files.length} 个文件（其中 ${jsChecked} 个 .js 过了语法解析）`);
 if (preflight.length) {
   console.log('\n⚠ 提审前需部署方填写（不阻断 CI，但缺了就等着被驳回）：');

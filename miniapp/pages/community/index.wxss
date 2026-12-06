@@ -286,10 +286,10 @@
   font-size: var(--fs-sub);
   border: 1rpx solid transparent;
 }
-.rp-reason--on {
-  background: var(--pop-soft);
-  color: var(--pop);
-  border-color: var(--pop);
+.rp-reason--on {   /* 单选同全局 .chip.on：深底浅字（原浅粉底红字） */
+  background: var(--anchor);
+  color: var(--anchor-contrast);
+  border-color: var(--anchor);
   font-weight: 600;
 }
 .rp-desc {

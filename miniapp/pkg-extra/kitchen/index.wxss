@@ -80,8 +80,7 @@
 .k-order {
   margin-top: 20rpx;
   padding: 20rpx 26rpx;
-  background: rgba(200, 56, 31, 0.07);
-  border: 2rpx solid rgba(200, 56, 31, 0.14);
+  background: var(--paper-2);   /* 原来是浅红底 + 红描边：一条提示和下面主灶卡的红键抢眼 */
   border-radius: var(--r-card, 16rpx);
   display: flex;
   align-items: flex-start;
@@ -238,10 +237,12 @@
   line-height: 1.5;
   text-align: center;
   border-radius: var(--r-sm);   /* 与外层 .k-timer 同档，不再比它圆 */
-  background: var(--pop-soft);
-  color: var(--pop-deep);
+  /* 白底细边次按钮：原来浅红底，和下面实心红「开做」并排像两颗主按钮（static-check 第 36 条） */
+  background: var(--c-surface);
+  border: 2rpx solid var(--line-deep);
+  color: var(--ink);
   font-size: var(--fs-cap);
-  font-weight: 800;
+  font-weight: 700;
 }
 .k-tbtn.ghost {
   background: transparent;
