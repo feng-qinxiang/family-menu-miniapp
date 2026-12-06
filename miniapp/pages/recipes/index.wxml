@@ -23,7 +23,7 @@
       <view class="rx-qf-row">
         <text class="rx-qf-label">来源</text>
         <view class="rx-qf-chips">
-          <view wx:for="{{sourceTabs}}" wx:key="key" class="tap-scale rx-qf-chip {{activeSource === item.key ? 'on' : ''}}" data-source="{{item.key}}" bindtap="selectSource" aria-role="button" aria-pressed="{{activeSource === item.key}}"><text class="rx-qf-text">{{item.key === 'owned' ? '我建的' : item.key === 'favorites' ? '收藏' : item.label}}</text></view>
+          <view wx:for="{{sourceTabs}}" wx:key="key" class="tap-scale rx-qf-chip {{activeSource === item.key ? 'on' : ''}}" data-source="{{item.key}}" bindtap="selectSource" aria-role="button" aria-pressed="{{activeSource === item.key}}"><text class="rx-qf-text">{{item.label}}</text></view>
         </view>
       </view>
       <view class="rx-qf-row">

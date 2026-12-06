@@ -901,7 +901,7 @@ for (const page of TAB_PAGES) {
 }
 
 // ---- 24. 字号必须在 12 档刻度上；标尺外的显示级尺寸走冻结白名单 ----
-// 设计规范第 63 行：「禁止使用标尺外的字号（历史遗留的 22/24/26rpx 只允许出现在
+// 原设计规范：「禁止使用标尺外的字号（历史遗留的 22/24/26rpx 只允许出现在
 // 全局类 .tag/.section-desc/.chip 中）」。这条规则此前从没被执行：实测违规 296 处。
 // 本轮把 ≤2rpx 的 241 处就近吸附回刻度（20→21、22→23、24→25、26→25…），
 // 剩下 46 处是 40~442 的展示级尺寸（大数字、装饰字），一次性冻结：
@@ -915,13 +915,13 @@ for (const file of files) {
   const src = blankComments(fs.readFileSync(file, 'utf8'));
   for (const b of src.match(/[^{}]+\{[^{}]*\}/g) || []) {
     const sel = b.slice(0, b.indexOf('{'));
-    // 规范第 63 行点名允许的三档历史值
+    // 原规范点名允许的三档历史值
     if (FS_LEGACY_CTX.test(sel)) continue;
     for (const m of b.matchAll(/font-size\s*:\s*calc\(\s*(\d+(?:\.\d+)?)rpx/g)) {
       const v = Number(m[1]);
       if (FS_SCALE.has(v) || FS_FROZEN.has(v)) continue;
       const line = src.slice(0, src.indexOf(b)).split('\n').length;
-      problems.push(`字号不在刻度上 ${r}:${line} ${sel.trim().slice(0, 34)} -> ${v}rpx（12 档见 docs/UI设计规范.md；`
+      problems.push(`字号不在刻度上 ${r}:${line} ${sel.trim().slice(0, 34)} -> ${v}rpx（12 档见 app.wxss 的 --fs-* ；`
         + '要放新的展示级尺寸，先在 app.wxss 里给它一个有名字的 token，别在页面里写裸值）');
     }
   }
@@ -1346,6 +1346,91 @@ for (const file of files) {
       if (/(?:^|[;\s])border\s*:\s*var\(\s*--bd-card\s*\)/.test(m[2]) && /box-shadow\s*:\s*var\(\s*--sh-(?:card|soft)\s*\)/.test(m[2])) {
         problems.push(`卡片描边和阴影都上了 ${rel(file)}:${src.slice(0, m.index + m[1].length).split('\n').length} -> ${m[1].trim().replace(/\s+/g, ' ').slice(0, 50)}（只留 border: var(--bd-card)）`);
       }
+    }
+  }
+}
+
+// ---- 39. 用户看得见的字里不许出现内部用语 ----
+// 「自建」「总控」「机器审核」「用量待备齐」是开发时的叫法，用户看不懂。注释里随便写，WXML 文字和 JS 字符串里不行。
+{
+  const JARGON = /自建|总控|机器审核|用量待备齐/;
+  for (const file of files) {
+    if (!/\.(wxml|js)$/.test(file) || rel(file).startsWith('test/')) continue;
+    let src = fs.readFileSync(file, 'utf8');
+    src = file.endsWith('.wxml')
+      ? src.replace(/<!--[\s\S]*?-->/g, (c) => c.replace(/[^\n]/g, ' '))
+      : blankComments(src).replace(/(^|\s)\/\/.*$/gm, '$1');
+    src.split('\n').forEach((line, i) => {
+      const m = file.endsWith('.wxml') ? line.match(JARGON) : line.match(/(['"`])[^'"`\n]*(?:自建|总控|机器审核|用量待备齐)[^'"`\n]*\1/);
+      if (m) problems.push(`界面文字用了内部用语 ${rel(file)}:${i + 1} -> ${m[0]}（换成用户的话，比如「自建」→「我建的 / 自家菜谱」，「总控」→「做菜」）`);
+    });
+  }
+}
+
+// ---- 40. 页面 WXSS 不写十六进制色值，颜色走 app.wxss 的 token ----
+// 写死的颜色深色档不会跟着翻。允许三种：变量副本（`--x: #...`，自定义 tabBar / root-portal 弹窗拿不到 page 变量）、
+// mask 形状（#000 只表示"不透明"）、照片和红底上的纯白字。
+// ponytail: 变量副本只校验和 token 同名的（第 41 条），自起名字的副本（--tb-*）不校验。
+{
+  const HEX_FROZEN = new Set(['pkg-extra/recipe-detail/index.wxss #e5e1da']);   // 占位图自带的底色：图不翻转，底也不翻
+  for (const file of files) {
+    if (!file.endsWith('.wxss') || rel(file) === 'app.wxss') continue;
+    const src = blankComments(fs.readFileSync(file, 'utf8'));
+    for (const m of src.matchAll(/([\w-]+)\s*:\s*([^;{}]+)/g)) {
+      if (m[1].startsWith('--') || /mask/.test(m[1])) continue;
+      for (const h of m[2].match(/#[0-9a-fA-F]{3,8}\b/g) || []) {
+        if (/^#f{3}(?:f{3})?$/i.test(h) || HEX_FROZEN.has(`${rel(file)} ${h.toLowerCase()}`)) continue;
+        problems.push(`页面里写死了颜色 ${rel(file)}:${src.slice(0, m.index).split('\n').length} -> ${m[1]}: ${h}（改用 app.wxss 的 token，如 var(--ink) / var(--paper-2)；深色档才会跟着翻）`);
+      }
+    }
+  }
+}
+
+// ---- 41. 颜色副本必须和原值一致 ----
+// WXSS 拿不到 theme.json 的变量，深色值在 theme.json 和 app.wxss 深色块里各写一份；
+// root-portal 弹窗拿不到 page 变量，首页许愿弹窗又抄了一份。改了一处忘了另一处，只有那一档那一屏颜色不对。
+{
+  const theme = JSON.parse(fs.readFileSync(path.join(ROOT, 'theme.json'), 'utf8'));
+  const appSrc = blankComments(fs.readFileSync(path.join(ROOT, 'app.wxss'), 'utf8'));
+  const di = appSrc.indexOf('@media (prefers-color-scheme: dark)');
+  const defsOf = (s) => { const o = {}; for (const m of s.matchAll(/(--[\w-]+)\s*:\s*([^;{}]+);/g)) if (!(m[1] in o)) o[m[1]] = m[2].trim(); return o; };
+  const L = defsOf(appSrc.slice(0, di)), D = defsOf(appSrc.slice(di));
+  const norm = (v) => String(v || '').replace(/\s+/g, '').toLowerCase();
+  for (const [k, v] of Object.entries(theme.dark)) {
+    if (k.startsWith('theme') && norm(D['--' + k]) !== norm(v)) problems.push(`深色值两处不一致 app.wxss 深色块 --${k}: ${D['--' + k] || '（没写）'}，theme.json dark ${k}: ${v}（两处改成同一个值）`);
+  }
+  for (const m of appSrc.matchAll(/var\(\s*--(theme\w+)\s*,\s*((?:[^()]|\([^()]*\))+)\)/g)) {
+    if (theme.light[m[1]] && norm(m[2]) !== norm(theme.light[m[1]])) problems.push(`浅色值两处不一致 app.wxss --${m[1]} 兜底 ${m[2].trim()}，theme.json light: ${theme.light[m[1]]}`);
+  }
+  const valueOf = (tok, dark, depth = 0) => {
+    const v = (dark && D[tok]) || L[tok];
+    const m = /^var\(\s*(--[\w-]+)\s*(?:,\s*([^)]+))?\)$/.exec(v || '');
+    if (!m || depth > 5) return v;
+    if (m[1].startsWith('--theme')) return (dark ? D[m[1]] || theme.dark[m[1].slice(2)] : theme.light[m[1].slice(2)]) || m[2];
+    return valueOf(m[1], dark, depth + 1);
+  };
+  for (const file of files) {
+    if (!file.endsWith('.wxss') || rel(file) === 'app.wxss') continue;
+    const src = blankComments(fs.readFileSync(file, 'utf8'));
+    for (const b of src.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const dark = /\.is-dark\b|prefers-color-scheme/.test(b[1]);
+      for (const d of b[2].matchAll(/(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\b/g)) {
+        if (!(d[1] in L)) continue;
+        const want = valueOf(d[1], dark);
+        if (norm(want) !== norm(d[2])) problems.push(`颜色副本和 app.wxss 不一致 ${rel(file)}:${src.slice(0, b.index + b[1].length).split('\n').length} -> ${d[1]}: ${d[2]}，${dark ? '深色' : '浅色'}档应为 ${want}`);
+      }
+    }
+  }
+}
+
+// ---- 42. miniapp/test/ 里每个检查都要在 CI 里跑 ----
+// 新写的回归测试只在本机跑过、没加进工作流，CI 永远不会替你挡（盘点时 27 个里有 4 个没进 CI）。
+{
+  const ciPath = path.join(ROOT, '..', '.github', 'workflows', 'miniapp-ci.yml');
+  if (fs.existsSync(ciPath)) {
+    const ci = fs.readFileSync(ciPath, 'utf8');
+    for (const f of fs.readdirSync(__dirname).filter((x) => x.endsWith('.js'))) {
+      if (!ci.includes(`node miniapp/test/${f}`)) problems.push(`检查没进 CI miniapp/test/${f}（在 .github/workflows/miniapp-ci.yml 加一步 run: node miniapp/test/${f}）`);
     }
   }
 }

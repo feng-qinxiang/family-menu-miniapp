@@ -35,6 +35,10 @@ jobs:
       - name: 点菜要求解析回归
         run: node miniapp/test/meal-request.test.js
 
+      # 一句话点菜：句子 → 确认卡 → 要调的接口。已在菜单的菜不许再调接口，口味要求不许被当成撤菜。
+      - name: 一句话点菜回归
+        run: node miniapp/test/quick-order.test.js
+
       - name: 纯逻辑单测（厨房/库存/周菜单）
         run: node miniapp/test/kitchen-logic.test.js
 
@@ -97,6 +101,18 @@ jobs:
       # 这条坏了不报错，只会在低端机上卡顿，或把 0 落成 '0' 骗过空态守卫。
       - name: 纯逻辑单测（数字 count-up 合帧）
         run: node miniapp/test/count-up.test.js
+
+      - name: 头像按名字取色（社区头像不用红）
+        run: node miniapp/test/ava-tone.test.js
+
+      - name: 做菜记录周历
+        run: node miniapp/test/cook-log-week.test.js
+
+      - name: 帖子详情失败可重试
+        run: node miniapp/test/post-detail-retry.test.js
+
+      - name: 买菜清单一键放进冰箱
+        run: node miniapp/test/shopping-stock.test.js
 
       # A 类（交互事件缺按下反馈，排除资源 load/error 等例外）会 exit 1；
       # B / C 靠类名与尺寸启发式，文本链接本就不该有 88rpx 热区，脚本只报告不影响退出码。
