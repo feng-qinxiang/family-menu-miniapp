@@ -208,7 +208,6 @@
   border-radius: var(--r-card);
   overflow: hidden;
   border: var(--bd-card);
-  box-shadow: var(--sh-card);
 }
 .gc-ph {
   position: relative;

@@ -1334,6 +1334,22 @@ for (const file of files) {
   }
 }
 
+// ---- 38. 卡片描边和阴影只留一样 ----
+// 卡片原来细描边 + 一层浅阴影同时上，阴影淡到 0.035 看不出、却让边缘发糊；深色档阴影本来就是 none，只靠描边。
+// 所以页面里的卡片（描边写 var(--bd-card) 的）只留描边。弹窗、浮钮、下拉这类真浮起来的东西用 --sh-raised 或自己的阴影，不在这条里。
+// ponytail: 只看同一个声明块；描边和阴影分写在两条规则里的查不到。
+{
+  for (const file of files) {
+    if (!file.endsWith('.wxss')) continue;
+    const src = blankComments(fs.readFileSync(file, 'utf8'));
+    for (const m of src.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      if (/(?:^|[;\s])border\s*:\s*var\(\s*--bd-card\s*\)/.test(m[2]) && /box-shadow\s*:\s*var\(\s*--sh-(?:card|soft)\s*\)/.test(m[2])) {
+        problems.push(`卡片描边和阴影都上了 ${rel(file)}:${src.slice(0, m.index + m[1].length).split('\n').length} -> ${m[1].trim().replace(/\s+/g, ' ').slice(0, 50)}（只留 border: var(--bd-card)）`);
+      }
+    }
+  }
+}
+
 console.log(`检查了 ${files.length} 个文件（其中 ${jsChecked} 个 .js 过了语法解析）`);
 if (preflight.length) {
   console.log('\n⚠ 提审前需部署方填写（不阻断 CI，但缺了就等着被驳回）：');

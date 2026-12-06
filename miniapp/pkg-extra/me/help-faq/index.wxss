@@ -52,7 +52,6 @@
   border: var(--bd-card);
   border-radius: var(--r-card);   /* 原 --r-md：同屏客服暗卡是 --r-card，一页两种卡圆角 */
   overflow: hidden;
-  box-shadow: var(--sh-card);
 }
 .q {
   display: flex;

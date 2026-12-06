@@ -167,7 +167,6 @@
   background: var(--c-surface);
   border-radius: var(--r-card);
   border: var(--bd-card);
-  box-shadow: var(--sh-soft);
   padding: var(--pad-card);
 }
 .af-row { display: flex; flex-wrap: wrap; gap: 16rpx; }
@@ -195,7 +194,6 @@
   background: var(--c-surface);
   border-radius: var(--r-card);
   overflow: hidden;
-  box-shadow: var(--sh-card);
   border: var(--bd-card);
   margin-bottom: 27rpx;
 }

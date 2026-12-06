@@ -9,7 +9,6 @@
   border-radius: var(--r-card);
   background: var(--c-surface);
   border: var(--bd-card);
-  box-shadow: var(--sh-card);
 }
 
 .rc-card.rc-d-home {

@@ -412,7 +412,6 @@ page.font-lg, .font-lg {
   border-radius: var(--r-card);
   background: var(--c-surface);
   border: var(--bd-card);
-  box-shadow: var(--sh-card);
 }
 .card-flat {
   box-sizing: border-box;

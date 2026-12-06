@@ -119,7 +119,6 @@
   border: var(--bd-card);
   border-radius: var(--r-card);
   padding: 38rpx var(--pad-card-sm) var(--sp-md);
-  box-shadow: var(--sh-card);
 }
 .vu-plan.on { border-color: var(--pop); }   /* 选中只换红边，底仍白（同 vip 页） */
 .vu-badge {

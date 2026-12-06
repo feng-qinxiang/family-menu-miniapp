@@ -143,7 +143,6 @@
   border: var(--bd-card);
   overflow: hidden;
   margin-top: 32rpx;
-  box-shadow: var(--sh-card);
 }
 .res-top { display: flex; gap: 24rpx; padding: 28rpx 28rpx 0; }
 .res-cover {
@@ -332,7 +331,7 @@
 .res-cta { padding: 30rpx 28rpx 32rpx; }
 
 /* ============ 最近导入 ============ */
-.recent-list { background: var(--c-surface); border-radius: var(--r-card); border: var(--bd-card); box-shadow: var(--sh-soft); padding: 6rpx var(--pad-card); }
+.recent-list { background: var(--c-surface); border-radius: var(--r-card); border: var(--bd-card);padding: 6rpx var(--pad-card); }
 .recent {
   display: flex;
   align-items: center;

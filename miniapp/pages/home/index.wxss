@@ -275,7 +275,6 @@
   border: var(--bd-card);
   border-radius: var(--r-card);
   background: var(--c-surface);
-  box-shadow: var(--sh-card);
 }
 .hm-menu-head {
   display: flex;
@@ -518,7 +517,6 @@
   border: var(--bd-card);
   border-radius: var(--r-card);
   padding: 20rpx var(--pad-card-sm);
-  box-shadow: var(--sh-card);
 }
 .fp-wish-head {
   display: flex;

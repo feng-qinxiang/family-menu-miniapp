@@ -80,7 +80,6 @@
   border-radius: var(--r-card);
   background: var(--c-surface);
   border: var(--bd-card);
-  box-shadow: var(--sh-card);
 }
 .fav-pthumb {
   width: var(--tile-grid);

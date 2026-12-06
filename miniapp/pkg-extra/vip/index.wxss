@@ -20,7 +20,6 @@
   background: var(--c-surface);
   border: var(--bd-card);
   border-radius: var(--r-card);
-  box-shadow: var(--sh-card);
 }
 .vip-bic {
   width: 64rpx;
@@ -53,7 +52,6 @@
   border: var(--bd-card);
   border-radius: var(--r-card);
   overflow: hidden;
-  box-shadow: var(--sh-soft);
 }
 .vip-crow {
   display: flex;
@@ -156,7 +154,6 @@
   background: var(--c-surface);
   border: var(--bd-card);
   border-radius: var(--r-card);
-  box-shadow: var(--sh-soft);
 }
 .vip-pile { display: flex; }
 .vip-av {
